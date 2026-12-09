@@ -1,9 +1,52 @@
 # Coastal Climate-Risk Assistant
 
-An LLM assistant that answers sea-level-rise and coastal-flooding questions **with citations** from IPCC reports.
-It is built in measured versions: each step is kept only if the evaluation shows it helps.
+An LLM **agent** that answers sea-level-rise and coastal-flooding questions about Lecce (Italy) **with citations**:
+it decides which tool to call (IPCC reports, research papers, my own flood-model results, the web), reads the
+results and answers only from them. Built in measured versions: each step is kept only if the evaluation shows it helps.
 
-**Status:** v1 keyword, v2 vector search in Qdrant (Docker, HNSW index), v3 hybrid search and an LLM re-ranker evaluated offline; answer quality graded by an LLM judge. v4: a tool-calling agent (IPCC search, paper search, flood-results table, web search); its evaluation is being redone on the final corpus. Next: production build (see `PLAN.md`).
+## Results
+
+End-to-end evaluation of the agent on **150 questions with known answers** (`scripts/evaluate_agent.py`):
+Claude Haiku 5.5 as the agent, Claude Sonnet 5.5 as the judge, 95% Wilson confidence intervals.
+
+| What is checked | n | Pass | 95% CI |
+|---|---|---|---|
+| Flood numbers: the exact value from my flood model is in the answer | 40 | **100%** | 91–100% |
+| Questions needing two tools (flood table + IPCC) | 10 | **100%** | 72–100% |
+| Off-topic questions refused without calling any tool | 10 | **100%** | 72–100% |
+| Paper and method questions: the right document retrieved | 30 | **90%** | 74–97% |
+| IPCC questions (held-out split): the source page retrieved (±1) | 60 | **78%** | 66–87% |
+| **Overall** | 150 | **89%** | 83–93% |
+| Judge: answer relevant · fully faithful to the retrieved sources | 140 | **94% · 84%** | faithful 77–89% |
+| **Cost per answer** · median latency | 150 | **$0.0013** · 4.0 s | |
+
+How the set avoids inflated scores: IPCC questions come only from the split the search settings were **not** tuned on
+(split by source passage); sampling is stratified (by report; over all 9 areas × 3 storms × 2 scenarios × 4 years);
+paper questions are written by a different model than the agent and never name their source; the set is frozen
+and no prompt was tuned on it. The judge itself was checked: its first version saw tool results cut at 6,000
+characters and wrongly failed answers, which was fixed before these numbers.
+
+### Model and design selection (`scripts/compare_agents.py`, same frozen questions)
+
+| Experiment | Variant | Pass | Cost / answer | Decision |
+|---|---|---|---|---|
+| Framework (150 q) | hand-written loop | 89.3% | $0.0013 | **kept** |
+| | LangChain `create_agent` | 88.7% | $0.0013 | same quality: reference implementation |
+| Top-k passages (100 search q) | k = 3 | 75.0% | $0.0015 | |
+| | **k = 5** | 84.0% | $0.0016 | **kept** |
+| | k = 8 | 85.0% | $0.0020 | +1 point for +21% cost |
+| Model (60-q stratified subset) | **Claude Haiku 5.5** | 91.7% (judge: 89% faithful) | **$0.0012** | **default** |
+| | Claude Sonnet 5.5 | 100% (judge: 91% faithful) | $0.025 | 21× cost: for hard cases only |
+
+Retrieval tuning (v1 → v3, 200 held-out questions): keyword Hit@5 0.65 → hybrid search with weighted
+Reciprocal Rank Fusion, weights tuned with Hyperopt on the train split, **0.705** (local embedder, no API cost).
+The keyword field boost (document title vs text) was tuned the same way: best weight ≈ 0 (`results/boost_tuning.json`).
+Every run is logged to MLflow (`scripts/log_to_mlflow.py`); every request is traced in Langfuse.
+
+**Stack:** Python · Claude API (tool use, structured output) · LangChain (comparison) · Qdrant hybrid search
+(keyword + vector, RRF) · local embeddings (bge-small, ONNX) · Hyperopt · FastAPI + Pydantic · MCP server ·
+Langfuse (tracing, feedback scores) · MLflow · Docker Compose · Terraform (AWS) · pytest + GitHub Actions
+(lint, 60 tests, Docker build, evaluation gate).
 
 ## Data
 Public IPCC reports, split into 300-word chunks with 100-word overlap, each with its page number for citations:
@@ -19,7 +62,7 @@ Plus, for the agent:
 
 | Source | What | Where |
 |---|---|---|
-| 6 open-access papers (CC BY) on Italian / Lecce coastal flooding, extreme sea levels, past European floods | 256 chunks, own Qdrant collection | `data/raw/papers/SOURCES.md` |
+| 6 open-access papers (CC BY) on Italian / Lecce coastal flooding, extreme sea levels, past European floods, + the method sections of my own coastal-flooding READMEs (cited by section) | 265 chunks, own Qdrant collection | `data/raw/papers/SOURCES.md` |
 | My Lecce coastal-flooding results ([coastal-flooding](https://github.com/Hanenlouati/coastal-flooding), v2 model, k = 0.005): storm flooding (10-, 50-, 100-year extreme sea level), SSP2-4.5 / SSP5-8.5, 2020–2080, for the whole coast and 8 areas (Torre Rinalda … Frigole) | 216-row table | `data/public/lecce_flood_by_area.csv` |
 
 The PDFs are not stored in the repo (`data/raw/` is git-ignored); `data/raw/papers/SOURCES.md` lists where to get them.
@@ -38,7 +81,7 @@ sum is about 1% above the whole-coast value; the tool tells the agent never to a
   (chunks overlap by 100 words, so a neighbour contains part of the same text).
 - **Page Hit Rate@5:** any result from the source page.
 
-## Results (same 500 questions, k = 5)
+## Retrieval results (same 500 questions, k = 5)
 
 | Version | Search | Exact Hit@5 | Exact MRR | Overlap Hit@5 | Overlap MRR | Page Hit@5 |
 |---|---|---|---|---|---|---|
@@ -161,7 +204,24 @@ calling (`src/coastal/agent.py`), no framework, so every step is visible.
 
 First tests on an earlier corpus showed why numbers belong in a structured tool: read from PDF text, the
 agent misread values and mixed units, while the table tool answered every number question correctly.
-The agent evaluation is being redone on the final corpus, with questions I write and check myself.
+
+**Evaluation** (results at the top): flood and mixed questions are generated from the flood table with a fixed
+seed, so the right number is known; IPCC questions come from the held-out question set with their source page;
+paper questions name the expected document. A first judge run marked only 55% of answers faithful: it was
+reading tool results cut at 6,000 characters, so it missed passages the agent had really retrieved. With the full
+results and claim-level grading the judge's remaining flags are real slips (a citation to a reference the README
+does not contain, one generalisation across two papers). Remaining misses: generic IPCC questions answered from a
+neighbouring section, and one paper question answered from the IPCC reports instead of Kirezci et al.
+
+## Monitoring and deployment
+
+- **Langfuse:** one trace per question with the agent loop, every tool call and every Claude call (model, tokens,
+  cost, latency). The API's `request_id` is the trace id, so `POST /feedback` (👍/👎) lands as a score on the
+  answer's trace. Off without `LANGFUSE_*` keys (tests, CI).
+- **CI evaluation gate:** `scripts/eval_gate.py` runs the real agent on 12 known-answer questions (~$0.01) and
+  fails the build below 90%; it needs the `ANTHROPIC_API_KEY` repository secret and is skipped without it.
+- **AWS with Terraform** (`infra/terraform/`): ECR + one EC2 instance running the Compose stack, keys in SSM
+  Parameter Store, no SSH, IMDSv2, encrypted disk, budget alert. About $15–20/month; not deployed by default.
 
 ## API, MCP server and Docker
 The assistant runs as three containers (`docker-compose.yml`):
@@ -222,7 +282,7 @@ PYTHONPATH=src uv run python -m coastal.agent "How deep will floods be in Lecce 
 ```
 
 ## Tests and CI
-56 unit tests run in a few seconds with no API key and no money spent: Claude is replaced by scripted
+60 unit tests run in a few seconds with no API key and no money spent: Claude is replaced by scripted
 replies, so the tests check our code (agent tool loop, refusals, tool errors, forced last answer,
 re-ranker JSON fallback, RRF fusion, chunking, the flood table, API validation and error codes, the MCP
 server through the official MCP client) and not the model.
@@ -235,6 +295,6 @@ uv run pytest
 ```
 
 ## Roadmap
-Done: tests + CI, FastAPI + Pydantic API, MCP flood server, Docker Compose.
-Next (details in `PLAN.md`): gold question set, agent evaluation and model comparison, evaluation gate in
-GitHub Actions, Langfuse tracing, MLflow, AWS with Terraform.
+Done: hybrid RAG, agent, 150-question evaluation, model / top-k / framework selection, FastAPI + MCP + Docker,
+CI with an evaluation gate, Langfuse, MLflow, Terraform. Next: an expert-checked question set (questions I write
+and verify myself), routing hard questions to the stronger model, a small web UI, and the AWS deployment.

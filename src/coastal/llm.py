@@ -15,6 +15,8 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+from coastal import tracing  # noqa: E402  (reads the Langfuse keys loaded above)
+
 FAST_MODEL = os.getenv("FAST_MODEL", "claude-haiku-5-5")
 STRONG_MODEL = os.getenv("STRONG_MODEL", "claude-sonnet-5-5")
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
@@ -33,11 +35,17 @@ def client() -> anthropic.Anthropic:
     return _client
 
 
+@tracing.traced("claude", as_type="generation")
 def create(model: str, **params):
-    """messages.create, with server-side fallbacks switched on where the model supports them."""
+    """messages.create, with server-side fallbacks switched on where the model supports them; traced in Langfuse."""
     if model in FALLBACK_MODELS:
-        return client().beta.messages.create(model=model, betas=[FALLBACK_BETA], fallbacks="default", **params)
-    return client().messages.create(model=model, **params)
+        response = client().beta.messages.create(model=model, betas=[FALLBACK_BETA], fallbacks="default", **params)
+    else:
+        response = client().messages.create(model=model, **params)
+    usage = usage_of(response)
+    tracing.generation(getattr(response, "model", model), usage, cost_usd(model, usage), text_of(response),
+                       response.stop_reason)
+    return response
 
 
 def text_of(response) -> str:

@@ -36,11 +36,54 @@ PAPERS = {
     "Kirezci_2020_extreme_sea_levels": "Kirezci et al. 2020",
     "Vafeidis_2019_water_level_attenuation": "Vafeidis et al. 2019",
 }
+# My own public method write-ups (github.com/Hanenlouati/coastal-flooding, commit 50f8d78), Markdown.
+# Only the method sections are indexed: the main README's "Key results" are v1 numbers, while the flood tool
+# serves v2, so including them would give two different answers to one question.
+DOCS_MD = {
+    "coastal_flooding_README": ("Lecce flood model, README", ["", "Method", "Data sources"]),
+    "coastal_flooding_v2_README": ("Lecce flood model v2, README",
+                                   ["", "What changes from v1", "Equations", "Sensitivity test (k and α)",
+                                    "Results for Lecce (extreme sea level)"]),
+}
 REFS = re.compile(r"^\s*(References|Bibliography|Riferimenti)\s*\d*\s*$", re.M | re.I)
 
 
 def cite_paper(chunk: dict) -> str:
-    return f"{chunk['source']}, p.{chunk['page']}"
+    """PDF pages are numbers, Markdown sections are titles: [Kirezci et al. 2020, p.4], [... README, § Method]."""
+    page = chunk["page"]
+    return f"{chunk['source']}, p.{page}" if isinstance(page, int) else f"{chunk['source']}, § {page}"
+
+
+def markdown_sections(text: str) -> list[tuple[str, str]]:
+    """(title, plain text) per level-2 section; level-3 sections stay inside their parent. "" = the intro."""
+    sections, title, lines = [], "", []
+    for line in text.splitlines():
+        if line.startswith("## "):
+            sections.append((title, lines))
+            title, lines = line[3:].strip(), []
+        elif not line.startswith("# "):
+            lines.append(line)
+    sections.append((title, lines))
+    out = []
+    for title, body in sections:
+        plain = "\n".join(body)
+        plain = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", plain)          # images and badges
+        plain = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", plain)      # links -> their text
+        plain = re.sub(r"[*`]", "", plain)
+        out.append((title, " ".join(plain.split())))
+    return out
+
+
+def build_markdown_chunks() -> list[dict]:
+    chunks = []
+    for doc, (source, keep) in DOCS_MD.items():
+        for i, (title, text) in enumerate(markdown_sections((PAPER_DIR / f"{doc}.md").read_text())):
+            if title not in keep or len(text.split()) <= 30:
+                continue
+            for j, piece in enumerate(chunk_words(text)):
+                chunks.append({"id": f"{doc}_s{i}_c{j}", "doc": doc, "source": source,
+                               "page": title or "Overview", "text": piece})
+    return chunks
 
 
 def build_chunks() -> list[dict]:
@@ -61,7 +104,7 @@ def build_chunks() -> list[dict]:
                                    "page": p["page"], "text": piece})
             if ref:
                 break
-    return chunks
+    return chunks + build_markdown_chunks()
 
 
 class PaperSearch:

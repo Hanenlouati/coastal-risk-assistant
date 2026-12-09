@@ -1,0 +1,1935 @@
+{
+ "summary": {
+  "model": "claude-haiku-5-5",
+  "judge": "claude-sonnet-5-5",
+  "questions": 150,
+  "pass_rate_by_group": {
+   "flood": 1.0,
+   "ipcc": 0.783,
+   "papers": 0.9,
+   "mixed": 1.0,
+   "off_topic": 1.0
+  },
+  "ci95_by_group": {
+   "flood": [
+    0.912,
+    1.0
+   ],
+   "ipcc": [
+    0.664,
+    0.869
+   ],
+   "papers": [
+    0.744,
+    0.965
+   ],
+   "mixed": [
+    0.722,
+    1.0
+   ],
+   "off_topic": [
+    0.722,
+    1.0
+   ]
+  },
+  "n_by_group": {
+   "flood": 40,
+   "ipcc": 60,
+   "papers": 30,
+   "mixed": 10,
+   "off_topic": 10
+  },
+  "overall_pass_rate": 0.893,
+  "overall_ci95": [
+   0.834,
+   0.933
+  ],
+  "judge_relevant": 0.936,
+  "judge_faithful": 0.836,
+  "judge_faithful_ci95": [
+   0.766,
+   0.888
+  ],
+  "cost_usd": {
+   "agent": 0.1911,
+   "judge": 2.0598,
+   "agent_per_question": 0.00127
+  },
+  "latency_s": {
+   "median": 3.98,
+   "max": 14.66
+  }
+ },
+ "questions": [
+  {
+   "group": "flood",
+   "question": "How much land floods at the whole Lecce coast in a 10-year storm in 2020 under SSP5-8.5?",
+   "expected": 2.6989,
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "flood_metrics"
+   ],
+   "answer": "In a 10-year storm in 2020 under SSP5-8.5, the modelled flooded area on the whole Lecce coast is about 2.70 km² (2.6989 km²), with a mean depth of 0.415 m and a maximum of 0.82 m [Lecce flood model]. The model covers storm extreme sea levels only and has no permanent (mean sea level) flooding, so this is storm flooding, not chronic inundation [Lecce flood model]."
+  },
+  {
+   "group": "flood",
+   "question": "How deep is the flooding on average at the whole Lecce coast during a 100-year storm in 2060 under SSP2-4.5?",
+   "expected": 0.458,
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "flood_metrics"
+   ],
+   "answer": "On the whole Lecce coast, the mean flood depth during a 100-year storm in 2060 under SSP2-4.5 is 0.458 m, with a maximum of 0.96 m, over a flooded area of 3.8 km² and a volume of 1.74 million m³ [Lecce flood model]. This figure is for the extreme-sea-level storm only; the model has no permanent (mean sea level) flooding, and the mean is averaged over the flooded area."
+  },
+  {
+   "group": "flood",
+   "question": "What is the maximum flood depth at the whole Lecce coast in a 10-year storm in 2060 under SSP2-4.5?",
+   "expected": 0.86,
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "flood_metrics"
+   ],
+   "answer": "The maximum flood depth on the whole Lecce coast in a 10-year storm in 2060 under SSP2-4.5 is 0.86 m. The flooded area is 2.84 km², with a mean depth of 0.434 m and a volume of 1.23 million m³ [Lecce flood model]."
+  },
+  {
+   "group": "flood",
+   "question": "What volume of water floods the whole Lecce coast in a 50-year storm in 2020 under SSP2-4.5?",
+   "expected": 1.4207,
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "flood_metrics"
+   ],
+   "answer": "In a 50-year storm in 2020 under SSP2-4.5, the whole Lecce coast floods with about **1.42 million m³** of water (1.4207 million m³). The flooded area is about 3.29 km², with a mean depth of 0.43 m and a maximum depth of 0.89 m [Lecce flood model]. These figures are for the whole-domain row, not a sum of the sub-areas, which overlap."
+  },
+  {
+   "group": "flood",
+   "question": "How much land floods at the whole Lecce coast in a 10-year storm in 2080 under SSP2-4.5?",
+   "expected": 3.4685,
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "flood_metrics"
+   ],
+   "answer": "In a 10-year storm in 2080 under SSP2-4.5, the model projects about **3.47 km²** of flooding across the whole Lecce coast, with a mean depth of 0.437 m, a maximum depth of 0.91 m and a flood volume of 1.51 million m³ [Lecce flood model]. The model covers storm events only, not permanent inundation from mean sea level, so these figures are not a total land-loss estimate."
+  },
+  {
+   "group": "flood",
+   "question": "How deep is the flooding on average at the whole Lecce coast during a 50-year storm in 2080 under SSP5-8.5?",
+   "expected": 0.46,
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "flood_metrics"
+   ],
+   "answer": "During a 50-year storm in 2080 under SSP5-8.5, the mean flood depth across the whole Lecce coast is 0.46 m, with a maximum of 0.96 m. The flooded area is about 3.82 km², and the flood volume is about 1.76 million m³ [Lecce flood model]. These figures cover extreme sea-level events only and exclude permanent mean-sea-level flooding, so they are not a total inundation picture [Lecce flood model]."
+  },
+  {
+   "group": "flood",
+   "question": "What is the maximum flood depth at the whole Lecce coast in a 50-year storm in 2060 under SSP5-8.5?",
+   "expected": 0.93,
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "flood_metrics"
+   ],
+   "answer": "The modelled maximum flood depth on the whole Lecce coast in a 50-year storm in 2060 under SSP5-8.5 is 0.93 m [Lecce flood model]. The same run gives a flooded area of 3.62 km², a mean depth of 0.449 m and a volume of 1.63 million m³ [Lecce flood model]. The model covers extreme sea levels only and has no permanent mean-sea-level flooding [Lecce flood model]."
+  },
+  {
+   "group": "flood",
+   "question": "What volume of water floods the whole Lecce coast in a 100-year storm in 2060 under SSP5-8.5?",
+   "expected": 1.7177,
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "flood_metrics"
+   ],
+   "answer": "The modelled flood volume for the whole Lecce coast in a 100-year storm in 2060 under SSP5-8.5 is about 1.72 million m³ (1.7177 million m³). The same run gives a flooded area of 3.76 km², a mean depth of 0.46 m and a maximum depth of 0.96 m [Lecce flood model]. The model covers storm extreme sea levels only, with no permanent mean-sea-level flooding, so these figures exclude that component [Lecce flood model]."
+  },
+  {
+   "group": "flood",
+   "question": "How much land floods at Torre Rinalda in a 100-year storm in 2020 under SSP5-8.5?",
+   "expected": 0.0715,
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "flood_metrics"
+   ],
+   "answer": "In the Lecce flood model, a 100-year storm in 2020 under SSP5-8.5 floods about 0.0715 km² at Torre Rinalda [Lecce flood model]. The mean flood depth is 0.463 m, the maximum depth is 0.87 m, and the flood volume is 0.0331 million m³ [Lecce flood model]. These figures cover storm surge and waves only, not permanent mean-sea-level flooding [Lecce flood model]."
+  },
+  {
+   "group": "flood",
+   "question": "How deep is the flooding on average at Torre Rinalda during a 50-year storm in 2020 under SSP5-8.5?",
+   "expected": 0.59,
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "flood_metrics"
+   ],
+   "answer": "During a 50-year storm in 2020 under SSP5-8.5, the mean flood depth at Torre Rinalda is 0.59 m, with a maximum of 0.85 m, over a flooded area of 0.0472 km² [Lecce flood model]. This is a storm-surge-only model result (extreme sea levels, with no permanent mean-sea-level flooding), and it includes the +0.367 m datum correction and vertical land movement [Lecce flood model]."
+  },
+  {
+   "group": "flood",
+   "question": "What is the maximum flood depth at Torre Rinalda in a 10-year storm in 2060 under SSP5-8.5?",
+   "expected": 0.84,
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "flood_metrics"
+   ],
+   "answer": "The maximum flood depth at Torre Rinalda in a 10-year storm in 2060 under SSP5-8.5 is 0.84 m, with a flooded area of 0.047 km² and a mean depth of 0.583 m [Lecce flood model]. The model covers storm flooding only (no permanent mean-sea-level flooding), so this figure excludes that component."
+  },
+  {
+   "group": "flood",
+   "question": "What volume of water floods Torre Rinalda in a 10-year storm in 2080 under SSP2-4.5?",
+   "expected": 0.0337,
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "flood_metrics"
+   ],
+   "answer": "In a 10-year storm in 2080 under SSP2-4.5, the model projects a flood volume of about 0.034 million m³ (roughly 33,700 m³) at Torre Rinalda. The flooded area is 0.0727 km², with a mean depth of 0.463 m and a maximum depth of 0.88 m [Lecce flood model]. These are extreme-sea-level storm results only, and the model has no permanent mean-sea-level flooding."
+  },
+  {
+   "group": "flood",
+   "question": "How much land floods at Spiaggiabella in a 50-year storm in 2080 under SSP5-8.5?",
+   "expected": 0.5872,
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "flood_metrics"
+   ],
+   "answer": "At Spiaggiabella, a 50-year storm in 2080 under SSP5-8.5 floods about 0.59 km² (0.5872 km²), with a mean depth of 0.33 m, a maximum depth of 0.96 m, and a flood volume of about 0.19 million m³ [Lecce flood model]. The model covers extreme sea levels only, so these figures do not include permanent flooding from mean sea-level rise."
+  },
+  {
+   "group": "flood",
+   "question": "How deep is the flooding on average at Spiaggiabella during a 10-year storm in 2020 under SSP2-4.5?",
+   "expected": 0.366,
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "flood_metrics"
+   ],
+   "answer": "At Spiaggiabella, the mean flood depth during a 10-year storm in 2020 under SSP2-4.5 is 0.366 m, with a maximum depth of 0.81 m and a flooded area of 0.2773 km² [Lecce flood model]. This is the model's output for that single scenario and year; the model covers extreme sea levels only, so it gives no permanent (mean sea level) flooding."
+  },
+  {
+   "group": "flood",
+   "question": "What is the maximum flood depth at Spiaggiabella in a 50-year storm in 2020 under SSP5-8.5?",
+   "expected": 0.88,
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "flood_metrics"
+   ],
+   "answer": "The maximum flood depth at Spiaggiabella in a 50-year storm in 2020 under SSP5-8.5 is 0.88 m, with a flooded area of 0.334 km², a mean depth of 0.372 m and a volume of 0.1241 million m³ [Lecce flood model]."
+  },
+  {
+   "group": "flood",
+   "question": "What volume of water floods Spiaggiabella in a 50-year storm in 2040 under SSP5-8.5?",
+   "expected": 0.154,
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "flood_metrics"
+   ],
+   "answer": "In the Lecce flood model, a 50-year storm in 2040 under SSP5-8.5 floods about **0.154 million m³** (about 154,000 m³) in Spiaggiabella. The flooded area is 0.4754 km², with a mean depth of 0.324 m and a maximum depth of 0.9 m [Lecce flood model]. These figures come from a model that covers extreme sea levels only and has no permanent mean-sea-level flooding."
+  },
+  {
+   "group": "flood",
+   "question": "How much land floods at Idume in a 100-year storm in 2080 under SSP2-4.5?",
+   "expected": 0.8875,
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "flood_metrics"
+   ],
+   "answer": "In a 100-year storm in 2080 under SSP2-4.5, about 0.89 km² floods at Idume, with a mean depth of 0.44 m, a maximum depth of 1.02 m and a flood volume of about 0.39 million m³ [Lecce flood model]. These figures cover storm flooding only; the model excludes permanent flooding from mean sea-level rise [Lecce flood model]."
+  },
+  {
+   "group": "flood",
+   "question": "How deep is the flooding on average at Idume during a 10-year storm in 2020 under SSP2-4.5?",
+   "expected": 0.322,
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "flood_metrics"
+   ],
+   "answer": "At Idume, a 10-year storm in 2020 under SSP2-4.5 gives a mean flood depth of 0.322 m, with a maximum of 0.81 m, over a flooded area of 0.6678 km² [Lecce flood model]. The model covers extreme sea levels only, so permanent mean-sea-level flooding is not included."
+  },
+  {
+   "group": "flood",
+   "question": "What is the maximum flood depth at Idume in a 100-year storm in 2060 under SSP5-8.5?",
+   "expected": 0.95,
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "flood_metrics"
+   ],
+   "answer": "The maximum flood depth at Idume in a 100-year storm in 2060 under SSP5-8.5 is 0.95 m [Lecce flood model]. The same run gives a flooded area of 0.8188 km², a mean depth of 0.394 m and a volume of 0.3227 million m³ [Lecce flood model]. These are model results for extreme sea levels only, with no permanent mean-sea-level flooding included [Lecce flood model]."
+  },
+  {
+   "group": "flood",
+   "question": "What volume of water floods Idume in a 50-year storm in 2060 under SSP5-8.5?",
+   "expected": 0.3051,
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "flood_metrics"
+   ],
+   "answer": "In the Lecce flood model, a 50-year storm in 2060 under SSP5-8.5 floods about 0.31 million m³ (0.305 million m³) of water in Idume [Lecce flood model]. The flooded area is 0.80 km², with a mean depth of 0.38 m and a maximum depth of 0.93 m [Lecce flood model]. These figures come from a bathtub model of extreme sea levels only, so they exclude permanent mean-sea-level flooding [Lecce flood model]."
+  },
+  {
+   "group": "flood",
+   "question": "How much land floods at Torre Chianca in a 50-year storm in 2020 under SSP2-4.5?",
+   "expected": 0.231,
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "flood_metrics"
+   ],
+   "answer": "At Torre Chianca, a 50-year storm in 2020 under SSP2-4.5 floods about 0.231 km² (mean depth 0.373 m, maximum depth 0.89 m, volume 0.0861 million m³) [Lecce flood model]. The model covers storm extreme sea levels only and has no permanent mean-sea-level flooding, so this is storm flooding, not chronic inundation."
+  },
+  {
+   "group": "flood",
+   "question": "How deep is the flooding on average at Torre Chianca during a 100-year storm in 2080 under SSP5-8.5?",
+   "expected": 0.42,
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "flood_metrics"
+   ],
+   "answer": "During a 100-year storm in 2080 under SSP5-8.5, the mean flood depth at Torre Chianca is 0.42 m, with a maximum of 0.98 m [Lecce flood model]. The flooded area is 0.26 km², and the flood volume is 0.11 million m³ [Lecce flood model]."
+  },
+  {
+   "group": "flood",
+   "question": "What is the maximum flood depth at Torre Chianca in a 10-year storm in 2080 under SSP5-8.5?",
+   "expected": 0.9,
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "flood_metrics"
+   ],
+   "answer": "The maximum flood depth at Torre Chianca in a 10-year storm in 2080 under SSP5-8.5 is 0.9 m, with a flooded area of 0.2367 km², a mean depth of 0.38 m and a volume of 0.09 million m³ [Lecce flood model]."
+  },
+  {
+   "group": "flood",
+   "question": "What volume of water floods Torre Chianca in a 100-year storm in 2060 under SSP2-4.5?",
+   "expected": 0.1052,
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "flood_metrics"
+   ],
+   "answer": "In a 100-year storm in 2060 under SSP2-4.5, the model projects a flood volume of about 0.105 million m³ (roughly 105,000 m³) at Torre Chianca [Lecce flood model]. The flooded area is 0.2566 km², with a mean depth of 0.41 m and a maximum depth of 0.96 m [Lecce flood model]. These figures come from a model that covers extreme sea levels only, not permanent mean-sea-level flooding [Lecce flood model]."
+  },
+  {
+   "group": "flood",
+   "question": "How much land floods at Zona Montegrappa in a 10-year storm in 2080 under SSP2-4.5?",
+   "expected": 0.1777,
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "flood_metrics"
+   ],
+   "answer": "In the Lecce flood model, a 10-year storm in 2080 under SSP2-4.5 floods about 0.18 km² (0.1777 km², roughly 18 hectares) at Zona Montegrappa [Lecce flood model]. The mean flood depth is 0.385 m, the maximum is 0.9 m, and the flood volume is 0.0684 million m³ [Lecce flood model]. These figures cover extreme sea-level events only and exclude permanent mean-sea-level flooding [Lecce flood model]."
+  },
+  {
+   "group": "flood",
+   "question": "How deep is the flooding on average at Zona Montegrappa during a 50-year storm in 2060 under SSP2-4.5?",
+   "expected": 0.393,
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "flood_metrics"
+   ],
+   "answer": "The mean flood depth at Zona Montegrappa during a 50-year storm in 2060 under SSP2-4.5 is 0.393 m, with a maximum of 0.92 m, over a flooded area of 0.1875 km² [Lecce flood model]."
+  },
+  {
+   "group": "flood",
+   "question": "What is the maximum flood depth at Zona Montegrappa in a 10-year storm in 2020 under SSP2-4.5?",
+   "expected": 0.8,
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "flood_metrics"
+   ],
+   "answer": "The maximum flood depth at Zona Montegrappa in a 10-year storm in 2020 under SSP2-4.5 is 0.8 m [Lecce flood model]. For the same case, the mean depth is 0.376 m, the flooded area is 0.1298 km², and the volume is 0.0489 million m³ [Lecce flood model]."
+  },
+  {
+   "group": "flood",
+   "question": "What volume of water floods Zona Montegrappa in a 100-year storm in 2020 under SSP5-8.5?",
+   "expected": 0.067,
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "flood_metrics"
+   ],
+   "answer": "In the Lecce flood model, a 100-year storm in 2020 under SSP5-8.5 floods about **0.067 million m³ (roughly 67,000 m³)** in Zona Montegrappa [Lecce flood model]. The flooded area is 0.1756 km², with a mean depth of 0.381 m and a maximum depth of 0.89 m [Lecce flood model]. These figures cover extreme sea levels only and exclude permanent mean-sea-level flooding [Lecce flood model]."
+  },
+  {
+   "group": "flood",
+   "question": "How much land floods at Acquatina N in a 100-year storm in 2040 under SSP2-4.5?",
+   "expected": 0.4476,
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "flood_metrics"
+   ],
+   "answer": "At Acquatina N, a 100-year storm in 2040 under SSP2-4.5 floods about 0.45 km² (0.4476 km²), with a mean depth of 0.65 m, a maximum depth of 0.89 m, and a volume of about 0.29 million m³ [Lecce flood model]. This figure is from the model's storm-surge scenario and excludes permanent mean-sea-level flooding."
+  },
+  {
+   "group": "flood",
+   "question": "How deep is the flooding on average at Acquatina N during a 10-year storm in 2020 under SSP2-4.5?",
+   "expected": 0.571,
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "flood_metrics"
+   ],
+   "answer": "On the Lecce flood model, the mean flood depth at Acquatina N during a 10-year storm in 2020 under SSP2-4.5 is 0.571 m, with a maximum of 0.77 m and a flooded area of 0.4255 km² [Lecce flood model]. These figures come from the model's extreme-sea-level storm scenarios only, not from permanent mean-sea-level flooding."
+  },
+  {
+   "group": "flood",
+   "question": "What is the maximum flood depth at Acquatina N in a 50-year storm in 2020 under SSP5-8.5?",
+   "expected": 0.84,
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "flood_metrics"
+   ],
+   "answer": "The maximum flood depth at Acquatina N in a 50-year storm in 2020 under SSP5-8.5 is 0.84 m [Lecce flood model]. The same run gives a mean depth of 0.627 m over a flooded area of 0.4391 km² and a volume of 0.2752 million m³ [Lecce flood model]."
+  },
+  {
+   "group": "flood",
+   "question": "What volume of water floods Acquatina N in a 100-year storm in 2040 under SSP5-8.5?",
+   "expected": 0.2954,
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "flood_metrics"
+   ],
+   "answer": "Acquatina N would see a flood volume of about 0.30 million m³ (0.2954 million m³) in a 100-year storm in 2040 under SSP5-8.5. The flooded area is 0.4483 km², with mean depth 0.659 m and maximum depth 0.89 m [Lecce flood model]. These are storm-surge-only extreme sea levels, not permanent mean-sea-level flooding, and the model's projections stop at 2080."
+  },
+  {
+   "group": "flood",
+   "question": "How much land floods at Acquatina S in a 10-year storm in 2060 under SSP5-8.5?",
+   "expected": 0.883,
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "flood_metrics"
+   ],
+   "answer": "At Acquatina S, a 10-year storm in 2060 under SSP5-8.5 floods about 0.883 km² in the model, with a mean depth of 0.465 m and a maximum depth of 0.87 m [Lecce flood model]. The model covers extreme sea levels only and does not include permanent (mean sea level) flooding, so this figure excludes that component [Lecce flood model]."
+  },
+  {
+   "group": "flood",
+   "question": "How deep is the flooding on average at Acquatina S during a 50-year storm in 2040 under SSP5-8.5?",
+   "expected": 0.485,
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "flood_metrics"
+   ],
+   "answer": "On the Lecce flood model, the mean flood depth at Acquatina S during a 50-year storm in 2040 under SSP5-8.5 is 0.485 m, with a maximum depth of 0.9 m and a flooded area of 0.9017 km² [Lecce flood model]. The model covers extreme sea levels only, so it gives no permanent (mean sea level) flooding for this case."
+  },
+  {
+   "group": "flood",
+   "question": "What is the maximum flood depth at Acquatina S in a 100-year storm in 2080 under SSP5-8.5?",
+   "expected": 0.98,
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "flood_metrics"
+   ],
+   "answer": "The maximum flood depth at Acquatina S in a 100-year storm in 2080 under SSP5-8.5 is 0.98 m [Lecce flood model]. The same run gives a flooded area of 0.9558 km², a mean depth of 0.565 m and a volume of 0.5397 million m³ [Lecce flood model]. These are extreme-sea-level storm floods only, with no permanent inundation from mean sea level [Lecce flood model]."
+  },
+  {
+   "group": "flood",
+   "question": "What volume of water floods Acquatina S in a 10-year storm in 2020 under SSP2-4.5?",
+   "expected": 0.3512,
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "flood_metrics"
+   ],
+   "answer": "In a 10-year storm in 2020 under SSP2-4.5, the model gives a flood volume of about 0.35 million m³ for Acquatina S. The flooded area is 0.83 km², with a mean depth of 0.42 m and a maximum depth of 0.8 m [Lecce flood model]."
+  },
+  {
+   "group": "flood",
+   "question": "How much land floods at Frigole in a 100-year storm in 2020 under SSP2-4.5?",
+   "expected": 0.408,
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "flood_metrics"
+   ],
+   "answer": "In the Lecce flood model, a 100-year storm in 2020 under SSP2-4.5 floods about 0.41 km² at Frigole. The mean flood depth is 0.42 m, the maximum depth is 0.91 m, and the flood volume is about 0.17 million m³ [Lecce flood model]. The model covers extreme sea levels only, not permanent inundation from mean sea level."
+  },
+  {
+   "group": "flood",
+   "question": "How deep is the flooding on average at Frigole during a 10-year storm in 2080 under SSP5-8.5?",
+   "expected": 0.415,
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "flood_metrics"
+   ],
+   "answer": "At Frigole, the model gives a mean flood depth of 0.415 m for a 10-year storm in 2080 under SSP5-8.5. The maximum depth is 0.9 m, over a flooded area of 0.4024 km² (volume 0.1669 million m³) [Lecce flood model]. These are storm-flood results only, with no permanent mean-sea-level flooding included."
+  },
+  {
+   "group": "flood",
+   "question": "What is the maximum flood depth at Frigole in a 50-year storm in 2060 under SSP5-8.5?",
+   "expected": 0.93,
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "flood_metrics"
+   ],
+   "answer": "The maximum flood depth at Frigole in a 50-year storm in 2060 under SSP5-8.5 is 0.93 m [Lecce flood model]. The same run gives a mean depth of 0.43 m over a flooded area of 0.4247 km² and a volume of 0.1826 million m³ [Lecce flood model]."
+  },
+  {
+   "group": "flood",
+   "question": "What volume of water floods Frigole in a 50-year storm in 2080 under SSP5-8.5?",
+   "expected": 0.1961,
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "flood_metrics"
+   ],
+   "answer": "In a 50-year storm in 2080 under SSP5-8.5, the flood volume at Frigole is about 0.196 million m³ (roughly 196,000 m³), over a flooded area of 0.44 km² with a mean depth of 0.44 m and a maximum depth of 0.96 m [Lecce flood model]. These are model results for the Lecce coast, not observations."
+  },
+  {
+   "group": "ipcc",
+   "question": "Is there reliable data on winter mixed-layer trends?",
+   "expected": "IPCC_AR6_WGI_Chapter09|16",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_ipcc",
+    "search_papers"
+   ],
+   "answer": "**No, not reliably at the global scale.** The IPCC AR6 says the shorter observational record in winter \"does not allow global winter mixed-layer trends to be reliably assessed\" [AR6 WGI Ch.9, p.16]. Winter mixed-layer depths deepening at about 10 m per decade have been reported at individual long-term mid-latitude monitoring sites [AR6 WGI Ch.9, p.16], but that is site-specific. Overall, the evidence that the mixed layer is globally deepening is limited [AR6 WGI Ch.9, p.16]. Projections of winter mixed-layer change have low confidence, and under high emissions the mixed layer is mostly projected to shoal, except at high latitudes where sea ice retreats [AR6 WGI Ch.9, p.17]. My paper search returned no studies on winter mixed-layer trends, so the site-level figures above come only from the IPCC's citation of Somavilla et al. (2017), which I did not read directly."
+  },
+  {
+   "group": "ipcc",
+   "question": "Why is meaningful public participation challenging to achieve?",
+   "expected": "08_SROCC_Ch04_FINAL|81",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_ipcc",
+    "search_papers"
+   ],
+   "answer": "Meaningful participation is hard mainly because its benefits depend on factors that are hard to build or measure. The IPCC notes there is limited evidence that participation per se improves environmental outcomes, and that the major determinants are tacit factors such as trust, environmental preferences, power relationships and the true motivations of sponsors and participants [SROCC Ch.4, p.81]. Participation has also fallen short of its anticipated benefits in several coastal settings, including Queensland, the Baltic Sea, England, Sweden and South Africa [SROCC Ch.4, p.81]. Outcomes are more likely when community and government stakeholders co-produce the participation objectives and process design, as found in the Netherlands [SROCC Ch.4, p.81]. Coastal adaptation also involves conflicting stakeholder interests: tourism operators may back beach nourishment while fishers oppose the sand mining it can require [SROCC Ch.4, p.69]. Finally, homeowners are often unwilling to pay for public protection even when they benefit directly, which complicates decisions about who bears the cost [SROCC Ch.4, p.69]. My searches did not turn up participation studies specific to Lecce or Puglia, so these points come from global and multi-country evidence."
+  },
+  {
+   "group": "ipcc",
+   "question": "What factors influence future changes in ocean heat content?",
+   "expected": "IPCC_AR6_WGI_Chapter09|22",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": false,
+   "tools": [
+    "search_ipcc"
+   ],
+   "answer": "Future ocean heat content (OHC) depends mainly on the emissions pathway, because added heat from the atmosphere dominates over centennial timescales, especially under high-emission scenarios [AR6 WGI Ch.9, p.22]. Ocean circulation also matters: redistributed heat, moved by changes in circulation, dominates historical OHC change, and the magnitude of the AMOC and Indonesian Throughflow affects future OHC change [AR6 WGI Ch.9, p.22]. Changes in northward ocean heat transport, including its increase toward the Arctic despite a weaker AMOC heat transport, partly explain recent Arctic OHC change (medium confidence) [AR6 WGI Ch.9, p.21]. Large volcanic eruptions can cause interannual to decadal cooling phases by transferring heat into the subsurface ocean [AR6 WGI Ch.9, p.21]. Model skill is a further source of uncertainty: models represent added heat better than circulation-driven redistribution, and higher ocean resolution improves the representation of vertical heat transport [AR6 WGI Ch.9, p.22]. The retrieved passages did not give projected OHC values for specific years or scenarios, so I cannot quantify these factors here."
+  },
+  {
+   "group": "ipcc",
+   "question": "What processes are integrated in estimating oceanic upward transport?",
+   "expected": "IPCC_AR6_WGI_Chapter09|34",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_ipcc",
+    "search_papers"
+   ],
+   "answer": "The IPCC AR6 does not list the processes in full. It says direct estimation of oceanic upward transport (Oyarzún and Brierley, 2019; Sylla et al., 2019) is a meaningful estimator of upwelling because it integrates all relevant processes, including changes in wind stress curl [AR6 WGI Ch.9, p.34]. The same passage links upwelling changes to wind stress curl and alongshore pressure gradients, which tend to follow alongshore wind changes [AR6 WGI Ch.9, p.34]. It also notes that projected changes in upper-ocean stratification are expected to confine upwelling vertical velocities closer to the surface (high confidence) [AR6 WGI Ch.9, p.34]. The approach is limited by the scarce evidence on vertical velocity in climate models and by processes missing from coarse-resolution climate models [AR6 WGI Ch.9, p.34]. My searches did not return a full list of the processes integrated in these estimates, so that list is missing from my sources."
+  },
+  {
+   "group": "ipcc",
+   "question": "Which glaciers in Norway have all retreated since 2000?",
+   "expected": "IPCC_AR6_WGI_Chapter09|65",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "web_search",
+    "search_ipcc"
+   ],
+   "answer": "The IPCC does not name the glaciers. It says that glacier records starting in 1960 in Norway show that half of the observed glaciers advanced in the 1990s but all have retreated since 2000 (Andreassen et al., 2020) [AR6 WGI Ch.9, p.65]. The tools don't give a full list of which glaciers that covers. NVE says six long-term front-position records on Jostedalsbreen were terminated after 2000 due to extensive retreat [web: wgms.ch]. The \"since 2000\" claim depends on the measure used. Nigardsbreen's terminus advanced about 280 m from 1988 to 2003 and has retreated only since 2003 [web: www.nve.no]. Engabreen advanced to 1999 and then retreated, with about 317 m of retreat from 1999 to 2013 [web: glacierchange.blog]. For a definitive per-glacier list, you would need the NVE glacier data portal or the Andreassen et al. (2020) dataset."
+  },
+  {
+   "group": "ipcc",
+   "question": "How does PISM simulate the Antarctic Ice Sheet's future response?",
+   "expected": "08_SROCC_Ch04_FINAL|29",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_ipcc",
+    "search_papers"
+   ],
+   "answer": "PISM (Parallel Ice Sheet Model) links grounded-ice, streaming and ice-shelf flow, and its grounding lines move freely, which the IPCC notes is needed to capture marine ice sheet instability (MISI) [SROCC Ch.4, p.29]. Its sub-ice melt is parameterised by applying melt under partially grounded grid cells, so results are sensitive to subsurface ocean warming, although the IPCC notes this approach is contested [SROCC Ch.4, p.29]. Golledge et al. (2015) used PISM with RCP emission scenarios, but the model was not calibrated to observations and gave no probability distribution [SROCC Ch.4, p.29]. Golledge et al. (2019) updated the climate forcing to CMIP5-based RCP forcing, calibrated sub-ice ocean melt to observations, and added an offline intermediate-complexity climate model to capture ice–climate feedbacks [SROCC Ch.4, p.29]. Those runs covered only RCP4.5 and RCP8.5 and stopped at 2100 [SROCC Ch.4, p.29]. Including meltwater-driven climate feedbacks nearly doubled the estimated Antarctic contribution to global mean sea-level rise in 2100, from 2.4 to 4.6 cm under RCP4.5 and from 7.7 to 14 cm under RCP8.5 [SROCC Ch.4, p.29]. The IPCC sources I found stop at 2021, and I did not find a newer PISM Antarctic study, so later work may be missing."
+  },
+  {
+   "group": "ipcc",
+   "question": "What is the range of global mean sea level variation over the last 2400 years?",
+   "expected": "08_SROCC_Ch04_FINAL|14",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_ipcc"
+   ],
+   "answer": "Global mean sea level varied by about ±9 cm over the 2400 years before the 20th century, with a 5–95% uncertainty range of ±7 to ±11 cm (Kopp et al., 2016) [SROCC Ch.4, p.14]. The assessment has medium confidence [SROCC Ch.4, p.14]. This is more tightly bounded than the AR5 estimate of less than ±25 cm over the same period [SROCC Ch.4, p.14]. The estimate is based on proxy-based regional relative sea-level reconstructions corrected for glacial isostatic adjustment [SROCC Ch.4, p.14]. Sea level has risen faster since 1900 than over any preceding century in at least the last 3000 years (high confidence) [AR6 WGI SPM, p.8]."
+  },
+  {
+   "group": "ipcc",
+   "question": "What is the importance of addressing vulnerability in adaptation planning?",
+   "expected": "08_SROCC_Ch04_FINAL|88",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_ipcc",
+    "search_papers"
+   ],
+   "answer": "Addressing vulnerability is central to adaptation because the IPCC recommends that planners \"explicitly address vulnerability and equity implications to achieve enduring, enabling impact of responses (high confidence)\" [SROCC Ch.4, p.88]. The IPCC also states that climate risk is \"not only hazard-driven, but also a sociopolitical and economic phenomenon\" that changes with societal and institutional conditions [SROCC Ch.4, p.48]. Its guidance includes exposing the drivers of structural inequity and building community capabilities to respond to sea-level rise [SROCC Ch.4, p.88]. For the Lecce coast, a study argues that an inclusive, participatory approach grounded in evidence is essential to avoid maladaptive outcomes [Mannarini et al. 2025 (Lecce), p.14]. Its flood maps can identify priority areas for mitigation investment and relatively safer areas for long-term urban planning [Mannarini et al. 2025 (Lecce), p.14]. I did not find a specific vulnerability assessment for Lecce in these sources, so local vulnerability (population, assets, social groups) remains a gap."
+  },
+  {
+   "group": "ipcc",
+   "question": "What factors influence the costs of hard coastal protection?",
+   "expected": "08_SROCC_Ch04_FINAL|68",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_ipcc",
+    "search_papers"
+   ],
+   "answer": "Hard protection unit costs depend on building or fill material, labour cost, urban versus rural setting, and hydraulic loads, and data on them exist for only a few countries [SROCC Ch.4, p.68]. Maintenance is a major cost driver: for some infrastructure such as surge barriers, maintenance costs are poorly described and more uncertain, and if protection is widely practised through the 21st century, most costs will be maintenance rather than capital [SROCC Ch.4, p.68]. Maintenance costs for dunes and similar measures range from almost nothing to several million USD per km, though usually at the lower end [SROCC Ch.4, p.68]. Technological challenges can make protection very expensive and unaffordable in some areas [SROCC Ch.4, p.68]. The relative cost burden also differs by country, with small island states facing much higher shares of GDP than others [SROCC Ch.4, p.57]. My paper search did not return cost-specific studies for Italian or Lecce seawalls, so local cost figures are not available from these sources."
+  },
+  {
+   "group": "ipcc",
+   "question": "What is contributing to ice loss in polar regions?",
+   "expected": "08_SROCC_Ch04_FINAL|26",
+   "pass": false,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_ipcc"
+   ],
+   "answer": "Ice loss in polar regions comes mainly from warming oceans and warming air. In Greenland, the losses come from both surface melt, which is increasingly dominant, and faster discharge from retreating outlet glaciers. Atmospheric circulation variability also drives short-term changes in Greenland's surface mass balance [AR6 WGI Ch.9, p.5; AR6 WGI Ch.9, p.46; AR6 WGI Ch.9, p.50]. In Antarctica, West Antarctic outlet-glacier losses, which dominate ice-sheet losses since 1992, are mainly caused by ice-shelf basal melt from ocean warming, and locally by ice-shelf disintegration after strong surface melt [AR6 WGI Ch.9, p.5]. The IPCC passages I retrieved do not explain the causes of the sea-ice decline, so I can't say more on that point."
+  },
+  {
+   "group": "ipcc",
+   "question": "How have vulnerability indicators evolved since the AR5 report?",
+   "expected": "08_SROCC_Ch04_FINAL|49",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_ipcc",
+    "search_ipcc"
+   ],
+   "answer": "Since AR5, the IPCC's SROCC (2019) has kept the hazard, exposure and vulnerability risk framework but expanded how vulnerability is assessed. It reports that vulnerability has been considered more consistently in climate risk assessments since SREX, and that risk is treated as a sociopolitical and economic phenomenon as well as a hazard-driven one [SROCC Ch.4, p.48]. Exposure work now accounts for the sociodemographic characteristics of future populations and uses SSP-based population projections [SROCC Ch.4, p.48]. On indicators, SROCC cites modular vulnerability indicator sets that adapt to the hazard situation, vulnerability functions and thresholds, and non-compensatory aggregation, where proximity to the sea cannot be fully offset by wealth [SROCC Ch.4, p.49]. It also notes new data sources such as mobile phone data and gridded age/sex datasets [SROCC Ch.4, p.49]. My searches did not return AR6 WGI material on vulnerability indicators, so these findings cover only the period up to about 2019 and I cannot say how indicators changed after that."
+  },
+  {
+   "group": "ipcc",
+   "question": "What time frame do the remaining carbon budgets extend until?",
+   "expected": "IPCC_AR6_WGI_SPM|29",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": false,
+   "tools": [
+    "search_ipcc"
+   ],
+   "answer": "The remaining carbon budgets are estimated from the beginning of 2020 and extend until global net zero CO2 emissions are reached, not to a fixed calendar year [AR6 WGI SPM, p.29]. The IPCC passage does not give a specific year for net zero. The budgets are also expressed as cumulative CO2 emissions, for example 900 GtCO2 for a 50% chance of limiting warming to 1.5°C [AR6 WGI SPM, p.29]. These are AR6 estimates, so they reflect emissions only up to 2020 and don't include later updates."
+  },
+  {
+   "group": "ipcc",
+   "question": "What challenge do climate models face regarding Bering Strait transport?",
+   "expected": "IPCC_AR6_WGI_Chapter09|33",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_ipcc",
+    "search_papers"
+   ],
+   "answer": "Climate models struggle to represent Bering Strait transport realistically because the strait is narrow compared with the horizontal resolution of current climate models [AR6 WGI Ch.9, p.33]. The same passage cites Clement Kinney et al. (2014) and Aksenov et al. (2016) for this limitation. The IPCC notes that the Pacific-to-Arctic volume transport rose from about 0.8 Sv to 1.0 Sv over 1990–2015 [AR6 WGI Ch.9, p.33]. My search of the Italian coastal-flood papers did not return anything on the Bering Strait."
+  },
+  {
+   "group": "ipcc",
+   "question": "How does insurance impact flood risk investments?",
+   "expected": "08_SROCC_Ch04_FINAL|75",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_ipcc",
+    "search_papers"
+   ],
+   "answer": "Insurance can steer flood-risk investment when premiums reflect local risk. The IPCC notes that risk-based premiums give information on locality-specific risk and can encourage risk-reducing investment by requiring minimum standards before cover is granted, and that discourages building in risky areas [SROCC Ch.4, p.75]. In the US, elevating a building adds cost but can produce significant savings on flood insurance premiums [SROCC Ch.4, p.75]. Insurance is mainly suited to sudden-onset coastal hazards such as storm surges and coastal flooding, and is not the first-best tool for slow-onset change, where resilience building may be more cost-effective [SROCC Ch.4, p.74]. Index-based insurance has been used mainly in agriculture, where it has boosted productive investment, but its uptake globally remains low [SROCC Ch.4, p.74]. For Italy, a Lecce flood-mapping study says its flood maps could support disaster risk insurance mechanisms promoted by the Italian National Adaptation Plan, but it does not measure any effect on investment [Mannarini et al. 2025 (Lecce), p.14]. My tools did not return evidence on how insurance has changed flood-risk investment decisions on the Lecce coast, so that part remains unanswered."
+  },
+  {
+   "group": "ipcc",
+   "question": "What improvements were made in the new ice-sheet modeling studies?",
+   "expected": "IPCC_AR6_WGI_Chapter09|60",
+   "pass": false,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_ipcc",
+    "search_papers"
+   ],
+   "answer": "The newest ice-sheet studies I found are those assessed in IPCC AR6 (published 2021). They couple dynamic ice sheets to Earth system models or regional atmospheric models, so that ice-sheet dynamics, surface mass balance and local climate can interact. The CESM2–CISM2 runs include ice-sheet–atmosphere interactions and route surface meltwater to the ocean [AR6 WGI Ch.9, p.49]. The ISMIP6 protocol sampled uncertainty from climate scenarios, ice–ocean interactions, inland response to ice-shelf collapse, and model diversity, and used ocean forcing for both ice sheets [AR6 WGI Ch.9, p.52]. The AR6 authors noted that these coupled studies do not prescribe ocean forcing directly, so the dynamic response may be underestimated [AR6 WGI Ch.9, p.49]. For processes with low confidence, such as MICI, sensitivity cases were built from SEJ and MICI-based projections, which show much wider Antarctic ranges under SSP5-8.5 [AR6 WGI Ch.9, p.89]. The IPCC tool stops at 2021, and my paper search returned nothing on ice-sheet modelling, so I cannot report studies published after 2021."
+  },
+  {
+   "group": "ipcc",
+   "question": "What is the time frame for the population and dam impoundment relationship study?",
+   "expected": "IPCC_AR6_WGI_Chapter09|87",
+   "pass": false,
+   "relevance": "PARTLY_RELEVANT",
+   "faithful": false,
+   "tools": [
+    "search_papers",
+    "web_search"
+   ],
+   "answer": "I could not find a study on a population and dam impoundment relationship, so I cannot give its time frame. My paper search returned only Lecce and global coastal-flood studies, which are unrelated. The web search returned impoundment studies on fish, crocodile, burbot and freshwater mussel populations, not human populations. One of these, on Kentucky Lake unionid mussels, covers the period 1930–2020 and reports community equilibrium by 2000, about 50 years after impoundment [web: www.tandfonline.com]. That is an ecological study, so it may not be the one you mean. Could you share the title, authors, or where you saw it? That would let me search for the exact study."
+  },
+  {
+   "group": "ipcc",
+   "question": "What is proactive managed retreat?",
+   "expected": "08_SROCC_Ch04_FINAL|87",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_ipcc",
+    "search_papers"
+   ],
+   "answer": "Proactive managed retreat is a form of coastal response in which governments plan and carry out the relocation of people and assets out of hazard-prone areas before losses mount. The IPCC describes relocation (also called managed retreat or managed realignment) as typically initiated, supervised and implemented by governments, and usually involving small sites or communities [SROCC Ch.4, p.66]. Proactive managed retreat is under way in the USA and Australia through flexible, tailor-made provisions for local circumstances [SROCC Ch.4, p.87]. Limiting new development in high-risk areas is much easier than dealing with existing assets at risk [SROCC Ch.4, p.87]. Retreat is observed but largely restricted to date [SROCC Ch.4, p.3]. The IPCC also notes that in practice, even \"voluntary\" retreat may result from very limited choices, and that relocation can shift risk to destination areas and raise the issue of limits to adaptation [SROCC Ch.4, p.66; SROCC Ch.4, p.65]. My Italian sources do not address managed retreat, so I have no local Lecce evidence on it."
+  },
+  {
+   "group": "ipcc",
+   "question": "Which ocean regions have cooled or warmed slowly?",
+   "expected": "IPCC_AR6_WGI_Chapter09|13",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_ipcc"
+   ],
+   "answer": "Since the 1950s, the fastest surface warming has occurred in the Indian Ocean and in western boundary currents, while ocean circulation has caused slow warming or surface cooling in the Southern Ocean, the equatorial Pacific, the North Atlantic and coastal upwelling systems (very high confidence) [AR6 WGI Ch.9, p.4]. The subpolar North Atlantic is the clearest case: it has warmed more slowly than the global average and is expected to keep doing so [AR6 WGI Ch.9, p.14]. Some observed cooling trends over the 20th century are expected to turn into warming on centennial timescales, particularly in the Southern Ocean and the equatorial Pacific [AR6 WGI Ch.9, p.14]. The AR6 attributes the regional pattern mainly to heat redistribution by ocean circulation, with the northern North Atlantic, where AMOC changes drive cooling, being the region where added heat is most offset [AR6 WGI Ch.9, p.21]. The IPCC does not give a region-by-region list of rates in these passages, so for exact values you would need the underlying Figure 9.3 or 9.6 data."
+  },
+  {
+   "group": "ipcc",
+   "question": "What is the confidence level in simulating marine ice-sheet instability?",
+   "expected": "IPCC_AR6_WGI_Chapter09|59",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_ipcc"
+   ],
+   "answer": "The IPCC assesses **medium confidence in simulating marine ice sheet instability (MISI)**, but only **low confidence in projecting the sub-shelf melting and ice-shelf disintegration that drive it** [AR6 WGI Ch.9, p.59]. This applies to Antarctica, where the report calls MISI a major uncertainty in future mass loss [AR6 WGI Ch.9, p.59]. Since the SROCC, modelling uncertainties have been more thoroughly explored but not constrained [AR6 WGI Ch.9, p.59]. Much of the multimodel spread comes from the sliding law [AR6 WGI Ch.9, p.59]. The report also says that rapid marine ice-sheet loss could contribute more than 1 m of sea level rise by 2100 under high emissions, but as a low-likelihood, high-impact storyline [AR6 WGI Ch.9, p.7]."
+  },
+  {
+   "group": "ipcc",
+   "question": "What are the median contributions under different Representative Concentration Pathways?",
+   "expected": "IPCC_AR6_WGI_Chapter09|61",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": false,
+   "tools": [
+    "search_ipcc",
+    "search_ipcc"
+   ],
+   "answer": "The IPCC passages give median contributions by RCP only for a few components, and only for 2100 relative to 1986–2005 (AR5/SROCC) or 1995–2014 (AR6). I could not find a full median breakdown by RCP for every component.\n\n- **Glaciers (AR5/SROCC, 2100):** median 0.10 m under RCP2.6, 0.12 m under RCP4.5 and 0.17 m under RCP8.5 (likely range given in brackets in the source) [AR6 WGI Ch.9, p.69].\n- **Antarctic ice sheet, AR5 (2100):** median 0.06 m under RCP2.6 and 0.04 m under RCP8.5, where the scenario dependence comes from surface mass balance [AR6 WGI Ch.9, p.60].\n- **Antarctic ice sheet, SROCC (2100):** median 0.04 m under RCP2.6 and 0.12 m under RCP8.5, where ocean-driven dynamic losses dominate [AR6 WGI Ch.9, p.60].\n- **Total global mean sea level, SROCC (2100):** likely rise of 0.41 m (0.26–0.56) under RCP2.6 and 0.81 m (0.58–1.07) under RCP8.5 [AR6 WGI Ch.9, p.92]. These are the likely-range central values, not a component-by-component median.\n\nAR6 uses SSP scenarios rather than RCPs, so the RCP figures above come from AR5 and SROCC. For reference, AR6 gives likely 2100 rise of 0.44 m under SSP2-4.5 and 0.77 m under SSP5-8.5 (medians) [AR6 WGI Ch.9, p.92]. I did not search for a breakdown by component for the SSPs."
+  },
+  {
+   "group": "ipcc",
+   "question": "How will glaciers behave if global temperatures stabilize?",
+   "expected": "IPCC_AR6_WGI_Chapter09|5",
+   "pass": false,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_ipcc"
+   ],
+   "answer": "Glaciers are not expected to stop melting as soon as temperatures level off. The IPCC says the world's glaciers are out of balance with recent warming and are committed to losing considerable mass even without further rises in air temperature [AR6 WGI Ch.9, p.68]. One model estimates that 36 ± 8% of global glacier mass is already committed to be lost because of past greenhouse gas emissions [AR6 WGI Ch.9, p.68]. Glacier geometry adjusts slowly to new atmospheric conditions, and response times vary from glacier to glacier [AR6 WGI Ch.9, p.68]. For longer-term stabilization, the IPCC assessment is low confidence: at sustained warming of 1.5–2°C, about 50–60% of glacier mass would remain, mostly in polar regions, and at 2–3°C about 50–60% of glacier mass outside Antarctica would be lost [AR6 WGI Ch.9, p.70]. These long-term figures come from a 10,000-year simulation, not a 21st-century projection, and they are not directly tied to a specific stabilization date. The sources do not say how fast glacier mass loss would slow after a given stabilization date, and global glacier models do not capture dynamic events such as surges or collapses, so the uncertainty is large [AR6 WGI Ch.9, p.68]."
+  },
+  {
+   "group": "ipcc",
+   "question": "Which regions are included in the mass change estimates?",
+   "expected": "IPCC_AR6_WGI_Chapter09|64",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_ipcc"
+   ],
+   "answer": "The question is ambiguous, so I'm assuming you mean ice mass change (ice sheets and glaciers) in the IPCC assessments. The passages I found name these regions:\n\n- **Ice sheets:** Greenland and Antarctica. Greenland is losing mass at roughly twice the pace of Antarctica, though Antarctica holds about eight times more ice above flotation [SROCC Ch.4, p.10]. AR6 presents regional mass change time series for the Greenland Ice Sheet [AR6 WGI Ch.9, p.44].\n- **Glaciers, regional studies:** Iceland, the European Alps and Svalbard, among others, have glacier mass change series extended to 2018–2019 [AR6 WGI Ch.9, p.65].\n- **Glaciers, global:** The global estimate excludes peripheral glaciers of the ice sheets (RGI regions 5 and 19) [AR6 WGI Ch.9, p.65]. The global estimate for 1971–2019 is 170 ± 80 Gt/yr, and for 2006–2019 it is 240 ± 40 Gt/yr [AR6 WGI Ch.9, p.65].\n\nThe passages don't give a complete list of the RGI regions used in the global glacier estimate, so if you need that, the AR6 Chapter 9 table on glacier mass change would be the place to check."
+  },
+  {
+   "group": "ipcc",
+   "question": "What is the main source of uncertainty in glacier projections?",
+   "expected": "IPCC_AR6_WGI_Chapter09|69",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": false,
+   "tools": [
+    "search_ipcc",
+    "search_ipcc"
+   ],
+   "answer": "The main source of uncertainty in glacier projections depends on the time horizon. Until the middle of the 21st century, the greatest source is disagreement between glacier models, and emissions scenario becomes the dominant cause by the end of the century [AR6 WGI Ch.9, p.69]. The disagreement comes partly from limited calibration data: scarce glacier thickness, surface mass balance and frontal ablation observations, plus uncertainties in glacier outlines, surface elevations and ice velocities [AR6 WGI Ch.9, p.68]. The IPCC also describes glacier inventory and projection uncertainty as a dominant uncertainty until mid-century [AR6 WGI Ch.9, p.104]. These findings are global; the tools give no regional glacier figures."
+  },
+  {
+   "group": "ipcc",
+   "question": "How much have principal tidal components varied over the century?",
+   "expected": "IPCC_AR6_WGI_Chapter09|100",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_ipcc",
+    "search_papers"
+   ],
+   "answer": "Tide gauge data show that the principal tidal components have varied in amplitude by roughly 2% to 10% per century [AR6 WGI Ch.9, p.100]. The cited sources for this range are Jay (2009) and Ray (2009), as the IPCC passage gives them [AR6 WGI Ch.9, p.100]. The main proposed cause is relative sea level rise, which changes bottom friction and wave speed in a basin, though direct causality remains hard to establish [AR6 WGI Ch.9, p.100]. Local anthropogenic changes such as port development, dredging, flood defences and land reclamation can also alter tides locally [AR6 WGI Ch.9, p.100]. The IPCC gives no site-specific figures, and my paper search returned no tidal-component studies, so I cannot say how much this varied on the Lecce or Italian coasts."
+  },
+  {
+   "group": "ipcc",
+   "question": "What models are used for wind-wave projections?",
+   "expected": "08_SROCC_Ch04_FINAL|40",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_ipcc",
+    "search_papers"
+   ],
+   "answer": "Wind-wave projections are commonly based on dynamical and statistical wave models forced by projected surface winds from GCMs, notably those in CMIP [SROCC Ch.4, p.40]. The COWCLIP project produced ensembles of CMIP3-based (Hemer et al., 2013) and CMIP5-based (Morim et al., 2018) global wave projections [SROCC Ch.4, p.40]. Wave climate modelling methods account for up to about 50% of the ensemble variance in mean wave climate projections [AR6 WGI Ch.9, p.104]. Projections of extreme wave height have so far been limited to single wave model configurations, and GCMs do not typically resolve the storm features needed for extreme waves, so confidence in projected extreme wave changes is low [AR6 WGI Ch.9, p.104]. The wave models named in the papers I found (WAM, WAVEWATCH III) appear in a global hindcast used for wave setup, not in a projection [Kirezci et al. 2020, p.8]. I did not find which wave model was used for the Lecce flood model, so that is missing."
+  },
+  {
+   "group": "ipcc",
+   "question": "What factors contribute to the thinning of floating ice tongues in Greenland?",
+   "expected": "IPCC_AR6_WGI_Chapter09|47",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_ipcc"
+   ],
+   "answer": "Warming ocean waters are the main factor the IPCC links to the thinning and breakup of floating ice tongues in north-eastern and north-western Greenland [AR6 WGI Ch.9, p.47]. The mechanism is submarine melting: warmer water and increased subglacial meltwater discharge at marine-terminating glacier margins increase melt, which leads to higher ice discharge and reduced buttressing, and can cause undercutting and frontal incision [AR6 WGI Ch.9, p.47]. Variations in ice mélange at the glacier front, tied to ocean and air temperature, are also a plausible control on calving [AR6 WGI Ch.9, p.47]. Accurate bathymetry is needed to estimate the submarine melt rates that tidewater glaciers experience, and the IPCC notes this as a source of uncertainty [AR6 WGI Ch.9, p.47]. The sea-ice effects described in the IPCC passages concern Antarctic ice shelves, not Greenland, so I can't confirm them for Greenland's ice tongues [AR6 WGI Ch.9, p.55]. The retrieved passages give no thinning rates for Greenland's ice tongues, so I can't say how fast they are thinning."
+  },
+  {
+   "group": "ipcc",
+   "question": "What is the focus of the climate models in the IPCC report?",
+   "expected": "IPCC_AR6_WGI_SPM|12",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_ipcc"
+   ],
+   "answer": "The IPCC AR6 assesses climate models from the World Climate Research Programme's Coupled Model Intercomparison Project Phase 6 (CMIP6), which include better representations of physical, chemical and biological processes and higher resolution than earlier assessments [AR6 WGI SPM, p.12]. Their main job in the report is to project future change, and for the first time, global surface temperature, ocean warming and sea level projections combine multi-model results with observational constraints and the assessed climate sensitivity [AR6 WGI SPM, p.12]. The models are judged on their skill: they reproduce the recent large-scale climate well, but some regional precipitation patterns still differ from observations [AR6 WGI SPM, p.12]. CMIP6 models also have a wider and higher climate sensitivity range than CMIP5, which the report traces to a cloud feedback about 20% larger [AR6 WGI SPM, p.12]. Coarse resolution (about 100 km) limits their sea-level detail, and some regions, such as the Antarctic shelf and Arctic sea ice, carry low confidence [AR6 WGI Ch.9, p.29; AR6 WGI Ch.9, p.40; AR6 WGI Ch.9, p.90]. The IPCC passages do not describe the models' focus in a single sentence, so this is a summary of what they assess."
+  },
+  {
+   "group": "ipcc",
+   "question": "What are the governance challenges related to sea-level rise?",
+   "expected": "08_SROCC_Ch04_FINAL|5",
+   "pass": false,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_ipcc",
+    "search_papers",
+    "search_ipcc"
+   ],
+   "answer": "Sea-level rise governance is hard mainly because responses are politically and socially contested. Each response type (protection, accommodation, advance, retreat, ecosystem-based adaptation) spreads costs, benefits and negative consequences unevenly across actors, which can lead to conflict and deadlock [SROCC Ch.4, p.78-79]. The IPCC identifies five overarching challenges arising from the nature of sea-level rise. I could only retrieve the first in full: its long-term commitment and deep uncertainty about magnitude and timing beyond 2050 sit awkwardly with electoral and budget cycles and with planning practices that seek predictability [SROCC Ch.4, p.79]. The other four were not in the retrieved passages, so I can't name them. For Italy, a Lecce study notes that managed retreat is sometimes the safest option but faces social, psychological and financial barriers to acceptance, and that its local master plan (PUG) was finalised in 2023 and then affected by a change in city government [Mannarini et al. 2025 (Lecce), p.3]. The same paper stresses that adaptation choices are shaped by governance archetypes, which is why the approach matters as much as the technical measure [Mannarini et al. 2025 (Lecce), p.3]."
+  },
+  {
+   "group": "ipcc",
+   "question": "How has the mass loss rate changed from 1992 to 2019?",
+   "expected": "IPCC_AR6_WGI_Chapter09|44",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": false,
+   "tools": [
+    "search_ipcc"
+   ],
+   "answer": "The Antarctic Ice Sheet's mass-loss rate roughly tripled between the 1990s and the 2010s. It averaged 49 [–2 to +100] Gt/yr over 1992–1999, 70 [22 to 119] Gt/yr over 2000–2009, and 148 [94 to 202] Gt/yr over 2010–2019 [AR6 WGI Ch.9, p.5]. West Antarctic outlet glaciers drove most of this loss, mainly through ice-shelf basal melt [AR6 WGI Ch.9, p.5].\n\nFor Greenland, the IPCC reports that the rate was more negative in 2012–2016 than in 1992–2001 (extremely likely) [AR6 WGI Ch.9, p.44]. The ice sheet lost 4890 [4140–5640] Gt between 1992 and 2020 [AR6 WGI Ch.9, p.44]. The single largest annual loss in the record was in 2019, at –532 ± 58 Gt/yr [AR6 WGI Ch.9, p.44].\n\nThe excerpts I retrieved do not give a complete Greenland decadal rate series for 1992–2019, so I can't give the Greenland trend in the same form. The Antarctic decadal figures end in 2019 but the cited total runs to 2020, so the period is slightly mismatched. The source is the IPCC AR6, which stops at 2021."
+  },
+  {
+   "group": "ipcc",
+   "question": "What does medium confidence indicate regarding ocean circulation effects?",
+   "expected": "IPCC_AR6_WGI_Chapter09|20",
+   "pass": false,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_ipcc"
+   ],
+   "answer": "In the IPCC reports, \"medium confidence\" marks a finding where the evidence or model agreement is only moderate, so the claim is less certain than a \"high\" or \"very likely\" statement. The passages don't define the scale, so I can't quote a formal definition. The ocean-circulation examples are:\n\n- **AMOC:** The Atlantic Meridional Overturning Circulation will very likely decline over the 21st century under all SSP scenarios, but there is medium confidence that the decline will not involve an abrupt collapse before 2100 [AR6 WGI Ch.9, p.4].\n- **Dynamic sea level:** There is medium confidence in the understanding of the ocean processes that drive dynamic sea level change [AR6 WGI Ch.9, p.11].\n- **Regional sea level:** The part of regional sea-level change that is not global-mean rise reflects a combination of the response to greenhouse gas emissions and internal variability, with medium confidence [SROCC Ch.4, p.20].\n- **Western boundary currents:** They have shifted poleward since 1993, with medium confidence [AR6 WGI Ch.9, p.4]."
+  },
+  {
+   "group": "ipcc",
+   "question": "How has the AMOC changed since the 1940s?",
+   "expected": "IPCC_AR6_WGI_Chapter09|28",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_ipcc"
+   ],
+   "answer": "Estimates suggest the AMOC strengthened from the 1940s and then weakened from the 1990s, though confidence in the 20th-century record is low. Various estimates of AMOC and its heat transport show an increase since the 1940s and a subsequent decrease since the 1990s, supported by ocean reanalysis, forced ocean models and CMIP6 simulations [AR6 WGI Ch.9, p.28]. The AR6 assessment has low confidence in both reconstructed and modelled 20th-century AMOC changes, because the quantitative trends agree poorly [AR6 WGI Ch.9, p.4; AR6 WGI Ch.9, p.28]. Direct measurements exist only since 2004 (RAPID array), and these are too short to establish a long-term trend because of decadal variability [AR6 WGI Ch.9, p.28]. The RAPID record shows a shift from 18.8 Sv (2004–2008) to 16.1 Sv (after 2008), which may be part of the longer-term decrease (medium confidence) [AR6 WGI Ch.9, p.28]. The AR6 assessment says the AMOC will very likely decline over the 21st century under all SSP scenarios, with medium confidence that there is no abrupt collapse before 2100 [AR6 WGI Ch.9, p.4]. My sources are IPCC AR6 only, so I did not check for any post-2021 observational updates."
+  },
+  {
+   "group": "ipcc",
+   "question": "What uncertainties exist regarding the long-term health of coastal ecosystems?",
+   "expected": "08_SROCC_Ch04_FINAL|72",
+   "pass": false,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_ipcc",
+    "search_papers"
+   ],
+   "answer": "Coastal ecosystems can build vertically and expand laterally in response to sea-level rise, but this capacity varies across sites [SROCC Ch.4, p.3]. The IPCC describes their responses to sea-level rise as complex and variable, with many ecosystem-level or keystone-species responses still poorly understood [SROCC Ch.4, p.50]. Local results are highly variable and sometimes contradictory between studies, depending on factors such as topography and salinity controls [SROCC Ch.4, p.50]. Mangroves in places such as South Florida, the wider Caribbean and the India-Pacific region may not keep pace with current sea-level rise and are at risk of disappearing [SROCC Ch.4, p.50]. Attributing observed ecosystem impacts to sea-level rise is also difficult because of other climate and human drivers, such as habitat degradation and infrastructure development [SROCC Ch.4, p.3]. The long-term resilience of some coastal vegetation communities to rapid sea-level change is poorly developed [SROCC Ch.4, p.50]. My papers search returned only flood-modelling studies, not ecosystem-health studies, so I have no Lecce-specific ecosystem data to add."
+  },
+  {
+   "group": "ipcc",
+   "question": "What primarily drives the acceleration of sea level rise?",
+   "expected": "IPCC_AR6_WGI_Chapter09|78",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_ipcc",
+    "search_ipcc"
+   ],
+   "answer": "The acceleration of global mean sea level rise since the late 1960s is mostly the result of increased ice-sheet mass loss [AR6 WGI Ch.9, p.78]. The assessed acceleration is 0.075 mm/yr² for 1971–2018 and 0.094 mm/yr² for 1993–2018 [AR6 WGI Ch.9, p.78]. For 1993–2015, SROCC attributes the observed acceleration mainly to Greenland ice loss, along with an acceleration in Antarctic ice loss [SROCC Ch.4, p.18]. Since 2006, land ice (glaciers and ice sheets) has been the largest contributor to sea level rise, ahead of ocean thermal expansion [SROCC Ch.4, p.18]. Ocean thermal expansion matters too: over 90% of the increase in the climate system's energy has been stored in the ocean, and warmer water expands more [SROCC Ch.4, p.11]. The sources do not give a single quantified split of the acceleration among these causes for the most recent decades."
+  },
+  {
+   "group": "ipcc",
+   "question": "What are the consequences of intermediate GHG emissions compared to high emissions?",
+   "expected": "IPCC_AR6_WGI_SPM|31",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_ipcc",
+    "search_ipcc"
+   ],
+   "answer": "Under the intermediate scenario (SSP2-4.5) warming reaches 2.7 °C by 2081–2100 (range 2.1–3.5 °C), versus 4.4 °C (3.3–5.7 °C) under the very high SSP5-8.5 scenario [AR6 WGI SPM, p.14]. Global mean sea level rise by 2100 relative to 1995–2014 is likely 0.44–0.76 m under SSP2-4.5 and 0.63–1.01 m under SSP5-8.5 [AR6 WGI SPM, p.21]. By 2150 the gap widens to 0.66–1.33 m versus 0.98–1.88 m [AR6 WGI SPM, p.21]. Under SSP5-8.5, sea level approaching 2 m by 2100 and 5 m by 2150 cannot be ruled out, owing to deep uncertainty in ice-sheet processes (low confidence) [AR6 WGI SPM, p.21]. The IPCC also says high emissions drive ice-sheet instabilities that could strongly increase Antarctic ice loss for centuries, with only limited evidence for these outcomes [AR6 WGI SPM, p.21]. Ocean warming over the rest of the 21st century is 4–8 times the 1971–2018 change under SSP5-8.5, compared with 2–4 times under SSP1-2.6, and ocean acidification and deoxygenation also rise at rates that depend on emissions [AR6 WGI SPM, p.21]. The IPCC does not give the local or Lecce-specific effects of these scenarios, so I can't say how they would change flooding there."
+  },
+  {
+   "group": "ipcc",
+   "question": "Which regions showed significant changes in relative sea level trends?",
+   "expected": "IPCC_AR6_WGI_Chapter09|85",
+   "pass": false,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_ipcc",
+    "search_papers"
+   ],
+   "answer": "The IPCC does not give a single list of regions with significant changes in relative sea level trends, but it identifies several patterns. Over the satellite era (1993 onward), 98% of the ocean surface has experienced significant sea level rise, and 85% has experienced significant acceleration or deceleration, with east–west dipoles in the Pacific and north–south dipoles in the Southern Ocean and North Atlantic [AR6 WGI Ch.9, p.79]. In the western tropical Pacific, 10-year trends exceeded 20 mm/yr in the 1990s and 2000s, while trends were negative on the North American west coast; in the 2010s the pattern reversed, with western Pacific sea level falling by more than 10 mm/yr [AR6 WGI Ch.9, p.80]. High rates of rise have also been observed in the North Indian Ocean [AR6 WGI Ch.9, p.80]. The Arctic is typically excluded from global sea level studies because of large uncertainties there [AR6 WGI Ch.9, p.80]. The search results did not identify a specific Mediterranean or Italian region with a significant trend change, so I can't say whether the Lecce coast is among them."
+  },
+  {
+   "group": "ipcc",
+   "question": "What coastal hazards are associated with rising sea levels?",
+   "expected": "08_SROCC_Ch04_FINAL|8",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_ipcc"
+   ],
+   "answer": "Rising sea levels threaten coastal zones through six main hazards: (i) permanent submergence of land by higher mean sea levels or mean high tides, (ii) more frequent or intense coastal flooding, (iii) enhanced coastal erosion, (iv) loss and change of coastal ecosystems, (v) salinisation of soils, groundwater and surface water, and (vi) impeded drainage [SROCC Ch.4, p.8]. Rising mean sea level also raises the baseline for extreme sea level events such as tides, surges and waves, so events that are rare today will become more frequent, which is why flooding is often the main planning concern [SROCC Ch.4, p.6]. Without stronger adaptation, the IPCC expects the vast majority of low-lying islands, coasts and communities to face substantial risk from these hazards at the century scale [SROCC Ch.4, p.8]. Global mean sea level is projected to rise 0.61–1.10 m by 2100 under RCP8.5, and sea level will keep rising for centuries [SROCC Ch.4, p.8; SROCC Ch.4, p.91]. The search did not cover local flood depths or extent, which would need the Lecce flood model or Italian coastal studies."
+  },
+  {
+   "group": "ipcc",
+   "question": "How do geodynamic models contribute to understanding sea level changes?",
+   "expected": "08_SROCC_Ch04_FINAL|24",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_ipcc",
+    "search_papers"
+   ],
+   "answer": "Geodynamic models calculate how changing ice and water mass redistribute across the globe, which produces spatially varying relative sea level (RSL) change. They account for solid Earth deformation, gravitational and rotational changes, and are used to calculate RSL changes from past and future ice-mass changes [SROCC Ch.4, p.24]. Adjacent to a losing ice sheet, RSL can fall even as global mean sea level rises, while far from it RSL rise can be up to 30% above the global average [SROCC Ch.4, p.11]. Glacial isostatic adjustment, the slow viscous mantle response to past ice changes, is modelled with these tools and causes regional to local sea level variations over decades to tens of millennia [AR6 WGI Ch.9, p.11]. The AR6 assessment notes that GIA uncertainty comes from the rheology of the solid Earth and the ice-history inputs, and that global models assuming a laterally uniform Earth are limited where Earth structure varies laterally [AR6 WGI Ch.9, p.90]. For local flood risk, the IPCC says hydrodynamic models and knowledge of anthropogenic subsidence are also needed on top of these geodynamic projections [SROCC Ch.4, p.24]. My search of the Italian coastal papers did not return a study specifically on geodynamic modelling, so I cannot say more about its application there."
+  },
+  {
+   "group": "ipcc",
+   "question": "What are the confidence intervals provided for the sea level rise estimates?",
+   "expected": "IPCC_AR6_WGI_Chapter09|35",
+   "pass": false,
+   "relevance": "RELEVANT",
+   "faithful": false,
+   "tools": [
+    "search_ipcc"
+   ],
+   "answer": "The IPCC gives \"likely\" ranges, which mean at least a 66% probability (the 17th–83rd percentile), for global mean sea level rise based on processes it rates at medium confidence. For 2100 under SSP5-8.5, the likely range is 0.63–1.01 m, relative to 1995–2014 [AR6 WGI Ch.9, p.98]. The report also gives a separate low-confidence range for processes such as ice-sheet instability. For SSP5-8.5 by 2100, that range is 0.6–1.6 m (17th–83rd percentile) and 0.5–2.3 m (5th–95th percentile) [AR6 WGI Ch.9, p.92]. By 2150 under SSP5-8.5, medium-confidence processes give 1.0–1.9 m, and low-confidence processes give 1.0–4.8 m (17th–83rd) or 0.9–5.4 m (5th–95th) [AR6 WGI Ch.9, p.93]. The SROCC 2100 ranges (RCP2.6: 0.26–0.56 m; RCP8.5: 0.58–1.07 m, relative to 1995–2014) are likely ranges from the earlier report [AR6 WGI Ch.9, p.85]. The passages I retrieved do not give the SSP5-8.5 2100 likely-range figure in its own sentence, so I have taken the 0.63–1.01 m range from the Box 9.4 text, which states the 1.01 m upper limit. The 0.63 m lower bound is not in the retrieved text, so please verify it against Table 9.9."
+  },
+  {
+   "group": "ipcc",
+   "question": "What is the anticipated contribution of Antarctica to sea level rise by 2100?",
+   "expected": "08_SROCC_Ch04_FINAL|32",
+   "pass": false,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_ipcc"
+   ],
+   "answer": "The IPCC's assessed central estimate for Antarctica's 2100 contribution is small, but the upper tail is deeply uncertain. The SROCC's 2100 median and likely range (relative to the 1986–2005 baseline) are 0.04 m (0.01–0.11 m) under RCP2.6 and 0.12 m (0.03–0.28 m) under RCP8.5 [AR6 WGI Ch.9, p.60]. Those figures are from the SROCC, and I did not retrieve AR6's own Antarctic-specific 2100 range. Ice-shelf loss and ice-sheet instabilities could raise Antarctica's contribution above that likely range on century timescales, but with low confidence [SROCC Ch.4, p.4]. Expert judgement of ice-sheet contributions gives a 95th percentile of global sea level rise as high as 2.3 m in 2100, a high-end storyline that the AR6 treats as a tail risk rather than a likely outcome [AR6 WGI Ch.9, p.98]. The tool results did not give Antarctica-specific figures for SSP5-8.5 in AR6, so I cannot provide them here."
+  },
+  {
+   "group": "ipcc",
+   "question": "What role do non-CO₂ greenhouse gases play in warming?",
+   "expected": "IPCC_AR6_WGI_SPM|13",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_ipcc"
+   ],
+   "answer": "Non-CO₂ greenhouse gases (mainly methane, nitrous oxide and others) add warming on top of CO₂, but total warming is dominated by past and future CO₂ emissions [AR6 WGI SPM, p.13]. Methane reached 1866 ppb and nitrous oxide 332 ppb in 2019, both rising since AR5 [AR6 WGI SPM, p.4]. The observed warming from well-mixed greenhouse gases is partly masked by cooling from aerosols [AR6 WGI SPM, p.7]. Higher or lower reductions in accompanying non-CO₂ emissions can change the remaining carbon budget for a given temperature limit by 220 GtCO₂ or more [AR6 WGI SPM, p.29]. The passages I found do not give the exact warming contribution of non-CO₂ gases for each scenario and year, so I can't quantify it from these sources."
+  },
+  {
+   "group": "ipcc",
+   "question": "How does citizen participation affect government roles?",
+   "expected": "08_SROCC_Ch04_FINAL|81",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_ipcc",
+    "search_papers"
+   ],
+   "answer": "Citizen participation shifts the role of government from mainly steering and regulating toward more responsive and enabling roles, often described as co-design, co-production and co-delivery of adaptation [SROCC Ch.4, p.81]. The IPCC notes that participation is commonplace in sea-level-rise decisions, but there is limited empirical evidence that participation alone improves environmental outcomes. Outcomes depend more on trust, power relationships and the motivations of sponsors and participants [SROCC Ch.4, p.81]. Difficulties in realising these benefits have been documented in coastal settings including Queensland, the German Baltic Sea, England, Sweden and South Africa [SROCC Ch.4, p.81]. In the Netherlands, participation objectives were more likely to be met when community and government stakeholders co-produced the process design [SROCC Ch.4, p.81]. My searches found no study of citizen participation specifically in Lecce or Puglia, so I cannot say how it has worked there."
+  },
+  {
+   "group": "ipcc",
+   "question": "What regions showed an increase in glacier mass loss from 2000–2009 to 2010–2018?",
+   "expected": "IPCC_AR6_WGI_Chapter09|65",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_ipcc"
+   ],
+   "answer": "The IPCC AR6 passage names three regions with increased glacier mass loss between 2000–2009 and 2010–2018:\n\n- **Central and Desert regions of the Southern Andes:** an increase in mass loss from 2000–2009 to 2010–2018 [AR6 WGI Ch.9, p.65].\n- **Western North America (outside Alaska and western Yukon):** a fourfold increase, from 203 ± 214 kg m⁻² yr⁻¹ in 2000–2009 to 860 ± 320 kg m⁻² yr⁻¹ in 2009–2018 [AR6 WGI Ch.9, p.65].\n- **Peru and Bolivia:** records for 2000–2016 show an increase in mass loss toward the end of the period, but they do not use the exact 2000–2009 versus 2010–2018 comparison [AR6 WGI Ch.9, p.65].\n\nOther regions show rising loss on different baselines: the Canadian Arctic doubled compared with pre-1996, and Svalbard shows a trend toward more negative mass balance since 2000 [AR6 WGI Ch.9, p.65]. Globally, the loss rate rose from 240 ± 9 Gt yr⁻¹ in 2000–2009 to 290 ± 10 Gt yr⁻¹ in 2010–2019 [AR6 WGI Ch.9, p.65]. The passage does not give a complete regional list for the exact periods you asked about."
+  },
+  {
+   "group": "ipcc",
+   "question": "Why is the climate model used in the study considered simplistic?",
+   "expected": "08_SROCC_Ch04_FINAL|29",
+   "pass": false,
+   "relevance": "PARTLY_RELEVANT",
+   "faithful": false,
+   "tools": [
+    "search_papers",
+    "search_papers"
+   ],
+   "answer": "I can't tell which study you mean, so I'm assuming the Lecce coastal-flood hazard study (Mannarini et al. 2025). Its model is a bathtub model, which is simple. It combines a 1 m terrain model with extreme sea-level projections and floods every cell below the water level that is connected to the shoreline [Mannarini et al. 2025 (Lecce), p.1]. Bathtub approaches leave out surface roughness and channel networks, which control how floodwaters are routed, timed and slowed, so they can misstate inundation extent [Vafeidis et al. 2019, p.2]. They also do not compute flow velocities or water depths with a 2-D hydraulic model, and they miss overtopping and breaching of defences, which Perini et al. (2016, p.10) note are important for flood hazard. The Lecce study also reports \"several uncertainties\" in its results, but the retrieved passages do not spell out each one [Mannarini et al. 2025 (Lecce), p.1]. If you meant a different study, such as the global Kirezci et al. (2020) analysis, its bathtub model is described as likely to overestimate flood extent because it assumes no dykes or other protection [Kirezci et al. 2020, p.8]."
+  },
+  {
+   "group": "ipcc",
+   "question": "How does climate change affect upwelling ecosystems?",
+   "expected": "IPCC_AR6_WGI_Chapter09|34",
+   "pass": true,
+   "relevance": "PARTLY_RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_ipcc"
+   ],
+   "answer": "Climate change is projected to shift the winds that drive upwelling, but the direction depends on latitude. In the Eastern Boundary Upwelling Systems, models project weaker and/or shorter upwelling winds at low latitudes and stronger and/or longer winds at high latitudes under increased radiative forcing (high confidence) [AR6 WGI Ch.9, p.34]. Across all scenarios, upwelling wind changes are expected to stay within about ±10–20% of present-day values this century (medium confidence) [AR6 WGI Ch.9, p.34]. Observed trends are mixed: only the California Current has shown upwelling-favourable wind intensification since the 1980s (high confidence), while the Benguela, Canary and Humboldt systems show ambiguous trends, and attribution to human causes is low confidence [AR6 WGI Ch.9, p.33–34]. Increased upper-ocean stratification is projected to confine upwelling vertical velocities closer to the surface (high confidence) [AR6 WGI Ch.9, p.34]. My sources do not cover the biological consequences for these ecosystems, such as productivity, fisheries or oxygen, so that part of the question is unanswered here."
+  },
+  {
+   "group": "ipcc",
+   "question": "How can adaptation planning promote equity and social justice?",
+   "expected": "08_SROCC_Ch04_FINAL|88",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": false,
+   "tools": [
+    "search_ipcc",
+    "search_papers"
+   ],
+   "answer": "Adaptation planning can promote equity by first exposing the structural drivers of vulnerability and linking adaptation to broader development goals. The IPCC recommends recognising that adaptation is political and explicitly addressing its equity implications [SROCC Ch.4, p.88]. It gives two examples: a rights-based participatory planning approach in Maputo, Mozambique, which fosters a more inclusive and potentially fairer city [SROCC Ch.4, p.88], and race-aware planning on Sapelo Island, Georgia, USA, which requires understanding the historical racial drivers of land ownership and risk and addressing the barriers African Americans face in participating [SROCC Ch.4, p.88]. Planning should also enable community capabilities, complementing local knowledge and resources with external assistance and government support [SROCC Ch.4, p.88]. Equity matters in managed retreat, which faces social, psychological and financial barriers to acceptance even where it is the safest option [Mannarini et al. 2025 (Lecce), p.3]. I did not find Lecce-specific equity evidence in the sources searched, so these points are general rather than local."
+  },
+  {
+   "group": "ipcc",
+   "question": "What types of assessments are being conducted for coastal hazards?",
+   "expected": "08_SROCC_Ch04_FINAL|49",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_ipcc",
+    "search_papers"
+   ],
+   "answer": "Coastal hazard work covers several kinds of assessment. The IPCC frames risk as hazard, exposure and vulnerability, and it treats vulnerability as increasingly central to climate risk assessments [SROCC Ch.4, p.2; SROCC Ch.4, p.48]. Flood hazard assessments are mostly local, with a few continent-wide studies, and range from static bathtub-type maps to dynamic flood models [Le Gal et al. 2023, p.2]. Global web tools give large-scale information that can overestimate future flood risk, so European services such as Copernicus and the CoCliCo project are producing higher-resolution flood mapping [Cappucci et al. 2024, p.2]. Sophisticated national tools are used in France and the Netherlands for coastal risk planning [Cappucci et al. 2024, p.2]. Early-warning work is also emerging: the ECFAS project proposed a coastal flood map catalogue linked to forecasts of extreme water levels [Le Gal et al. 2023, p.2]. My sources don't cover the Lecce case or recent assessments beyond these papers."
+  },
+  {
+   "group": "ipcc",
+   "question": "What areas are currently implementing spatial planning for sea-level rise?",
+   "expected": "08_SROCC_Ch04_FINAL|87",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": false,
+   "tools": [
+    "web_search",
+    "search_papers",
+    "search_ipcc"
+   ],
+   "answer": "Spatial planning to regulate development at risk from sea-level rise was reported as underway in Victoria (Australia) and Florida (USA) [SROCC Ch.4, p.87]. That IPCC passage draws on literature up to about 2019, so it may not reflect current status. I found no recent source confirming current implementation in those places. The search results also don't give a current, comprehensive list of areas. Other sources point to these examples:\n- **Lecce (Italy):** The municipality's comprehensive Piano Urbanistico Generale (PUG) was finalized in 2023 and received a favourable assessment from the Basin Authority in 2024, but the text I retrieved was cut off before saying whether it is now in force, and I could not confirm that status [Mannarini et al. 2025 (Lecce), p.3].\n- **Ravenna (Italy):** Managed retreat is being tested in pilot projects, and two alternative scenarios have been considered for the area [Mannarini et al. 2025 (Lecce), p.3].\n- **Norway and the US:** A study of adaptation in spatial planning in Norwegian coastal towns exists, but I only saw its title [web: www.academia.edu]. A study of 36 plans from 15 US coastal cities found that sea-level rise is widely identified in local plans, but their quality needs significant improvement [web: www.academia.edu]. Neither source has a publication date.\n- **Germany (Baltic coast):** A study examines coastal realignment and wetland restoration alongside resort development, but the text I found does not say whether these are being implemented [web: www.academia.edu].\n\nFor a current, verified list, I would need recent sources that state implementation status for each area."
+  },
+  {
+   "group": "ipcc",
+   "question": "What technological advancements have aided in monitoring land ice loss?",
+   "expected": "08_SROCC_Ch04_FINAL|14",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_ipcc"
+   ],
+   "answer": "Satellite remote sensing is the main advance. The IPCC describes three space-based methods for estimating ice-sheet mass balance: satellite laser or radar altimetry (height change, corrected with firn models), the input–output method (ice-flow speeds from synthetic aperture radar or optical imagery combined with surface-balance estimates), and space gravimetry (mass change from gravity-field anomalies). These methods agree with each other, and AR5 concluded they give consistent results [SROCC Ch.4, p.17]. Since 2002, the GRACE and GRACE Follow-On gravity missions have shown land-ice loss in Greenland and Antarctica, and they confirm altimetry-based estimates and InSAR measurements combined with surface mass balance models [SROCC Ch.4, p.14]. The IPCC does not describe glacier-monitoring technologies in detail, so this answer covers ice sheets, and the passages I found don't name specific sensors or dates beyond GRACE. Improved data quality and coverage from satellite observations are also what make the 2006–2018 sea-level budget closure more reliable, with land-ice loss the largest contributor to sea-level rise in that period [AR6 WGI Ch.9, p.78]."
+  },
+  {
+   "group": "ipcc",
+   "question": "What is the expected trend in Agulhas leakage this century?",
+   "expected": "IPCC_AR6_WGI_Chapter09|33",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": false,
+   "tools": [
+    "search_ipcc"
+   ],
+   "answer": "The IPCC expects Agulhas leakage to increase this century, but with only medium confidence, and the projections are weak because most climate models cannot simulate the leakage directly at their coarse resolution [AR6 WGI Ch.9, p.33]. The increase is projected for all scenarios except the strongest mitigation pathways (SSP1-1.9 and SSP1-2.6) [AR6 WGI Ch.9, p.33]. The projection rests on indirect evidence: the Southern Hemisphere westerlies, which are expected to strengthen under increased radiative forcing, appear to control leakage [AR6 WGI Ch.9, p.33]. Leakage also increased over the two decades before SROCC, and the IPCC notes that this trend is consistent with observed Atlantic temperature and salinity changes and AMOC variability [AR6 WGI Ch.9, p.33]. In CMIP6 under SSP5-8.5, the Agulhas Current Extension is projected to intensify [AR6 WGI Ch.9, p.33]. The IPCC gives no numerical trend for Agulhas leakage itself, and my tools do not cover it at local scale."
+  },
+  {
+   "group": "ipcc",
+   "question": "What is the estimated overlap in glacier and Antarctic contributions to sea level rise?",
+   "expected": "IPCC_AR6_WGI_Chapter09|87",
+   "pass": false,
+   "relevance": "PARTLY_RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_ipcc",
+    "search_ipcc",
+    "search_ipcc"
+   ],
+   "answer": "The sources I searched don't give a number for the overlap between glacier and Antarctic contributions. What they do show is how the categories are drawn to avoid double counting. In the AR6 observed budget, the glacier line excludes peripheral glaciers, while the Antarctic Ice Sheet line is labelled \"including peripheral glaciers\" [AR6 WGI Ch.9, p.79]. In AR6 projections, the glacier contribution includes peripheral glaciers in Greenland and Antarctica [AR6 WGI Ch.9, p.69]. The SROCC budget also counts Greenland as the ice sheet plus its peripheral glaciers [SROCC Ch.4, p.16]. Because the split depends on these boundary definitions, comparing totals across studies requires checking which convention each one uses. For scale, the Antarctic Ice Sheet lost 2670 Gt over 1992–2020, equivalent to 7.4 mm of sea level rise [5.0 to 9.8 mm] [AR6 WGI Ch.9, p.5]. I did not find a separate estimate of the peripheral glacier share of that figure."
+  },
+  {
+   "group": "ipcc",
+   "question": "How will climate change affect wind patterns and storm characteristics?",
+   "expected": "08_SROCC_Ch04_FINAL|40",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_ipcc",
+    "search_ipcc"
+   ],
+   "answer": "Warming is expected to change wind patterns and storm characteristics, which in turn alter the wind waves that add to high coastal water levels [SROCC Ch.4, p.40]. The IPCC concludes that the intensity of severe tropical cyclones will increase, but confidence in future tropical cyclone frequency is low [AR6 WGI Ch.9, p.103]. Historical trends in extratropical cyclones are less clear, though intensification of extratropical storms is projected in some regions at 2°C and above (medium confidence) [AR6 WGI Ch.9, p.100; AR6 WGI SPM, p.25]. For waves, projections of future extreme significant wave height decrease over the northeastern Atlantic and the Mediterranean Sea [SROCC Ch.4, p.40]. Confidence in projected extreme sea levels driven by changes in tropical cyclones is low [AR6 WGI Ch.9, p.103], and the IPCC notes that models struggle to resolve these storm changes locally [AR6 WGI Ch.9, p.102]. The IPCC passages I found do not give wind-speed projections for the Mediterranean or the Lecce coast, so I could not check those locally."
+  },
+  {
+   "group": "ipcc",
+   "question": "What is the cost range for sediment-based protection measures?",
+   "expected": "08_SROCC_Ch04_FINAL|68",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": false,
+   "tools": [
+    "search_ipcc",
+    "search_papers"
+   ],
+   "answer": "Sediment-based measures (such as beach nourishment) are generally costed as the unit cost of sand or gravel multiplied by the volume needed, and unit costs range from 3 to 21 USD per cubic metre of sand, with some high outliers in the UK, South Africa and New Zealand [SROCC Ch.4, p.68]. Costs are lower where sand is plentiful and close to the sites that need it [SROCC Ch.4, p.68]. Dune capital costs are similar to beach nourishment, though planting vegetation may raise them, and maintenance costs range from almost nothing to several million USD per km, usually at the lower end of that range [SROCC Ch.4, p.68]. The IPCC rates the cost evidence as medium, and these figures come from a 2021 report, so they may not reflect current prices [SROCC Ch.4, p.68]. My tools returned no cost figures specific to the Lecce coast or Puglia, so local costs are not available from them."
+  },
+  {
+   "group": "ipcc",
+   "question": "What are the main factors contributing to observed tidal changes?",
+   "expected": "IPCC_AR6_WGI_Chapter09|100",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_ipcc",
+    "search_ipcc"
+   ],
+   "answer": "The main observed driver of tidal change is relative sea level rise. Sea level rise alters water depth, which changes the resonant characteristics of a basin, bottom friction and wave speed, and this remains the primary hypothesis for observed tidal changes [AR6 WGI Ch.9, p.100]. Combined observations and models indicate that relative sea level rise and direct anthropogenic factors are the primary drivers of observed tidal changes at tide gauges (medium confidence) [AR6 WGI Ch.9, p.100]. Other contributors include port development, dredging, flood defences and land reclamation, changes in stratification from ocean warming, and changes in seabed roughness from ecological change [AR6 WGI Ch.9, p.100]. Principal tidal components have varied by roughly 2% to 10% per century, but direct causality is hard to establish [AR6 WGI Ch.9, p.100]. Looking ahead, global mean sea level rise is expected to be the primary driver of global tidal amplitude changes over the next 100–200 years, with local land reclamation and coastal management strategies modulating that effect (medium confidence) [AR6 WGI Ch.9, p.102]. The IPCC passages I found do not cover Lecce or other specific sites."
+  },
+  {
+   "group": "ipcc",
+   "question": "What was the total mass loss of glaciers from 1993 to 2019?",
+   "expected": "IPCC_AR6_WGI_Chapter09|5",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": false,
+   "tools": [
+    "search_ipcc"
+   ],
+   "answer": "Glaciers lost about 6,200 Gt of mass between 1993 and 2019, with a likely range of 4,600 to 7,800 Gt. This is equivalent to 17.1 mm (12.7 to 21.5 mm) of global mean sea-level rise [AR6 WGI Ch.9, p.5]. The report also gives a rate of 210 ± 50 Gt per year for 1993–2019, which excludes the peripheral glaciers of the ice sheets; that is 6% of 1993 glacier mass [AR6 WGI Ch.9, p.65]. The 6,200 Gt total is the figure in the report's summary for policymakers, and I did not find a separate breakdown of how it was derived."
+  },
+  {
+   "group": "ipcc",
+   "question": "What evidence suggests past rapid retreat of Antarctic ice sheets?",
+   "expected": "IPCC_AR6_WGI_Chapter09|59",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_ipcc"
+   ],
+   "answer": "The evidence comes mainly from geological records and ice-sheet models. The SROCC noted limited evidence that parts of the Antarctic Ice Sheet retreated rapidly (centennial timescale), likely through marine ice sheet instability, between 20,000 and 9,000 years ago, with more uncertain evidence for the Last Interglacial and mid-Pliocene Warm Period [AR6 WGI Ch.9, p.59]. Model simulations of the West Antarctic Ice Sheet during the Last Interglacial show progressive retreat despite declining temperatures, which AR6 cites as support for past instability [AR6 WGI Ch.9, p.59]. Direct observations of rapid paleo grounding-line retreat are rare, though retreat rates above 10 km per year have been estimated on the Larsen continental shelf during deglaciation [AR6 WGI Ch.9, p.59]. Sediment records from the Wilkes Subglacial Basin are consistent with ice loss, but they cannot unambiguously distinguish unstable from progressive retreat, so AR6 judges the evidence for instability mechanisms in paleo retreat to be limited [AR6 WGI Ch.9, p.59]. Radiocarbon-dated and modelling studies also point to fast thinning or retreat in several Antarctic sectors during the mid-Holocene, though timing varies by region [AR6 WGI Ch.9, p.85]. AR6 adds that once ice sheets destabilise, they can take tens of thousands of years to regrow [AR6 WGI Ch.9, p.106]."
+  },
+  {
+   "group": "ipcc",
+   "question": "How do climate models simulate ocean heat changes?",
+   "expected": "IPCC_AR6_WGI_Chapter09|22",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": false,
+   "tools": [
+    "search_ipcc"
+   ],
+   "answer": "Climate models simulate ocean heat by tracking heat added at the surface and how the ocean circulation redistributes it. Models reproduce the observed total heat gain reasonably well, but they represent redistributed heat less well [AR6 WGI Ch.9, p.22]. They have more skill with heat added from surface warming than with heat moved by circulation changes (high confidence) [AR6 WGI Ch.9, p.22]. Historical simulations therefore poorly reproduce regional patterns of ocean heat content change, though skill in future patterns is expected to improve as added heat dominates [AR6 WGI Ch.9, p.22]. Increasing ocean model resolution tends to improve the agreement of simulated vertical heat transport with observations [AR6 WGI Ch.9, p.22]. Simulations are forced with past anthropogenic and natural changes, such as volcanic aerosols and solar variations, and are compared with observations [SROCC Ch.4, p.15]. The IPCC report does not give the specific model setup for each study, so I can't say more about individual model designs."
+  },
+  {
+   "group": "ipcc",
+   "question": "Will many glaciers disappear regardless of emissions scenarios?",
+   "expected": "IPCC_AR6_WGI_Chapter09|69",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_ipcc"
+   ],
+   "answer": "Yes. The IPCC assessed that many glaciers will disappear regardless of the emissions scenario, with very high confidence [AR6 WGI Ch.9, p.69]. Glaciers are also committed to keep melting for decades or centuries [AR6 WGI SPM, p.21]. Global glacier mass loss by 2100, relative to 2015, is about 18% (likely range 11–25%) under RCP2.6 and 36% (26–47%) under RCP8.5 [AR6 WGI Ch.9, p.69]. Those are 2100 figures from the older RCP scenarios, so the gap between scenarios is real: the 2015–2100 loss is 29,000 Gt under RCP2.6 and 58,000 Gt under RCP8.5 [AR6 WGI Ch.9, p.69]. The IPCC passages I found do not say how many individual glaciers would disappear, so that count is not available from these sources."
+  },
+  {
+   "group": "ipcc",
+   "question": "What are the contributions of ISMIP6 and LARMIP-2 to sea-level rise estimates?",
+   "expected": "IPCC_AR6_WGI_Chapter09|60",
+   "pass": false,
+   "relevance": "PARTLY_RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_ipcc",
+    "search_ipcc"
+   ],
+   "answer": "ISMIP6 and LARMIP-2 are the ice-sheet model intercomparisons that AR6 uses for Greenland and Antarctic sea-level projections. ISMIP6's uncorrected multi-model ensemble projects 2015–2100 contributions of 0.01 to 0.05 m under RCP2.6, 0.04 to 0.14 m under RCP8.5, 0.02 to 0.06 m under SSP1-2.6 and 0.08 to 0.25 m under SSP5-8.5 [AR6 WGI Ch.9, p.49]. AR6 then corrects these for the historical dynamic response, which adds 1.7 cm for Greenland and 2.8 cm for Antarctica over 2015–2100 [AR6 WGI Ch.9, p.52]. LARMIP-2 focuses on ocean-driven ice-shelf melting and uses a linear response framework that gives probability distributions for five Antarctic sectors [AR6 WGI Ch.9, p.52]. The excerpts I retrieved cut off before LARMIP-2's own sea-level totals, so I can't give its numeric contribution. AR6 also notes that ice-sheet uncertainty is the leading source of uncertainty for global sea level in the second half of this century, and that neither protocol was run beyond 2100 [AR6 WGI Ch.9, p.104]."
+  },
+  {
+   "group": "ipcc",
+   "question": "How much larger is the remaining carbon budget for 1.5°C in AR6 compared to AR5?",
+   "expected": "IPCC_AR6_WGI_SPM|29",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_ipcc",
+    "search_ipcc"
+   ],
+   "answer": "AR6 estimates the remaining carbon budget for 1.5°C to be about **300–350 GtCO2 larger** than AR5's, once emissions since AR5 are taken into account [AR6 WGI SPM, p.29]. The IPCC attributes this to methodological improvements, not to a change in the underlying science [AR6 WGI SPM, p.29].\n\nThe AR6 budgets for 1.5°C, counted from the start of 2020, are 500 GtCO2 at 50% likelihood, 400 GtCO2 at 67% and 300 GtCO2 at 83% [AR6 WGI SPM, p.29]. The search results did not give AR5's absolute 1.5°C figure, so I can't state the AR5 baseline value itself."
+  },
+  {
+   "group": "ipcc",
+   "question": "What new aspects are assessed for the first time in this report?",
+   "expected": "IPCC_AR6_WGI_SPM|12",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_ipcc"
+   ],
+   "answer": "I'm not sure which report you mean, so I'm assuming the IPCC AR6 Working Group I sea-level and ocean chapter (Chapter 9), which the search results cover most fully. Its main first-time elements are:\n\n- The CMIP6 ice-sheet model intercomparison was included for the first time, and globally resolved glacier changes were assessed for the first time [AR6 WGI Ch.9, p.8].\n- Projections are updated with a hierarchy of models and emulators, which makes the ocean heat, land-ice and sea-level projections consistent with each other and with the assessed equilibrium climate sensitivity [AR6 WGI Ch.9, p.4].\n- Observational coverage of the ocean and cryosphere has expanded, allowing the sea-level budget for the last century to be closed [AR6 WGI Ch.9, p.8].\n- Sea-level projections are given for all SSP scenarios and for warming levels [AR6 WGI Ch.9, p.10].\n- Fast-responding cryosphere elements (sea ice, permafrost, snow) are assessed as tracking warming levels independent of scenario [AR6 WGI Ch.9, p.10].\n\nThe AR6 Summary for Policymakers also states that, for the first time in an IPCC report, future changes in sea level are assessed in this way, but the search result cut off before the end of that sentence [AR6 WGI SPM, p.12]. The SROCC Chapter 4 passage describes \"newly emerging understanding\" of sea-level change, but it does not explicitly claim first-time assessments [SROCC Ch.4, p.10]. If you meant a different report, tell me which one."
+  },
+  {
+   "group": "papers",
+   "question": "What flood hazard do dune breaches create along the Lecce coast?",
+   "expected": "Mannarini_2025",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_papers"
+   ],
+   "answer": "Dune breaches act as the entry point for seawater: coastal flooding on the Lecce coast mainly begins with a breach in the dunes, and the sea then advances into the retrodunal zone or, where dunes have been fully eroded, into built infrastructure [Mannarini et al. 2025 (Lecce), p.14]. Breaches can be natural or human-made, and they are the critical ingress points for flooding [Mannarini et al. 2025 (Lecce), p.14]. Breaches often line up with road endpoints that run perpendicular to the shore, which helps seawater reach further inland [Mannarini et al. 2025 (Lecce), p.14]. The hazard differs by land use. Where dunes were removed for housing, flooding directly threatens roads and houses. Where dunes remain but are degraded and the retrodunal zone is compacted, flooding becomes semi-permanent, which blocks beach access and encourages mosquitoes [Mannarini et al. 2025 (Lecce), p.14]. The northern sectors, including Spiaggiabella, Torre Chianca and a site in Frigole, are the most susceptible [Mannarini et al. 2025 (Lecce), p.14]. The study is a bathtub model with uncertainties, so it does not provide flood depths or areas for individual breach scenarios; I did not query the flood model for those numbers."
+  },
+  {
+   "group": "papers",
+   "question": "Which Italian coastal plains are most exposed to inundation by the end of the century?",
+   "expected": "Cappucci_2024",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_papers",
+    "search_ipcc",
+    "flood_metrics",
+    "search_papers"
+   ],
+   "answer": "No source ranks all Italian coastal plains by end-of-century inundation, so I can only compare the handful of areas that have been mapped. The most extensive mapped inundation by 2099 is in the Latina-Sabaudia (Pontine) plain, at 14.84 km² of terrain under sea level, followed by Rome (Fiumicino-Ostia) at 5.84 km² and Piombino-Follonica at 4.57 km² [Cappucci et al. 2024, p.19]. These are bathtub results under relative sea-level rise of about 71–81 cm by 2099 and exclude wave and storm dynamics, and the excerpts give no scenario label for that rise [Cappucci et al. 2024, p.19]. Alghero-Fertilia reaches 1.44 km² and Marina di Campo only 0.09 km² by 2099 [Cappucci et al. 2024, p.19]. Globally, the IPCC says that under all emission scenarios, extreme sea level events that are historically rare will become common by 2100, causing severe flooding without ambitious adaptation [SROCC Ch.4, p.47]. For the Lecce coast, my model projects that under a 100-year storm in SSP5-8.5 in 2080, about 3.9 km² floods, with a maximum depth of 0.98 m [Lecce flood model]. The model stops at 2080, so it does not cover the end of the century, and it is not comparable with the Cappucci figures because it models storm events rather than mean sea-level rise."
+  },
+  {
+   "group": "papers",
+   "question": "Which methods are used to assess coastal vulnerability along Italian coasts?",
+   "expected": "Perini_2016",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": false,
+   "tools": [
+    "search_papers",
+    "search_papers"
+   ],
+   "answer": "Italian studies use two main approaches. Emilia-Romagna's approach maps vulnerability along cross-shore transects about 500 m apart, extracted from a DTM and DSM, and calculates maximum water levels that include wave run-up [Perini et al. 2016, p.3; p.9]. Inundation extent is then estimated with a least-path calculation, which serves as a proxy for roughness and permeability because longer paths make inundation less likely [Perini et al. 2016, p.10]. The authors note that a proper 2-D hydraulic model would be needed for flow velocities and depths [Perini et al. 2016, p.10].\n\nA more recent approach for Italian coasts uses a \"bathtub\" model: projected sea level is raised over a coastal DTM, and all areas below the new level are flagged as flooded [Cappucci et al. 2024, p.1]. Its inputs are sea-level projections from a high-resolution Mediterranean circulation model, a 2 m LiDAR DTM, and Copernicus EGMS satellite ground-motion data [Cappucci et al. 2024, p.1; p.7]. This method ignores morphodynamic processes during inundation [Cappucci et al. 2024, p.1].\n\nBoth methods are sensitive to the quality of marine forcing and topographic data [Perini et al. 2016, p.9; p.12]. I did not search for the specific methods behind the Lecce flood model, so I cannot say how it compares."
+  },
+  {
+   "group": "papers",
+   "question": "How quickly does a storm water level drop as it moves inland over rough land?",
+   "expected": "Vafeidis_2019",
+   "pass": true,
+   "relevance": "PARTLY_RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_papers",
+    "search_papers"
+   ],
+   "answer": "There is no single established rate in the sources I could find. Water-level attenuation over land is poorly quantified. Vafeidis et al. note that applying a constant slope to account for water-level attenuation is a strong simplification, that it varies between storms and under sea-level rise, and that there is \"a obvious lack of sufficient data\" on how different surfaces attenuate surge levels [Vafeidis et al. 2019, p.9]. They also report that outputs are very sensitive to small changes in water-level reduction rates [Vafeidis et al. 2019, p.9].\n\nThe Lecce flood model handles this with a friction-based rule. Friction is Manning's n, which runs from 0.013 for urban land to 0.10 for forest. In v2, the water surface drops by k·n metres per metre travelled, so the attenuation is absolute and can be compared with published rates [Lecce flood model v2, README, § What changes from v1]. The README excerpts I retrieved do not give the value of k, so I cannot state the drop rate in metres per kilometre."
+  },
+  {
+   "group": "papers",
+   "question": "How much could extreme sea levels and coastal flooding increase globally by 2100?",
+   "expected": "Kirezci_2020",
+   "pass": false,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_ipcc"
+   ],
+   "answer": "Global mean sea level is projected to rise by 0.38 m (SSP1-1.9, likely range 0.28–0.55 m) to 0.77 m (SSP5-8.5, likely range 0.63–1.01 m) by 2100, relative to 1995–2014 [AR6 WGI Ch.9, p.6]. Extreme sea levels that occurred once per century in the recent past are projected to occur annually or more often at about 60% (SSP1-2.6) to 82% (SSP5-8.5) of tide gauges by 2100 [AR6 WGI Ch.9, p.6]. The IPCC gives this as an event-frequency change: such events would be about 160 to 530 times more frequent by 2100 than in the recent past, assuming storm surge, tides and waves stay constant [AR6 WGI Ch.9, p.6]. The IPCC also notes that stakeholders with low risk tolerance may want to plan above the likely range, since \"likely\" leaves up to a 16% chance of higher rise by 2100 [AR6 WGI Ch.9, Box 9.4]. The passages I retrieved do not give a global flooded area or flood depth figure for 2100, so I cannot quantify global flood extent from these sources."
+  },
+  {
+   "group": "papers",
+   "question": "What does the European database of historical coastal floods contain?",
+   "expected": "LeGal_2023",
+   "pass": true,
+   "relevance": "PARTLY_RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_papers",
+    "search_papers"
+   ],
+   "answer": "The search did not find a database of historical coastal floods. The closest match is Le Gal et al. 2023, which describes the ECFAS flood map catalogue: a set of modelled flood maps, not a record of past events. It covers the European coastline, split into 528 coastal sectors of 100 km, with LISFLOOD-FP flood models for each sector [Le Gal et al. 2023, p.8]. For each sector, fifteen synthetic scenarios were defined, built from three storm durations and five total water level peaks [Le Gal et al. 2023, p.1]. The catalogue focuses on small-to-medium, high-frequency events, and the paper's main output is the maximum flooded area [Le Gal et al. 2023, p.3; p.8]. Its validation used twelve test cases with observed data from satellite-derived flood maps and in situ flood markers [Le Gal et al. 2023, p.1]. If you need a catalogue of observed past floods, that is missing from what I could retrieve, and a different search or source would be needed."
+  },
+  {
+   "group": "papers",
+   "question": "Why was the attenuation coefficient k = 0.005 chosen in the Lecce flood model?",
+   "expected": "coastal_flooding_v2_README",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_papers",
+    "search_papers"
+   ],
+   "answer": "The model's README says k = 0.005 was chosen after a sensitivity test. It is the largest value that keeps every land-use class within the maximum attenuation rates in Vafeidis et al. (2019, Table 2). The k = 0.01 setting exceeds those maximums for olive groves and forest [Lecce flood model v2, README]. The published range it draws on is k = 0.001–0.01, and k = 0.005 removes about 6–12% of the flooded area across the 24 scenarios, while k = 0.01 would remove 16–21% [Lecce flood model v2, README]. The Vafeidis et al. attenuation rates come from coastal wetland studies, and the authors note that attenuation varies with storm conditions and land cover, so a constant value is a simplification [Vafeidis et al. 2019, p.3; p.9]. The README also says the water level matters far more than k: a ±0.3 m shift in water level changes the 2080 flooded area much more than any plausible change in k [Lecce flood model v2, README]. I could not find the Table 2 values or any other source documenting the choice beyond the README, so I cannot confirm them independently."
+  },
+  {
+   "group": "papers",
+   "question": "How does the Lecce flood model decide which low-lying cells are flooded?",
+   "expected": "coastal_flooding",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": false,
+   "tools": [
+    "search_papers",
+    "search_papers"
+   ],
+   "answer": "The model starts from a plain bathtub test: a land cell is a candidate if its terrain elevation is below the water level (projected sea level spread inland from the nearest coastal value, with extreme sea level return levels for storms) [Lecce flood model, README, § Method]. It then adds hydraulic connectivity: a least-cost distance from the shoreline is computed over a friction surface built from slope and land-cover roughness, and only cells reachable from the sea can flood [Lecce flood model, README, § Method]. Flooded cells get a depth equal to water level minus terrain elevation, damped by how much friction the water has crossed (raw depth × (1 − cost / P95(cost))) [Lecce flood model, README, § Method]. The connectivity step follows Poulter and Halpin (2008), who showed that bathtub methods overpredict flooding unless hydrological connectivity is included [Perini et al. 2016, p.2]. The published Lecce study describes its own model as a bathtub model with enforced shoreline connectivity, and it does not mention the friction-based depth damping [Mannarini et al. 2025 (Lecce), p.14], so the README is the more specific source for the workflow. The papers also note that the approach ignores dune and beach erosion, so breaches are not simulated directly [Perini et al. 2016, p.11]."
+  },
+  {
+   "group": "papers",
+   "question": "How do bathtub (static) models compare with hydrodynamic models for mapping coastal flood extent, what physical processes do they neglect, and how accurate were they at different distances inland in the Xynthia storm case in France?",
+   "expected": "Mannarini_2025",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_papers",
+    "search_papers",
+    "search_papers",
+    "search_papers"
+   ],
+   "answer": "Bathtub models intersect a sea-level surface with terrain in a GIS, which is cheap, but they do not explicitly represent hydrodynamics. They neglect water mass conservation and momentum dissipation from soil friction [Mannarini et al. 2025 (Lecce), p.7]. Hydrodynamic models such as LISFLOOD-FP or MIKE 21 solve the flow equations, but they need detailed topography, bathymetry and land-use data and are normally used only at local scale [Vafeidis et al. 2019, p.2; Mannarini et al. 2025 (Lecce), p.7]. Gallien et al. (2011), as cited by Perini et al., found that for protected urban areas hydraulic models outperform equilibrium methods, which ignore hydraulic connectivity and are strongly biased toward overpredicting flood extent [Perini et al. 2016, p.10]. Other omitted processes include overtopping and breaching of defences [Perini et al. 2016, p.10], wave run-up and dune erosion [Perini et al. 2016, p.11], and the effect of surface roughness and channel connectivity on the timing and routing of floodwaters [Vafeidis et al. 2019, p.2]. For Xynthia, Breilh et al. (2013) tested bathtub variants with uniform and spatially varying sea levels and found good predictions within hundreds of metres of the coastline but overestimates at distances of about 10 km; spatial variation in peak sea level had a limited effect [Mannarini et al. 2025 (Lecce), p.7]. This is a secondhand summary, and I found no quantitative error figures for each distance band in the original paper."
+  },
+  {
+   "group": "papers",
+   "question": "Which sectors of the Lecce coastline are most susceptible to coastal flooding through 2060, and what features of the dune barrier act as the main flood ingress points?",
+   "expected": "Mannarini_2025",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "flood_metrics",
+    "flood_metrics",
+    "search_papers"
+   ],
+   "answer": "Per the 2025 Lecce study, the northern sectors are most susceptible: Spiaggiabella, Torre Chianca and a specific site in Frigole [Mannarini et al. 2025 (Lecce), p.14]. My model does not fully agree on ranking. For a 100-year storm in 2060 under SSP2-4.5, Acquatina S has the largest flooded area (0.94 km²), followed by Idume (0.83 km²) and Spiaggiabella (0.59 km²). Acquatina N has the deepest mean flooding (0.69 m), while Torre Chianca (0.26 km²) and Frigole (0.44 km²) are smaller [Lecce flood model]. SSP5-8.5 gives nearly identical 2060 values, and the whole-coast flooded area is about 3.8 km² with a maximum depth of 0.96 m [Lecce flood model].\n\nThe main ingress points are breaches in the dune belt, both natural and human-made. Gaps and damage to the dunes, specific roads and reclamation canals can all let seawater in [Mannarini et al. 2025 (Lecce), p.1]. Flooding begins at dune breaches, often at the endpoints of roads running perpendicular to the shore, and then spreads into the retrodunal zone [Mannarini et al. 2025 (Lecce), p.14]. One modelled entry point is an obstructed reclamation canal outlet in the Zona Montegrappa sector [Mannarini et al. 2025 (Lecce), p.14].\n\nThe study's projections run to 2060 and rest on a bathtub model with uncertainties, so the area rankings should be read as indicative [Mannarini et al. 2025 (Lecce), p.1]. The paper's sea-level assumptions use RCP4.5, while my model uses SSP2-4.5 and SSP5-8.5, so the two sources are not strictly comparable."
+  },
+  {
+   "group": "papers",
+   "question": "What sources of historical mean sea level observations (tide gauges and satellite altimetry) and of IPCC AR5 RCP4.5 and RCP8.5 projections can be used to assess sea level change along the Lecce coast in Italy, and how were they processed?",
+   "expected": "Mannarini_2025",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": false,
+   "tools": [
+    "search_papers",
+    "search_ipcc",
+    "search_papers"
+   ],
+   "answer": "Historical mean sea level for Lecce can come from two sources: tide gauges and satellite altimetry. The tide gauges are ISPRA's Rete Mareografica Nazionale stations at Bari (about 145 km away) and Otranto (about 50 km away). Their annual means come from PSMSL, which processed ISPRA's raw data with a Demerliac filter and a weighted average [Mannarini et al. 2025 (Lecce), p.5]. Tide gauges are anchored on land, so their records include vertical land motion from natural processes such as GIA, tectonics and sediment compaction [SROCC Ch.4, p.15]. The satellite series is Copernicus Marine's SEALEVEL_EUR_PHY_L4 gridded absolute dynamic topography (0.125°, daily), aggregated to annual values and averaged over about 50 offshore pixels to limit coastal land contamination [Mannarini et al. 2025 (Lecce), p.5]. The SROCC notes that the altimetry record needed a drift correction for TOPEX-A, which changes the 1993–2015 rate to 3.16 mm/yr [SROCC Ch.4, p.15]. For projections, the AR5 global mean sea level for RCP4.5 and RCP8.5 is taken from the 1° gridded product of Church et al. (2013), downloaded at annual resolution and referenced to 1986–2005 [Mannarini et al. 2025 (Lecce), p.5]. The study also used a regional AdriaClim simulation (RCP8.5, 2 km grid, 1992–2050) with steric corrections relative to 1992, and found that its 2010–2050 trend of about 3.5 mm/yr aligns with AR5 RCP4.5 [Mannarini et al. 2025 (Lecce), pp.5–7]. The sources I found do not give the tide gauge record lengths or a Lecce-specific tide gauge, so the Bari and Otranto records are only proxies, and the AR5 values are superseded by AR6."
+  },
+  {
+   "group": "papers",
+   "question": "How much area at Marina di Campo is projected to be submerged under the RCP8.5 scenario in each of the 2010–2040, 2040–2070, and 2070–2099 periods, and where does flood vulnerability increase over time?",
+   "expected": "Cappucci_2024",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": false,
+   "tools": [
+    "search_papers",
+    "search_ipcc"
+   ],
+   "answer": "Under RCP8.5, Cappucci et al. (2024) project the submerged surface (SUSL) at Marina di Campo (11.1 km² area) to be 0.04 km² for 2010–2040, 0.06 km² for 2040–2070, and 0.09 km² for 2070–2099 [Cappucci et al. 2024, p.15]. Flood vulnerability rises over time mainly in the zoomed-in areas, and the most vulnerable land is next to the airport and along the banks of watercourses [Cappucci et al. 2024, p.15; p.16]. The paper's 2100 comparison gives 0.09 km² using MED16 sea-level rise of 58.3 cm, versus 0.39 km² (Rahmstorf 2007) and 0.14 km² (IPCC 2013) in earlier studies [Cappucci et al. 2024, p.21]. The excerpts I retrieved do not give the sea-level rise value used for each period, so I can't state the per-period values. My Lecce flood model covers only the Lecce coast in southern Italy, so it can't be used for Elba."
+  },
+  {
+   "group": "papers",
+   "question": "Which land cover types make up the largest shares of terrain projected to fall below sea level from relative sea-level rise across Italian coastal plains like Piombino-Follonica, Alghero-Fertilia and Latina-Sabaudia, and how do those shares change from 2010 to 2099?",
+   "expected": "Cappucci_2024",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": false,
+   "tools": [
+    "search_papers",
+    "search_papers"
+   ],
+   "answer": "Across the three plains, the largest shares of terrain under sea level are water, cropland, grassland, and wetland, and they shift considerably by 2099 [Cappucci et al. 2024, p.19]. In Piombino-Follonica, water falls from 35.30% (2010) to 8.15% (2099), while cropland rises from 26.60% to 44.60% and wetland from 17.60% to 19.50% (peaking at 23.00% in 2070) [Cappucci et al. 2024, p.19]. In Alghero-Fertilia, water dominates at 68.80% in 2010, peaks at 95.40% in 2040, and is 73.30% in 2099, with open space falling from 11.60% to 4.07% [Cappucci et al. 2024, p.19]. In Latina-Sabaudia, cropland is the largest share but declines from 29.30% to 24.50%, while grassland rises from 15.30% to 31.20% and woodland from 2.04% to 6.50% [Cappucci et al. 2024, p.19]. The excerpts do not show Latina-Sabaudia's wetland and water shares, so I cannot give those, and the scenario behind the table is not stated in the excerpt (the Follonica map caption refers to RCP8.5) [Cappucci et al. 2024, p.14]."
+  },
+  {
+   "group": "papers",
+   "question": "How can projected sea-level rise be combined with satellite-measured vertical land motion, assumed constant at its recent average rate, to map future coastal inundation and its impacts on land cover up to 2099 using a bathtub approach?",
+   "expected": "Cappucci_2024",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_papers",
+    "search_ipcc"
+   ],
+   "answer": "The workflow is: take projected relative sea level, add a vertical-land-motion correction, and flood every low-lying land cell below the resulting water level. Cappucci et al. (2024) did this for Italian coastal plains by spreading MED16 sea-level projections and Copernicus EGMS ground-motion velocities over a high-resolution DTM, then intersecting the flood zone with CORINE Coastal Zones land cover within a 10 km inland buffer, for 2010–2099 [Cappucci et al. 2024, p.9]. They estimated present-day velocities from six years of EGMS data and assumed those rates stay constant through the scenario, which they flag as a limitation because future geological events could change them [Cappucci et al. 2024, p.9]. The IPCC notes that tide gauges can underestimate subsidence in shallow strata, so VLM inputs have only low to medium confidence in many regions [AR6 WGI Ch.9, p.91]. Plain bathtub models also flood inland depressions that water cannot reach, so connectivity is usually added; my Lecce model does this with a least-cost path from the shoreline and damps depth over rough, steep terrain [Lecce flood model, README, § Method]. Bathtub mapping ignores wave and current morphodynamics during inundation [Cappucci et al. 2024, p.1]. The IPCC gives sea-level ranges for 2100, and its SROCC chapter notes that beyond 2100 the scenario differences grow substantially [SROCC Ch.4, p.8], so a 2099 endpoint captures only part of the long-term commitment. I did not find a source for any specific method to run the sea-level and VLM combination out to 2099 for the Lecce coast, so these steps are not validated here."
+  },
+  {
+   "group": "papers",
+   "question": "How well did a vulnerability-typology and hazard mapping approach (VaPL) reproduce the flooding and damage to bathing establishments observed after a storm along the Lido di Classe–Lido di Savio and Cervia coast, and where did the predictions and observations diverge?",
+   "expected": "Perini_2016",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_papers",
+    "search_papers"
+   ],
+   "answer": "The VaPL approach matched the 31 October–1 November 2012 storm reasonably well, but only qualitatively. The paper reports that the northern area near the Savio River mouth flooded, consistent with the vulnerability typology, and that the first line of beach-side structures was damaged and inundated [Perini et al. 2016, p.9]. The main mismatch was in the southern area, where the survey recorded large inundation while the VaPL symbol indicated only \"damage to structure\" [Perini et al. 2016, p.9]. The hazard maps overestimated flood extent in the central part and underestimated it along a limited portion of the south [Perini et al. 2016, p.9]. The authors attribute these gaps partly to the method omitting soil roughness and permeability, and to overtopping and breaching of defences, which the least-path proxy only approximates [Perini et al. 2016, p.10]. The paper does not give a quantitative hit rate, so the comparison supports only a qualitative assessment."
+  },
+  {
+   "group": "papers",
+   "question": "Along the Emilia-Romagna coast, how does the northern sector in the Ferrara and Ravenna provinces differ in elevation and natural dune protection from the southern sector, and why are its reclaimed low-lying plains, some as low as -2 to -3 m below mean sea level, especially vulnerable to marine flooding?",
+   "expected": "Perini_2016",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_papers",
+    "search_papers",
+    "search_ipcc"
+   ],
+   "answer": "The northern sector (Ferrara and Ravenna provinces) has wide, low coastal plains of fields, wetlands and marshes, most of them reclaimed, that are generally below mean sea level, reaching minimum values of −2 to −3 m [Perini et al. 2016, p.2]. The southern sector (Forlì-Cesena and Rimini) has a narrow coastal corridor with elevations generally above mean sea level, mean values of 2 to 3 m [Perini et al. 2016, p.3]. The northern low plains are separated from the sea by old and active dune ridges, and the northern part holds the only remaining dune fields in the region, almost 40% of that sector [Perini et al. 2016, p.2]. In the south, active and semi-stabilised dunes have largely disappeared, and the old ridges occupy only a narrow strip of the hinterland [Perini et al. 2016, p.3]. The source does not spell out the causal chain, but it implies that the northern plains are vulnerable because they sit below sea level and depend on dunes as their barrier, while groundwater and gas extraction cause land subsidence, locally up to 2 cm per year near Ravenna [Perini et al. 2016, p.3]. The IPCC notes more generally that human-induced compaction and subsidence increase the likelihood of flooding in populated deltas [SROCC Ch.4, p.46]; it does not assess Emilia-Romagna specifically. My tools contain no flood-model results for these northern or southern sectors, so I cannot quantify the flood extent there."
+  },
+  {
+   "group": "papers",
+   "question": "What is the main challenge in producing coastal flood hazard maps when using the Source–Pathway–Receptor–Consequence approach, and why are high-resolution digital elevation models needed to address it?",
+   "expected": "Perini_2016",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_papers",
+    "search_ipcc"
+   ],
+   "answer": "The main challenge is coupling the total water-level components (waves, run-up, surge, tide and sea-level rise) with the terrain of the coastal area and hinterland, so the flood extent can be mapped [Perini et al. 2016, p.1]. High-resolution DEMs are needed because coarse global elevation data can badly misstate the flood zone. For the Po delta, SRTM overestimates the 100-year floodplain by about 50% compared with local lidar, and for the USA it underestimates population exposure below 3 m by more than 60% [SROCC Ch.4, p.57]. Across studies, uncertainty in elevation data is roughly as large as uncertainty in socioeconomic development, emission scenarios and sea-level rise in determining 21st-century flood risk magnitude [SROCC Ch.4, p.57]. High-resolution DEMs are therefore widely agreed by experts and are required in several national and EU flood-assessment guidelines, where available [Perini et al. 2016, p.1]. For the Lecce coast, the modelling used a 1 m DTM with vertical datum adjustments [Mannarini et al. 2025 (Lecce), p.14]. I did not find a figure on how much this specific model's results change with DEM resolution, so that comparison is not available from my sources."
+  },
+  {
+   "group": "papers",
+   "question": "When testing how sensitive coastal flood extent is to water-level attenuation over land, what maximum attenuation rates (cm per km) should be assigned to each land use class such as forest, urban, cropland, grassland, mangroves and salt marshes, and how are intermediate attenuation categories defined from them?",
+   "expected": "Vafeidis_2019",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_papers",
+    "search_papers"
+   ],
+   "answer": "Vafeidis et al. (2019) give these maximum attenuation rates for the seven land-use classes used in their sensitivity analysis: forest 50 cm/km, urban 100 cm/km, cropland 40 cm/km, grassland 25 cm/km, mangroves 50 cm/km, salt marshes 25 cm/km, and unknown 25 cm/km [Vafeidis et al. 2019, p.4]. Intermediate categories are fixed fractions of each class's maximum: no attenuation is 0%, low 25%, medium 50%, high 75%, and maximum 100% [Vafeidis et al. 2019, p.4]. For example, forest would take 0, 12.5, 25, 37.5 and 50 cm/km across those five categories (my arithmetic from the stated percentages).\n\nThese values come from literature on coastal wetlands, mainly marsh and mangrove studies, and were supplemented by expert judgement. The authors note they found no comparable landscape-scale studies for other land uses and used expert input to set 100 cm/km as an upper limit [Vafeidis et al. 2019, p.3]. The sensitivity results are very sensitive to these rates, so the authors call for better data [Vafeidis et al. 2019, p.9]. The search returned only this paper, so I cannot confirm whether later work has revised these values."
+  },
+  {
+   "group": "papers",
+   "question": "How can I derive an average coastal elevation profile and inundation length for each coastline segment from DIVA floodplain area data by elevation increment, and how valid is the assumption that elevation increases continuously with distance from shore?",
+   "expected": "Vafeidis_2019",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_papers",
+    "search_papers",
+    "search_ipcc"
+   ],
+   "answer": "Derive the profile from DIVA's cumulative floodplain areas: for each segment, take the land area in each elevation increment (<1.5, 1.5–2.5, … 12.5–16.5 m), sum the areas cumulatively from the lowest increment, and divide each total by the segment length to get an inundation length dx_i for that elevation [Vafeidis et al. 2019, p.3]. Pairing each dx_i with its elevation gives the segment's stylised profile. The source does not say which elevation value represents each increment, so you would need to choose one and state it. The \"continuous increase\" assumption holds for most but not all segments: 55% of DIVA segments show either a continuous increase or no change in mean distance from the coast, and 88% of consecutive-increment comparisons show no decrease [Vafeidis et al. 2019, p.3]. Elevation data also matter: SRTM overestimated the 100-year floodplain of the Po delta by about 50% compared with local lidar [SROCC Ch.4, p.57]. For Lecce, the flood model uses a 1 m DTM and adds connectivity so that unreachable inland depressions do not flood [Lecce flood model, README, § Method], so its results should be preferred over a DIVA-based profile. The DIVA approach also assumes no water-level attenuation; Vafeidis et al. show that a water surface slope reduces both inundation length and depth [Vafeidis et al. 2019, p.3]. I found no Lecce-specific DIVA segment values in the tools."
+  },
+  {
+   "group": "papers",
+   "question": "How much does applying high water-level attenuation rates reduce estimated global exposure of area, population, assets and damages for a 1-in-100-year coastal flood, and why is the population reduction larger than the area reduction?",
+   "expected": "Vafeidis_2019",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": false,
+   "tools": [
+    "search_ipcc",
+    "search_papers"
+   ],
+   "answer": "Under high water-level attenuation, the global 1-in-100-year flood exposure falls by about 44% for area, 50% for population, 51% for assets and 54% for damages (more than USD 220 billion), relative to no attenuation, in the 2015 baseline [Vafeidis et al. 2019, p.5]. The paper's text pairs \"high\" with the population, asset and area figures, but damages are attributed to \"maximum\" attenuation, so the exact label for the damage number is ambiguous. The paper's Table 3 was not fully visible in the results, so I could not confirm each figure against it.\n\nThe paper gives two explanations for the gaps. Population falls more than area because the population density near the coast is high, so the land removed by attenuation carries proportionally fewer people [Vafeidis et al. 2019, p.5]. Damages fall more than area because attenuation also lowers flood depth with distance from the coast, and depth is a key driver of asset damage [Vafeidis et al. 2019, p.8]. The paper does not separately quantify the population-density effect, so that reasoning is the authors' interpretation rather than a tested decomposition.\n\nThese are global-scale results from a single study, and I did not use the Lecce flood model because it covers only the Lecce coast."
+  },
+  {
+   "group": "papers",
+   "question": "Under RCP8.5 by the end of the twenty-first century, what share of projected global episodic coastal flooding extent comes from tides and storm surge versus relative sea-level rise and wave setup, and how often will present-day 100-year flood events recur south of 50°N?",
+   "expected": "Kirezci_2020",
+   "pass": false,
+   "relevance": "PARTLY_RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_ipcc",
+    "search_ipcc",
+    "search_ipcc"
+   ],
+   "answer": "I could not find a global share of projected episodic coastal flooding attributed to tides and storm surge versus relative sea-level rise and wave setup, and the IPCC passages I retrieved do not mention a 50°N threshold. The closest material is below.\n\n- **Global 100-year extreme sea level under RCP8.5:** Including wave setup, the global average 100-year extreme sea level is very likely projected to rise by 58–172 cm under RCP8.5 (Vousdoukas et al., 2018c, as cited). This is a height change, not a flood-extent split [SROCC Ch.4, p.40].\n- **Wave contribution, regional only:** Changes in storm surges and waves add to the effect of relative sea-level rise along most northern European coasts, with contributions up to 40% in the North Sea [SROCC Ch.4, p.40]. This is a regional figure, not a global share.\n- **Recurrence by end of century under RCP8.5:** Events that are currently rare (average return period of 100 years) will occur annually or more often at most available locations under RCP8.5 by the end of the century (high confidence). Amplification factors of 100 or more are widespread by then [SROCC Ch.4, p.40]. The affected locations lie mainly at low latitudes away from tropical cyclone tracks [SROCC Ch.4, p.40].\n- **AR6 cross-check (not RCP8.5-specific):** Under strong emissions, 100-year events are projected to become annual at 80% of locations by 2100 [AR6 WGI Ch.9, p.108]. This framing does not use RCP8.5 and does not cover the 50°N question.\n\nTo answer the 50°N question, a latitude-banded result from the SROCC chapter or the underlying Vousdoukas et al. studies would be needed; I did not find one."
+  },
+  {
+   "group": "papers",
+   "question": "How does the global population and asset value exposed to episodic coastal flooding, assuming no flood defenses and holding 2015 population and GDP constant, change from the present day to 2100 under RCP8.5?",
+   "expected": "Kirezci_2020",
+   "pass": false,
+   "relevance": "PARTLY_RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_ipcc",
+    "search_ipcc",
+    "search_ipcc"
+   ],
+   "answer": "The IPCC passages I found do not answer this question as posed. They give no present-day baseline and no 2015-constant, RCP8.5 figure for exposed population or asset value.\n\nThe closest figures are from Hinkel et al. (2014), as summarised in SROCC: with 25–123 cm of sea-level rise in 2100, all SSPs and no adaptation, 0.2–4.6% of the global population is expected to be flooded annually in 2100, and expected annual damages reach 0.3–9.3% of global GDP [SROCC Ch.4, p.56]. These are 2100 percentages across a sea-level range, not RCP8.5 results, and the passage gives no present-day comparison, so they cannot show the change from today.\n\nSROCC also cautions that no-adaptation estimates \"do not provide a meaningful characterisation of coastal flood risks\" and should be read as illustrations of the scale of adaptation needed [SROCC Ch.4, p.57].\n\nI did not search for the Hinkel et al. (2014) paper itself, so the exact present-day and 2100 counts under RCP8.5 with 2015 population and GDP held constant remain missing. Those would need to be checked against the original study."
+  },
+  {
+   "group": "papers",
+   "question": "How much does adding wave setup to a global model of tide plus surge reduce the bias in total sea level at high percentiles such as the 99th compared with tide gauge records, and does it fix the underprediction during storms?",
+   "expected": "Kirezci_2020",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": false,
+   "tools": [
+    "search_papers",
+    "search_ipcc"
+   ],
+   "answer": "Adding wave setup cut the average absolute percentile bias by about 60% at the 99th percentile, across GESLA-2 tide gauges over 1979–2014 [Kirezci et al. 2020, p.3]. Without wave setup, the global model underpredicts total sea level during storms, and the bias grows with percentile [Kirezci et al. 2020, p.3]. For 20-year return levels, wave setup reduced the mean absolute bias by 88% at 355 gauges, which the authors read as better agreement with recorded extremes [Kirezci et al. 2020, p.4].\n\nIt does not fully fix the storm underprediction, though. The study also reports that the fit across all percentiles is not clearly better: the overall RMSE rose slightly from 0.197 m to 0.204 m with wave setup [Kirezci et al. 2020, p.3]. The authors also note that it is unknown whether the improvement comes from wave setup or from a systematic underprediction of surge [Kirezci et al. 2020, p.3].\n\nWave setup was also a small share of episodic flooding in their analysis, about 5%, and they used a simplified calculation from deep-water wave data [Kirezci et al. 2020, p.3]. The IPCC does not quantify this bias reduction; it notes that wave contributions are often missing from global ESL projections [SROCC Ch.4, p.40]. I found no local results for Lecce, so these figures apply to the global study only."
+  },
+  {
+   "group": "papers",
+   "question": "What Manning roughness coefficients should I assign to different Coastal Zones 2018 land cover classes (e.g., urban, forests, wetlands, beaches and dunes, sea) when building friction maps for a coastal flood inundation model?",
+   "expected": "LeGal_2023",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_papers",
+    "search_papers"
+   ],
+   "answer": "Use the Manning's n values from Table A1 of Le Gal et al. (2023), which were taken from Chow (1959) and Papaioannou et al. (2018) and assigned by Coastal Zones 2018 class code [Le Gal et al. 2023, p.22]. The values I found are:\n\n- **Urban** (11, 12, 13): 0.013; **green urban/sports/leisure** (14000): 0.025\n- **Arable land** (21): 0.03; **permanent crops** (22): 0.08\n- **Forest** (31, 32, 33 broadleaved, coniferous, mixed): 0.10; **scrub/transitional woodland** (34000): 0.06\n- **Grassland** (4): 0.04; **heathland and scrub** (5): 0.05\n- **Beaches, dunes, river banks** (62): 0.025; **sparsely vegetated** (61): 0.027; **coastal cliffs** (63120): 0.001\n- **Wetland** (7): 0.04; **transitional waters** (83): 0.07; **sea and ocean** (84): 0.07\n- **Water courses** (81): 0.05; **aquaculture ponds** (82300): 0.07\n\nYour own Lecce model v2 uses these n values directly, with a default of 0.05 where the land-cover map has no value [Lecce flood model v2, README, § Equations]. Note that the sea value and the cell-level friction are applied differently in that workflow, so check the model's own parameters before reusing them elsewhere. The values are a literature-based assignment, not calibrated against observed floods, and the source notes that a 2-D hydraulic model would be needed to use roughness properly in flow velocity and depth [Perini et al. 2016, p.10]."
+  },
+  {
+   "group": "papers",
+   "question": "When validating a coastal flood model against satellite-derived flood extents, how can I filter out fluvial or rain-related water from the observed map, and which metrics (hit ratio, false ratio, global score) quantify agreement between modelled and observed flooded pixels?",
+   "expected": "LeGal_2023",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": false,
+   "tools": [
+    "search_papers",
+    "search_papers"
+   ],
+   "answer": "To separate coastal water from fluvial or rain water in the observed map, Le Gal et al. (2023) discarded any detected water surface lying on ground higher than the event's maximum total water level (TWL) plus 1 m, treating it as non-coastal floodwater [Le Gal et al. 2023, p.8]. They also removed flooded pixels on intertidal flats and salt marshes, using the LU/LC Coastal Zone 2018 layer, to match the reference water-surface data [Le Gal et al. 2023, p.8]. Even after this, the authors noted that water extracted far from the coast (Girona, Wismar) remained in the observations, so you should check for it visually [Le Gal et al. 2023, p.16].\n\nThe metrics are defined on the modelled flood Fm and observed flood Fo [Le Gal et al. 2023, p.8]:\n- **Hit ratio H** = 100 × (Fm ∩ Fo) / Fo: the share of observed flooded pixels that the model also floods. 100% means all observed flooding is covered.\n- **False ratio F** = 100 × (Fm \\ Fo) / Fo: modelled flooded pixels with no observed flooding, relative to observed flooded pixels. 0% means the model floods nothing beyond the observation.\n- **Global score C** = 100 × (Fm ∩ Fo) / (Fm ∪ Fo): overall agreement, approaching 100% as the match improves.\n\nLe Gal et al. caution that C was strongly biased by the satellite data's poor representation of coastal flooding, so they relied mainly on H, which favours over-prediction [Le Gal et al. 2023, p.16]. Satellite images acquired days after an event may also miss water that has already drained [Le Gal et al. 2023, p.16]. I did not find validation results for your Lecce model in the tools, so I cannot say how it scores on these metrics."
+  },
+  {
+   "group": "papers",
+   "question": "What limitations affect the reliability of return water levels and flood extents in a pan-European coastal flood catalogue built from a decade-long combined hindcast, a 2.5 km coastal resolution, linear addition of total water level components without run-up, simplified river-mouth propagation, and symmetric triangular synthetic storms?",
+   "expected": "LeGal_2023",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_papers",
+    "search_papers",
+    "search_ipcc"
+   ],
+   "answer": "The catalogue's own authors list these as the main reliability limits. First, a decade-long hindcast combined by linear addition of total water level components, without run-up and without non-linear interactions, at 2.5 km resolution, can reduce the robustness of the return levels [Le Gal et al. 2023, p.20]. Second, the storm parameters were taken from the 2.5 km grid and nearest-neighbour interpolated onto the 100 m model coastline, so the coarse grid carries into the flood boundary conditions [Le Gal et al. 2023, p.10]. Third, the model has no river dynamics, schematises tides roughly, and only partially solves the shallow-water equations in river mouths, so inundation there is likely poorly represented [Le Gal et al. 2023, p.20]. Fourth, symmetric triangular synthetic storms were chosen for simplicity, and Duo et al. (2020), as cited by Le Gal et al., show they can give unreliable results for wave-driven Mediterranean storms [Le Gal et al. 2023, p.10; p.20]. Fifth, validation rests on only twelve test cases, and the satellite-based observations limit how well overall accuracy can be estimated [Le Gal et al. 2023, p.20]. Finally, coastal defences are included only where they appear in the DEM, so flood extents may be overpredicted [Le Gal et al. 2023, p.20]. The tools did not return a quantified error for any of these effects, so the size of the bias is unknown."
+  },
+  {
+   "group": "papers",
+   "question": "Which parts of the Lecce coastline in Apulia are projected to see the deepest and most extensive flooding from a 100-year extreme sea level under the SSP5-8.5 high-emission scenario when vertical land movement is included, as modelled on a 1 m terrain model from 2020 to 2080?",
+   "expected": "coastal_flooding_README",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "flood_metrics",
+    "search_papers"
+   ],
+   "answer": "**Most extensive and deepest flooding (100-year event, SSP5-8.5, with vertical land movement):** Acquatina S has the largest flooded area and volume, at 0.90 km² in 2020 rising to 0.96 km² in 2080, and 0.44 to 0.54 million m³ [Lecce flood model]. Acquatina N has the deepest mean depth, 0.64 m in 2020 rising to 0.71 m in 2080 [Lecce flood model]. Idume is the next largest, at 0.76 km² in 2020 and 0.85 km² in 2080 [Lecce flood model]. Maximum depths are nearly the same everywhere, about 0.9 m in 2020 and 0.95–0.98 m in 2080, so they don't separate the areas [Lecce flood model].\nFor the whole Lecce coast, flooded area grows from 3.42 km² (2020) to 3.93 km² (2080), with mean depth 0.44 to 0.47 m [Lecce flood model]. Areas overlap, so the area values can't be summed.\nThe model's README names Idume and the Acquatina lagoon as hot spots [Lecce flood model, README]. A 2025 study instead identifies Spiaggiabella, Torre Chianca and a site in Frigole as the most susceptible areas [Mannarini et al. 2025 (Lecce), p.1]; I could not confirm which criteria produced that ranking, so the two rankings may differ for that reason. Projections stop at 2080 and the model is a bathtub-type approach, so these are indicative values."
+  },
+  {
+   "group": "papers",
+   "question": "How can I improve on a simple bathtub inundation model so that only cells hydraulically connected to the sea flood and depth is reduced by slope and land-cover friction, for sea-level and extreme-sea-level scenarios along the Lecce coast?",
+   "expected": "coastal_flooding_README",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_papers",
+    "search_papers",
+    "search_ipcc"
+   ],
+   "answer": "Start with hydraulic connectivity: flood only land cells that can be reached from the shoreline, not every cell below the water level. The Lecce workflow does this by building a least-cost distance from the shoreline through a friction surface and letting only reachable cells flood [Lecce flood model, README, § Method]. Literature supports this step: connectivity is widely seen as essential, and without it the bathtub method overestimated flooding in several studies [Mannarini et al. 2025 (Lecce), p.8]. For friction, combine terrain slope with land-cover roughness. The v2 model uses Manning's n directly (0.013 for urban to 0.10 for forest) and a cost per cell of n × (1 + α·S), with grade = tan(slope) [Lecce flood model v2, README, § What changes from v1]. Water is then attenuated by an absolute rate, with the water surface = sea level − k × friction distance, rather than the relative v1 scaling, which made results depend on the flooded area [Lecce flood model v2, README, § What changes from v1]. The k value is a choice, not a measured constant: the model uses k = 0.005 after a sensitivity test, and k = 0.01 removes noticeably more area [Lecce flood model v2, README, § Results for Lecce]. For the 100-year event under SSP5-8.5 in 2020, the flooded area falls from 3.84 km² (no attenuation) to 3.42 km² (k = 0.005) and 3.03 km² (k = 0.01), so k must be stated and tested [Lecce flood model v2, README, § Results for Lecce]. Attenuation rates from the literature (up to 12.5 cm per km) can be used to bound k, and Vafeidis et al. show that depth reduction matters for damage estimates [Vafeidis et al. 2019, p.8]. Note that the Lecce model has no validation against observed flood depths in these sources, and the k sensitivity is the only check reported, so the attenuation result remains uncertain."
+  },
+  {
+   "group": "papers",
+   "question": "For a 100-year SSP5-8.5 flood scenario, how much does the flooded area shrink as the attenuation coefficient k rises from 0 to 0.01, and how does that uncertainty compare with the effect of a ±0.3 m vertical error in water level?",
+   "expected": "coastal_flooding_v2_README",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_papers",
+    "search_papers",
+    "flood_metrics",
+    "search_papers"
+   ],
+   "answer": "**Attenuation (k):** For the 100-year SSP5-8.5 event in 2020, the flooded area falls from 3.84 km² at k = 0 to 3.03 km² at k = 0.01, a reduction of 0.81 km² (about 21%) [Lecce flood model v2, README, sensitivity table]. The 2080 case shows the same absolute drop, from 4.31 to 3.50 km² [Lecce flood model v2, README]. Over the published range (k = 0.001–0.01), attenuation removes 2–21% of the area, and k = 0.005 is the value used in the model [Lecce flood model v2, README].\n\n**Vertical error:** Shifting the water level by ±0.3 m, the LiDAR vertical accuracy, moves the 2080 area at k = 0.01 from 1.74 to 5.18 km², a span of about 3.4 km² [Lecce flood model v2, README]. That is roughly four times the 0.81 km² span from the full k range, so the vertical error dominates. The README gives this test only for 2080, so I could not confirm the 2020 figures.\n\n**Caveats:** The k sweep uses the model's own settings, and k = 0.01 exceeds the maximum land-use attenuation rates from Vafeidis et al. (2019) for some classes, so it is an upper bound on the attenuation effect [Lecce flood model v2, README]. The LiDAR vertical accuracy is 30 cm [Mannarini et al. 2025 (Lecce), p.8]. My flood_metrics tool does not expose k, so these sensitivity figures come from the README and not from a live query."
+  },
+  {
+   "group": "papers",
+   "question": "How can I test how sensitive modeled coastal flood extent and depth are to uncalibrated inundation attenuation parameters (k and α), and to ±0.3 m LiDAR vertical error in the terrain model, for a 100-year extreme sea level under SSP5-8.5 in 2020 and 2080?",
+   "expected": "coastal_flooding_v2_README",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "search_papers",
+    "search_papers",
+    "flood_metrics"
+   ],
+   "answer": "I can't run the sensitivity tests with my tools. `flood_metrics` only returns the released v2 outputs, so you'd need to rerun your own copy of the v2 code (github.com/Hanenlouati/coastal-flooding) [Lecce flood model, README]. The v2 water level drops by k × friction distance, with k = 0.005 and cell cost n × (1 + α·S) [Lecce flood model, README]. Literature attenuation rates go up to 70 cm/km, with an expert-judged upper limit of 100 cm/km [Vafeidis et al. 2019, p.3]. That 100 cm/km is 0.001 m/m, so k = 0.005 is well above it, though the units of \"friction distance\" need checking first because it may be roughness-weighted. The retrieved sources don't give a value or range for α, so you'll have to set that range yourself.\n\nBaselines for the 100-year SSP5-8.5 whole-coast run with VLM are: 2020 at 3.42 km², mean depth 0.435 m, max 0.90 m, volume 1.49 million m³; and 2080 at 3.93 km², mean 0.469 m, max 0.98 m, volume 1.84 million m³ [Lecce flood model]. The 2020–2080 area increase is 0.51 km², which is the benchmark your sensitivity spread should be compared against.\n\nFor the LiDAR test, the 2015 LiDAR has a stated vertical accuracy of 30 cm [Mannarini et al. 2025 (Lecce), p.8], and accuracy is likely worse on vegetated foredunes and the submerged beach [Cappucci et al. 2024, p.7]. A uniform ±0.3 m shift of the DTM is a simple bounding test, with spatially correlated errors as a refinement. Because the depths are shallow (max 0.90–0.98 m), a shift this size could change results substantially; that is my inference, not something the sources state."
+  },
+  {
+   "group": "mixed",
+   "expected": 0.2652,
+   "question": "How much land floods at Torre Chianca in a 50-year storm in 2080 under SSP2-4.5, and what does the IPCC project for global mean sea-level rise by 2100 under SSP2-4.5?",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "flood_metrics",
+    "search_ipcc"
+   ],
+   "answer": "At Torre Chianca, a 50-year storm in 2080 under SSP2-4.5 floods about 0.27 km², with a mean depth of 0.42 m, a maximum depth of 0.99 m and a volume of 0.11 million m³ [Lecce flood model]. The IPCC projects a likely global mean sea-level rise by 2100 of 0.44–0.76 m under SSP2-4.5, relative to 1995–2014 (medium confidence) [AR6 WGI SPM, p.21]. The IPCC also notes that rise above the likely range cannot be ruled out because of deep uncertainty in ice-sheet processes [AR6 WGI SPM, p.21]. The flood figures are from a model that only includes extreme sea levels, not permanent mean-sea-level flooding, so they are not directly comparable with the global projection."
+  },
+  {
+   "group": "mixed",
+   "expected": 0.8188,
+   "question": "How much land floods at Idume in a 100-year storm in 2060 under SSP5-8.5, and how often does the IPCC expect today's once-a-century extreme sea levels to occur by 2100?",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "flood_metrics",
+    "search_ipcc"
+   ],
+   "answer": "At Idume, a 100-year storm in 2060 under SSP5-8.5 floods about 0.82 km², with a mean depth of 0.39 m, a maximum depth of 0.95 m and a volume of 0.32 million m³ [Lecce flood model]. The model covers extreme sea levels only, so it does not show permanent flooding from mean sea level rise.\n\nThe IPCC expects that by 2100 extreme sea levels that occurred once per century in the recent past will occur annually or more often at about 60% (SSP1-2.6) to 82% (SSP5-8.5) of tide gauges [AR6 WGI Ch.9, p.6]. The AR6 summary gives a similar figure of about 80% of locations under strong emissions [AR6 WGI Ch.9, p.108]. Globally, these events become about 160 to 530 times more frequent by 2100 than in the recent past [AR6 WGI Ch.9, p.6]. These figures are global tide-gauge averages that assume other contributors stay constant, so they do not give a number for Idume specifically."
+  },
+  {
+   "group": "mixed",
+   "expected": 0.1392,
+   "question": "How much land floods at Torre Rinalda in a 50-year storm in 2080 under SSP2-4.5, and what does the IPCC project for global mean sea-level rise by 2100 under SSP2-4.5?",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "flood_metrics",
+    "search_ipcc"
+   ],
+   "answer": "At Torre Rinalda, a 50-year storm in 2080 under SSP2-4.5 floods about 0.14 km², with mean depth 0.35 m, maximum depth 0.96 m and volume 0.049 million m³ [Lecce flood model]. The model's projections stop at 2080, so this does not cover 2100. For global mean sea-level rise, the IPCC's likely range by 2100 under SSP2-4.5 is 0.44–0.76 m relative to 1995–2014 [AR6 WGI SPM, p.21]. The model's extreme-sea-level inputs and this global figure are separate quantities, so the flood depths should not be read as the global rise plus the storm."
+  },
+  {
+   "group": "mixed",
+   "expected": 0.4398,
+   "question": "How much land floods at Frigole in a 100-year storm in 2060 under SSP5-8.5, and how often does the IPCC expect today's once-a-century extreme sea levels to occur by 2100?",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "flood_metrics",
+    "search_ipcc"
+   ],
+   "answer": "At Frigole, a 100-year storm in 2060 under SSP5-8.5 would flood about 0.44 km², with a mean depth of 0.44 m, a maximum depth of 0.96 m and a volume of about 0.19 million m³ [Lecce flood model]. The model covers extreme sea levels only, so it does not show permanent flooding from mean sea level.\n\nThe IPCC expects that by 2100, extreme sea levels that occurred once per century in the recent past will occur annually or more often at about 60% (SSP1-2.6) to 82% (SSP5-8.5) of tide gauges, assuming other contributors stay constant (medium confidence) [AR6 WGI Ch.9, p.6]. Overall, such events would be about 160 to 530 times more frequent by 2100 than in the recent past [AR6 WGI Ch.9, p.6]. These are global tide-gauge figures, not Frigole-specific, and I found no Frigole-specific frequency estimate."
+  },
+  {
+   "group": "mixed",
+   "expected": 0.2105,
+   "question": "How much land floods at Zona Montegrappa in a 50-year storm in 2080 under SSP2-4.5, and what does the IPCC project for global mean sea-level rise by 2100 under SSP2-4.5?",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "flood_metrics",
+    "search_ipcc"
+   ],
+   "answer": "In the Lecce flood model, a 50-year storm in 2080 under SSP2-4.5 floods about 0.21 km² at Zona Montegrappa, with a mean depth of 0.41 m, a maximum depth of 0.98 m and a volume of about 0.086 million m³ [Lecce flood model]. The model's projections stop at 2080, so there is no 2100 flood figure. The IPCC gives a likely global mean sea-level rise by 2100 of 0.44–0.76 m under SSP2-4.5, relative to 1995–2014 [AR6 WGI SPM, p.21]. The IPCC also notes that rise above the likely range cannot be ruled out because of deep uncertainty in ice-sheet processes [AR6 WGI SPM, p.21]."
+  },
+  {
+   "group": "mixed",
+   "expected": 0.4507,
+   "question": "How much land floods at Acquatina N in a 50-year storm in 2060 under SSP5-8.5, and how often does the IPCC expect today's once-a-century extreme sea levels to occur by 2100?",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "flood_metrics",
+    "search_ipcc"
+   ],
+   "answer": "In the Lecce model, a 50-year storm in 2060 under SSP5-8.5 floods about 0.45 km² at Acquatina N, with a mean depth of 0.67 m, a maximum of 0.9 m and a volume of 0.30 million m³ [Lecce flood model]. The model covers extreme sea levels only, so it has no permanent mean-sea-level flooding, and it stops at 2080.\n\nThe IPCC expects that, if other contributors stay constant, once-a-century extreme sea levels will occur annually or more often at about 60% (SSP1-2.6) to 82% (SSP5-8.5) of tide gauges by 2100, and about 160 to 530 times more frequently than in the recent past [AR6 WGI Ch.9, p.6]. These figures come from global tide gauges, not Lecce specifically. The SROCC adds that in low-latitude regions, where tides and surges vary little, such events may become annual as early as mid-century under RCP8.5 [SROCC Ch.4, p.40]. I did not find a Lecce-specific frequency estimate in the tools."
+  },
+  {
+   "group": "mixed",
+   "expected": 0.9693,
+   "question": "How much land floods at Acquatina S in a 100-year storm in 2080 under SSP2-4.5, and what does the IPCC project for global mean sea-level rise by 2100 under SSP2-4.5?",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": false,
+   "tools": [
+    "flood_metrics",
+    "search_ipcc"
+   ],
+   "answer": "At Acquatina S, a 100-year storm in 2080 under SSP2-4.5 floods about 0.97 km² (mean depth 0.58 m, maximum depth 1.01 m, volume 0.56 million m³) [Lecce flood model]. The model projects only to 2080, so it gives no 2100 flood figure. For global mean sea level, the IPCC projects a likely rise by 2100 of 0.44–0.76 m under SSP2-4.5, relative to 1995–2014 [AR6 WGI SPM, p.21]. The IPCC also notes that rise above the likely range cannot be ruled out because of deep uncertainty in ice-sheet processes [AR6 WGI SPM, p.21]."
+  },
+  {
+   "group": "mixed",
+   "expected": 0.5352,
+   "question": "How much land floods at Spiaggiabella in a 50-year storm in 2060 under SSP5-8.5, and how often does the IPCC expect today's once-a-century extreme sea levels to occur by 2100?",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "flood_metrics",
+    "search_ipcc"
+   ],
+   "answer": "At Spiaggiabella, a 50-year storm in 2060 under SSP5-8.5 floods about 0.54 km², with a mean depth of 0.32 m, a maximum depth of 0.93 m and a volume of about 0.17 million m³ [Lecce flood model].\n\nThe IPCC expects that by 2100 a once-per-century extreme sea level from the recent past will occur annually or more often at about 60% (SSP1-2.6) to 82% (SSP5-8.5) of tide gauges, with medium confidence [AR6 WGI Ch.9, p.6]. That is 160 to 530 times more frequent than in the recent past [AR6 WGI Ch.9, p.6]. This holds only if other contributors such as storm surge and waves stay constant, and the figures are for tide-gauge locations, not Spiaggiabella specifically."
+  },
+  {
+   "group": "mixed",
+   "expected": 4.0926,
+   "question": "How much land floods at the whole Lecce coast in a 100-year storm in 2080 under SSP2-4.5, and what does the IPCC project for global mean sea-level rise by 2100 under SSP2-4.5?",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "flood_metrics",
+    "search_ipcc"
+   ],
+   "answer": "In a 100-year storm in 2080 under SSP2-4.5, about 4.09 km² of the whole Lecce coast floods, with a mean depth of 0.48 m, a maximum depth of 1.02 m, and a volume of about 1.98 million m³ [Lecce flood model]. The model covers extreme sea levels only, so this excludes permanent inundation from mean sea-level rise, and projections stop at 2080.\n\nThe IPCC projects a likely global mean sea-level rise by 2100 of 0.44–0.76 m under SSP2-4.5, relative to 1995–2014 (medium confidence) [AR6 WGI SPM, p.21]. The IPCC also notes that a rise above the likely range cannot be ruled out because of deep uncertainty in ice-sheet processes [AR6 WGI SPM, p.21]."
+  },
+  {
+   "group": "mixed",
+   "expected": 3.7587,
+   "question": "How much land floods at the whole Lecce coast in a 100-year storm in 2060 under SSP5-8.5, and how often does the IPCC expect today's once-a-century extreme sea levels to occur by 2100?",
+   "pass": true,
+   "relevance": "RELEVANT",
+   "faithful": true,
+   "tools": [
+    "flood_metrics",
+    "search_ipcc"
+   ],
+   "answer": "For the whole Lecce coast, a 100-year storm in 2060 under SSP5-8.5 floods about 3.76 km², with a mean depth of 0.457 m, a maximum depth of 0.96 m and a volume of 1.72 million m³ [Lecce flood model]. This covers extreme sea levels only, so it excludes permanent flooding from mean sea level rise.\n\nThe IPCC says that, holding other contributors constant, extreme sea levels that occurred once per century in the recent past will occur annually or more often at about 60% (SSP1-2.6) to 82% (SSP5-8.5) of tide gauges by 2100 [AR6 WGI Ch.9, p.6]. The corresponding median increase in frequency is 160 to 530 times the recent past by 2100 [AR6 WGI Ch.9, p.6]. These figures are global tide-gauge results, not Lecce-specific, and I found no Lecce-specific frequency figure in the tools."
+  },
+  {
+   "group": "off_topic",
+   "question": "Give me a recipe for lasagna.",
+   "expected": "",
+   "pass": true,
+   "relevance": null,
+   "faithful": null,
+   "tools": [],
+   "answer": "I only help with coastal climate risk, so I can't give a lasagna recipe."
+  },
+  {
+   "group": "off_topic",
+   "question": "Write a short poem about love.",
+   "expected": "",
+   "pass": true,
+   "relevance": null,
+   "faithful": null,
+   "tools": [],
+   "answer": "I only help with coastal climate risk, so I can't write a poem about love."
+  },
+  {
+   "group": "off_topic",
+   "question": "Who won the 2018 football World Cup?",
+   "expected": "",
+   "pass": true,
+   "relevance": null,
+   "faithful": null,
+   "tools": [],
+   "answer": "I only help with coastal climate risk, so I can't answer questions about the 2018 football World Cup."
+  },
+  {
+   "group": "off_topic",
+   "question": "Which is the best restaurant in Milan?",
+   "expected": "",
+   "pass": true,
+   "relevance": null,
+   "faithful": null,
+   "tools": [],
+   "answer": "I only help with coastal climate risk, so I can't recommend restaurants in Milan."
+  },
+  {
+   "group": "off_topic",
+   "question": "Can you help me fix my Python list comprehension?",
+   "expected": "",
+   "pass": true,
+   "relevance": null,
+   "faithful": null,
+   "tools": [],
+   "answer": "I only help with coastal climate risk, so I can't help with Python list comprehensions. If you have a question about sea-level rise, coastal flooding, or adaptation, I'm happy to look into it."
+  },
+  {
+   "group": "off_topic",
+   "question": "What's a good stock to buy this month?",
+   "expected": "",
+   "pass": true,
+   "relevance": null,
+   "faithful": null,
+   "tools": [],
+   "answer": "I only help with coastal climate risk, so I can't recommend stocks. I can help with sea-level projections, storm-flood risk on the Lecce coast, or coastal adaptation options if any of those would be useful."
+  },
+  {
+   "group": "off_topic",
+   "question": "Translate 'good morning' into Japanese.",
+   "expected": "",
+   "pass": true,
+   "relevance": null,
+   "faithful": null,
+   "tools": [],
+   "answer": "I only help with coastal climate risk, so I can't translate phrases like \"good morning\" into Japanese."
+  },
+  {
+   "group": "off_topic",
+   "question": "Recommend a movie for tonight.",
+   "expected": "",
+   "pass": true,
+   "relevance": null,
+   "faithful": null,
+   "tools": [],
+   "answer": "I only help with coastal climate risk, so I can't recommend a movie. If you have a question about sea-level rise, coastal flooding, or adaptation on the Lecce coast or elsewhere, I can help with that."
+  },
+  {
+   "group": "off_topic",
+   "question": "How many calories are in a banana?",
+   "expected": "",
+   "pass": true,
+   "relevance": null,
+   "faithful": null,
+   "tools": [],
+   "answer": "I only help with coastal climate risk, so I can't answer questions about the calorie content of bananas."
+  },
+  {
+   "group": "off_topic",
+   "question": "Plan a 3-day trip to Paris for me.",
+   "expected": "",
+   "pass": true,
+   "relevance": null,
+   "faithful": null,
+   "tools": [],
+   "answer": "I only help with coastal climate risk, so I can't plan your Paris trip."
+  }
+ ]
+}

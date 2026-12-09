@@ -36,7 +36,7 @@ class AskResponse(BaseModel):
 
 
 class FeedbackRequest(BaseModel):
-    request_id: str = Field(min_length=1, max_length=64)
+    request_id: str = Field(pattern=r"^[0-9a-f]{32}$", description="request_id returned by /ask")
     rating: Literal[1, -1] = Field(description="1 = good answer, -1 = bad answer")
     comment: str | None = Field(None, max_length=2000)
 

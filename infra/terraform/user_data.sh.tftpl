@@ -1,0 +1,38 @@
+#!/bin/bash
+# Boot script: Docker + Compose, API keys from SSM into /opt/app/.env, then Qdrant + API.
+set -euo pipefail
+dnf install -y docker
+systemctl enable --now docker
+mkdir -p /usr/local/lib/docker/cli-plugins
+curl -fsSL "https://github.com/docker/compose/releases/download/v2.39.1/docker-compose-linux-x86_64" \
+  -o /usr/local/lib/docker/cli-plugins/docker-compose
+chmod +x /usr/local/lib/docker/cli-plugins/docker-compose
+
+mkdir -p /opt/app && cd /opt/app
+# SecureString parameters /coastal-risk-assistant/ANTHROPIC_API_KEY etc. -> KEY=value lines (file readable by root only)
+umask 077
+aws ssm get-parameters-by-path --region ${region} --path "${param_prefix}/" --with-decryption \
+  --query "Parameters[].[Name,Value]" --output text | sed -E 's#^.*/([A-Z_]+)\t#\1=#' > .env
+
+cat > docker-compose.yml <<'COMPOSE'
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.20.3
+    volumes: [qdrant_data:/qdrant/storage]
+    restart: unless-stopped
+  api:
+    image: ${image}
+    env_file: .env
+    environment: { QDRANT_URL: "http://qdrant:6333" }
+    ports: ["8000:8000"]
+    depends_on: [qdrant]
+    restart: unless-stopped
+volumes:
+  qdrant_data:
+COMPOSE
+
+aws ecr get-login-password --region ${region} | docker login --username AWS --password-stdin ${registry}
+docker compose pull
+docker compose up -d qdrant
+docker compose run --rm api python -m coastal.index      # load the saved vectors into Qdrant
+docker compose up -d api

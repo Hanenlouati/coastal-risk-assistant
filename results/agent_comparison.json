@@ -1,0 +1,129 @@
+{
+ "framework (150 questions, Haiku, k=5)": {
+  "hand-written loop": {
+   "n": 150,
+   "pass_rate": 0.893,
+   "ci95": [
+    0.834,
+    0.933
+   ],
+   "by_group": {
+    "flood": 1.0,
+    "ipcc": 0.783,
+    "papers": 0.9,
+    "mixed": 1.0,
+    "off_topic": 1.0
+   },
+   "cost_per_answer_usd": 0.00127,
+   "median_latency_s": 3.98,
+   "judge_faithful": 0.836,
+   "judge_relevant": 0.936
+  },
+  "LangChain create_agent": {
+   "n": 150,
+   "pass_rate": 0.887,
+   "ci95": [
+    0.826,
+    0.928
+   ],
+   "by_group": {
+    "flood": 1.0,
+    "ipcc": 0.767,
+    "papers": 0.9,
+    "mixed": 1.0,
+    "off_topic": 1.0
+   },
+   "cost_per_answer_usd": 0.00129,
+   "median_latency_s": 4.02
+  }
+ },
+ "top-k (100 search questions, Haiku)": {
+  "k=3": {
+   "n": 100,
+   "pass_rate": 0.75,
+   "ci95": [
+    0.657,
+    0.825
+   ],
+   "by_group": {
+    "ipcc": 0.65,
+    "papers": 0.867,
+    "mixed": 1.0
+   },
+   "cost_per_answer_usd": 0.00147,
+   "median_latency_s": 4.58
+  },
+  "k=5": {
+   "n": 100,
+   "pass_rate": 0.84,
+   "ci95": [
+    0.756,
+    0.899
+   ],
+   "by_group": {
+    "ipcc": 0.783,
+    "papers": 0.9,
+    "mixed": 1.0
+   },
+   "cost_per_answer_usd": 0.00163,
+   "median_latency_s": 4.62,
+   "judge_faithful": 0.77,
+   "judge_relevant": 0.91
+  },
+  "k=8": {
+   "n": 100,
+   "pass_rate": 0.85,
+   "ci95": [
+    0.767,
+    0.907
+   ],
+   "by_group": {
+    "ipcc": 0.8,
+    "papers": 0.9,
+    "mixed": 1.0
+   },
+   "cost_per_answer_usd": 0.00198,
+   "median_latency_s": 4.81
+  }
+ },
+ "model (60-question stratified subset, k=5)": {
+  "Claude Haiku 5.5": {
+   "n": 60,
+   "pass_rate": 0.917,
+   "ci95": [
+    0.819,
+    0.964
+   ],
+   "by_group": {
+    "flood": 1.0,
+    "ipcc": 0.818,
+    "papers": 0.9,
+    "mixed": 1.0,
+    "off_topic": 1.0
+   },
+   "cost_per_answer_usd": 0.00116,
+   "median_latency_s": 3.66,
+   "judge_faithful": 0.889,
+   "judge_relevant": 0.944
+  },
+  "Claude Sonnet 5.5": {
+   "n": 60,
+   "pass_rate": 1.0,
+   "ci95": [
+    0.94,
+    1.0
+   ],
+   "by_group": {
+    "flood": 1.0,
+    "ipcc": 1.0,
+    "papers": 1.0,
+    "mixed": 1.0,
+    "off_topic": 1.0
+   },
+   "cost_per_answer_usd": 0.02458,
+   "median_latency_s": 4.68,
+   "judge_faithful": 0.907,
+   "judge_relevant": 0.963
+  }
+ }
+}

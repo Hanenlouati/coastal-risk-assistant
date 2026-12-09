@@ -1,0 +1,34 @@
+variable "region" {
+  description = "AWS region (eu-south-1 = Milan)"
+  type        = string
+  default     = "eu-south-1"
+}
+
+variable "instance_type" {
+  description = "2 GB RAM is enough for Qdrant (~1,200 vectors), the embedder and the API"
+  type        = string
+  default     = "t3.small"
+}
+
+variable "allowed_cidr" {
+  description = "Who may call the API on port 8000; restrict to your IP for a private demo"
+  type        = string
+  default     = "0.0.0.0/0"
+}
+
+variable "image_tag" {
+  description = "Tag of the API image pushed to ECR"
+  type        = string
+  default     = "latest"
+}
+
+variable "monthly_budget_usd" {
+  description = "AWS Budgets alert threshold"
+  type        = number
+  default     = 15
+}
+
+variable "alert_email" {
+  description = "Where budget alerts are sent"
+  type        = string
+}

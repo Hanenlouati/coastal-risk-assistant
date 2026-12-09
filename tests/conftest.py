@@ -4,8 +4,11 @@ from types import SimpleNamespace
 
 import pytest
 
-os.environ.setdefault("ANTHROPIC_API_KEY", "test-key-not-real")   # the SDK client needs some key to start
-os.environ.pop("TAVILY_API_KEY", None)
+# Set before any coastal import: load_dotenv() never overrides variables that already exist, so the real keys
+# in .env are never used by tests (no paid calls, no web search, no traces sent to Langfuse).
+os.environ["ANTHROPIC_API_KEY"] = "test-key-not-real"   # the SDK client needs some key to start
+for name in ("TAVILY_API_KEY", "LANGFUSE_PUBLIC_KEY", "LANGFUSE_SECRET_KEY", "OPENAI_API_KEY"):
+    os.environ[name] = ""
 
 
 def block(type_, **fields):

@@ -9,7 +9,7 @@ Principle: simplest approach that works, every choice backed by a measurement.
 | Source | Type | Where |
 |---|---|---|
 | 3 IPCC reports (AR6 WGI SPM, AR6 WGI Ch.9, SROCC Ch.4) | Text, RAG (957 chunks) | data/raw/ipcc/ (not committed) |
-| 6 open-access papers (Mannarini 2025, Cappucci 2024, Perini 2016, Vafeidis 2019, Kirezci 2020, Le Gal 2023) | Text, RAG (256 chunks) | data/raw/papers/ (SOURCES.md) |
+| 6 open-access papers (Mannarini 2025, Cappucci 2024, Perini 2016, Vafeidis 2019, Kirezci 2020, Le Gal 2023) | Text, RAG (256 chunks) + my 2 method READMEs (9 chunks) | data/raw/papers/ (SOURCES.md) |
 | My Lecce flood results (coastal-flooding repo, v2, extreme sea level only) | Structured table, 216 rows: whole coast + 8 areas × 24 storm runs | data/public/lecce_flood_by_area.csv |
 | Web (Tavily) | Live search | – |
 
@@ -46,11 +46,11 @@ v4 agent built; its evaluation is redone on the final corpus.
 | Step | Done means | Paid API? |
 |---|---|---|
 | ~~S0 Clean repo + tests + CI~~ ✅ | Unit tests (mocked Claude), ruff, GitHub Actions green | No |
-| Gold set | ≥ 30 questions written and checked by me (IPCC, papers, flood numbers) + generated ones | Small |
-| v4 eval + v5 models | Agent scored on the gold set; cheap vs strong model across providers | Yes (ask if > $2) |
+| ~~Eval set~~ ✅ | 150 questions with known answers, stratified, held-out IPCC split, Wilson CIs | ~$3.30 spent |
+| ~~v4 eval + v5 selection~~ ✅ | 89% pass, 84% faithful, $0.0013/answer; LangChain = same; top-k 5; Haiku default (Sonnet 100% at 21× cost) | ~$2.70 spent |
 | ~~API + MCP + Docker~~ ✅ | FastAPI /ask /feedback /flood /health, Pydantic schemas, MCP flood server (stdio + HTTP), Compose with 3 services, image build checked in CI | No |
-| Langfuse + MLflow | Every request traced with cost/latency; every eval run logged | Small |
-| Deploy (AWS, Terraform) | Public demo URL, rate limit and daily budget cap | Hosting cost (ask) |
+| ~~Langfuse + MLflow~~ ✅ | Traces + feedback scores in Langfuse; 9 runs in MLflow; CI eval gate (needs the repo secret) | Free tiers |
+| Deploy (AWS, Terraform) | Terraform written (not applied); apply only on request | ~$15–20/month (ask) |
 | Optional | Kubernetes, Airflow, React UI | – |
 
 ## Rules

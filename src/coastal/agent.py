@@ -18,12 +18,13 @@ from urllib.parse import urlparse
 
 import httpx
 
-from coastal import flood, llm
+from coastal import flood, llm, tracing
 from coastal.rag import cite
 
 MODEL = os.getenv("AGENT_MODEL", llm.FAST_MODEL)
 MAX_TOKENS = 8000  # per LLM call (includes the model's thinking)
 MAX_STEPS = 6  # tool rounds before we force an answer
+TOP_K = 5      # passages per search call (tuned in scripts/compare_agents.py)
 
 SYSTEM = """You are a coastal climate-risk assistant. Today is {today}. You have tools; decide which ones the question needs.
 
@@ -110,7 +111,7 @@ def search_ipcc(query: str) -> tuple[str, list[str]]:
     if _hybrid is None:
         from coastal.hybrid import HybridSearch
         _hybrid = HybridSearch()
-    chunks = _hybrid.search(query, k=5)
+    chunks = _hybrid.search(query, k=TOP_K)
     return "\n\n".join(f"[{cite(c)}]\n{c['text']}" for c in chunks), [c["id"] for c in chunks]
 
 
@@ -123,7 +124,7 @@ def search_papers(query: str) -> tuple[str, list[str]]:
         from coastal.papers import PaperSearch
         _papers = PaperSearch()
     from coastal.papers import cite_paper
-    chunks = _papers.search(query, k=5)
+    chunks = _papers.search(query, k=TOP_K)
     return "\n\n".join(f"[{cite_paper(c)}]\n{c['text']}" for c in chunks), [c["id"] for c in chunks]
 
 
@@ -157,6 +158,12 @@ def warm_up():
     search_papers("Lecce")
 
 
+@tracing.traced("tool", as_type="tool")
+def call_tool(name: str, args: dict):
+    return FUNCTIONS[name](**args)
+
+
+@tracing.traced("agent", as_type="agent")
 def run(question: str, model: str = MODEL, verbose: bool = False) -> dict:
     """Returns {"answer", "steps": [{"tool", "query", "result", "ids"}], "llm_calls", "usage"}."""
     system = SYSTEM.format(today=date.today().isoformat())
@@ -186,7 +193,7 @@ def run(question: str, model: str = MODEL, verbose: bool = False) -> dict:
         for call in tool_uses:
             args, ids, failed = dict(call.input or {}), [], False
             try:
-                result = FUNCTIONS[call.name](**args)
+                result = call_tool(call.name, args)
                 if isinstance(result, tuple):  # search tools: (text, chunk ids)
                     result, ids = result
             except Exception as e:  # a failing tool should not kill the agent; it sees the error

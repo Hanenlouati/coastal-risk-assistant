@@ -70,10 +70,12 @@ def test_llm_errors_become_clear_http_errors(client, monkeypatch, error, status)
 
 
 def test_feedback_is_logged(client, tmp_path):
-    r = client.post("/feedback", json={"request_id": "abc", "rating": -1, "comment": "wrong year"})
+    rid = "0123456789abcdef0123456789abcdef"
+    r = client.post("/feedback", json={"request_id": rid, "rating": -1, "comment": "wrong year"})
     assert r.json() == {"status": "recorded"}
     assert json.loads((tmp_path / "feedback.jsonl").read_text())["comment"] == "wrong year"
-    assert client.post("/feedback", json={"request_id": "abc", "rating": 5}).status_code == 422
+    assert client.post("/feedback", json={"request_id": rid, "rating": 5}).status_code == 422
+    assert client.post("/feedback", json={"request_id": "not-an-id", "rating": 1}).status_code == 422
 
 
 def test_flood_endpoint_filters_and_validates(client):

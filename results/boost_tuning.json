@@ -1,0 +1,65 @@
+{
+  "n_trials": 60,
+  "space": "doc_title boost in [0, 2], text boost 1",
+  "best_doc_title_boost": 0.013,
+  "keyword_train": {
+    "title_0": {
+      "hit_rate": 0.617,
+      "mrr": 0.395,
+      "overlap_hit_rate": 0.687,
+      "overlap_mrr": 0.506,
+      "page_hit_rate": 0.707,
+      "n_questions": 300,
+      "k": 5
+    },
+    "tuned": {
+      "hit_rate": 0.617,
+      "mrr": 0.398,
+      "overlap_hit_rate": 0.687,
+      "overlap_mrr": 0.512,
+      "page_hit_rate": 0.707,
+      "n_questions": 300,
+      "k": 5
+    }
+  },
+  "keyword_test": {
+    "title_0": {
+      "hit_rate": 0.65,
+      "mrr": 0.477,
+      "overlap_hit_rate": 0.74,
+      "overlap_mrr": 0.575,
+      "page_hit_rate": 0.76,
+      "n_questions": 200,
+      "k": 5
+    },
+    "tuned": {
+      "hit_rate": 0.645,
+      "mrr": 0.476,
+      "overlap_hit_rate": 0.735,
+      "overlap_mrr": 0.574,
+      "page_hit_rate": 0.755,
+      "n_questions": 200,
+      "k": 5
+    }
+  },
+  "hybrid_test": {
+    "title_0": {
+      "hit_rate": 0.705,
+      "mrr": 0.512,
+      "overlap_hit_rate": 0.77,
+      "overlap_mrr": 0.608,
+      "page_hit_rate": 0.78,
+      "n_questions": 200,
+      "k": 5
+    },
+    "tuned": {
+      "hit_rate": 0.695,
+      "mrr": 0.512,
+      "overlap_hit_rate": 0.76,
+      "overlap_mrr": 0.608,
+      "page_hit_rate": 0.77,
+      "n_questions": 200,
+      "k": 5
+    }
+  }
+}

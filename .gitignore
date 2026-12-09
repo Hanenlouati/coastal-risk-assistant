@@ -16,3 +16,8 @@ data/eval/rerank_cache.json
 
 # API request and feedback logs (questions people asked)
 data/logs/
+
+# MLflow local tracking store and artifacts
+mlflow.db
+mlruns/
+mlartifacts/

@@ -19,7 +19,7 @@ from typing import get_args
 import anthropic
 from fastapi import FastAPI, HTTPException
 
-from coastal import agent, flood, llm, rag
+from coastal import agent, flood, llm, rag, tracing
 from coastal.schemas import (
     AskRequest,
     AskResponse,
@@ -54,6 +54,7 @@ async def lifespan(app: FastAPI):
         except Exception as e:   # noqa: BLE001 - the API still starts; /health reports the problem
             log.warning("warm-up failed: %s", e)
     yield
+    tracing.flush()
 
 
 app = FastAPI(title="Coastal climate-risk assistant", version="0.2.0", lifespan=lifespan,
@@ -68,7 +69,14 @@ def _append(name: str, record: dict) -> None:
 
 @app.post("/ask", response_model=AskResponse)
 def ask(req: AskRequest) -> AskResponse:
-    request_id, start = uuid.uuid4().hex, time.perf_counter()
+    request_id = uuid.uuid4().hex                  # also the Langfuse trace id
+    return _ask(req, request_id, **tracing.trace_id_kwargs(request_id))
+
+
+@tracing.traced("ask")
+def _ask(req: AskRequest, request_id: str) -> AskResponse:
+    tracing.annotate(request_id=request_id, mode=req.mode)
+    start = time.perf_counter()
     if not os.getenv("ANTHROPIC_API_KEY"):
         raise HTTPException(503, "The LLM is not configured: set ANTHROPIC_API_KEY.")
     try:
@@ -101,6 +109,7 @@ def ask(req: AskRequest) -> AskResponse:
 @app.post("/feedback", response_model=FeedbackResponse)
 def feedback(fb: FeedbackRequest) -> FeedbackResponse:
     _append("feedback.jsonl", {"time": datetime.now(UTC).isoformat(), **fb.model_dump()})
+    tracing.score(fb.request_id, "user_feedback", fb.rating, fb.comment)   # shows on the answer's trace
     return FeedbackResponse()
 
 
