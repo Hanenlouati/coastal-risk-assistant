@@ -5,6 +5,8 @@ Variants (the baseline is the hand-written agent, Claude Haiku, top-k 5 = script
 2. top-k:     3 and 8 passages per search call, on the 100 questions that need search (ipcc, papers, mixed)
 3. model (opt-in, --with-model, ~$2.30): Claude Sonnet as the agent on a stratified 60-question subset, judged
 Checks without a judge come from evaluate_agent.grade; costs and latencies are measured per answer.
+Every decision is made on the VALIDATION questions only (pass rate within a cost budget of $0.005 per answer,
+then cost); the TEST numbers are shown for completeness and never used to choose.
 
     PYTHONPATH=src uv run python scripts/compare_agents.py      # about $0.45 (framework + top-k)
 """
@@ -76,6 +78,21 @@ def summarise(questions, runs, model):
     return out
 
 
+MAX_COST_PER_ANSWER = 0.005   # product constraint for the public service (daily cap $1 ~ 200+ answers)
+
+
+def decide(variants: dict) -> str:
+    """Among variants within the cost budget, the best validation pass rate; a variant must win by more than
+    2 points to beat a cheaper one."""
+    affordable = {k: v for k, v in variants.items() if v["validation"]["cost_per_answer_usd"] <= MAX_COST_PER_ANSWER}
+    ranked = sorted((affordable or variants).items(), key=lambda kv: kv[1]["validation"]["cost_per_answer_usd"])
+    best_name, best = ranked[0]
+    for name, m in ranked[1:]:
+        if m["validation"]["pass_rate"] > best["validation"]["pass_rate"] + 0.02:
+            best_name, best = name, m
+    return best_name
+
+
 def main():
     CACHE.mkdir(exist_ok=True)
     qs = list(csv.DictReader((ROOT / "data" / "eval" / "agent_eval_set.csv").open()))
@@ -94,25 +111,30 @@ def main():
         subset = [q for q in subset if q["question"] in sonnet]       # compare on what ran if the guard stopped it
     tracing.flush()
 
+    def both(questions, runs, model):
+        return {split: summarise([q for q in questions if q["split"] == split], runs, model)
+                for split in ("validation", "test")}
+
     haiku = agent.MODEL
     out = {
-        "framework (150 questions, Haiku, k=5)": {
-            "hand-written loop": summarise(qs, base, haiku), "LangChain create_agent": summarise(qs, lc, haiku)},
-        "top-k (100 search questions, Haiku)": {
-            "k=3": summarise(search_qs, k3, haiku), "k=5": summarise(search_qs, base, haiku),
-            "k=8": summarise(search_qs, k8, haiku)},
+        "framework (Haiku, k=5)": {
+            "hand-written loop": both(qs, base, haiku), "LangChain create_agent": both(qs, lc, haiku)},
+        "top-k (search questions, Haiku)": {
+            "k=3": both(search_qs, k3, haiku), "k=5": both(search_qs, base, haiku), "k=8": both(search_qs, k8, haiku)},
     }
     if with_model:
-        out["model (60-question stratified subset, k=5)"] = {
-            "Claude Haiku 5.5": summarise(subset, base, haiku),
-            "Claude Sonnet 5.5": summarise(subset, sonnet, llm.STRONG_MODEL)}
+        out["model (stratified subset, k=5)"] = {
+            "Claude Haiku 5.5": both(subset, base, haiku), "Claude Sonnet 5.5": both(subset, sonnet, llm.STRONG_MODEL)}
+    for variants in out.values():
+        variants["decision (made on validation)"] = decide(variants)
     OUT.write_text(json.dumps(out, indent=1))
     for exp, variants in out.items():
-        print(exp)
+        print(f"{exp}  -> chosen on validation: {variants['decision (made on validation)']}")
         for name, m in variants.items():
-            extra = f" faithful={m['judge_faithful']}" if "judge_faithful" in m else ""
-            print(f"  {name:24s} pass={m['pass_rate']:.3f} {m['ci95']} ${m['cost_per_answer_usd']:.5f}/answer "
-                  f"{m['median_latency_s']}s{extra} {m['by_group']}")
+            if isinstance(m, dict):
+                v, t = m["validation"], m["test"]
+                print(f"  {name:24s} validation {v['pass_rate']:.3f} (n={v['n']})  test {t['pass_rate']:.3f} (n={t['n']})"
+                      f"  ${v['cost_per_answer_usd']:.5f}/answer")
 
 
 if __name__ == "__main__":

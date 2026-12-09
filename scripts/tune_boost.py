@@ -1,7 +1,7 @@
 """Tune the keyword-search field boost (document-title weight vs chunk text) with Hyperopt (TPE).
 
 minsearch scores each field with TF-IDF and multiplies it by its boost; the text boost is fixed at 1, so only
-the title weight matters. Objective: overlap MRR@5 of keyword search on the TRAIN split; the result is then
+the title weight matters. Objective: overlap MRR@5 of keyword search on the VALIDATION (tuning) split, called 'train' in code; the result is then
 checked on the held-out TEST split, keyword-only and inside the tuned hybrid search. Same split as
 scripts/tune_hybrid.py (by source chunk, seed 42, 40% test). No API calls.
 

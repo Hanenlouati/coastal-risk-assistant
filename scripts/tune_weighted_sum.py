@@ -4,7 +4,7 @@
 
 Keyword score: TF-IDF cosine of the chunk text (the minsearch index, text field). Vector score: cosine of the bge
 embeddings. The two scales differ, so each is min-max normalised per query over all chunks before mixing.
-alpha is tuned with Hyperopt on the TRAIN split (same split as tune_hybrid.py) and reported on the held-out TEST
+alpha is tuned with Hyperopt on the VALIDATION (tuning) split, called 'train' in code (same split as tune_hybrid.py) and reported on the held-out TEST
 split next to the current weighted RRF. No API calls.
 
     PYTHONPATH=src uv run python scripts/tune_weighted_sum.py

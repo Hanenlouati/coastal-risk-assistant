@@ -5,7 +5,9 @@ Search space (weighted Reciprocal Rank Fusion):
 - rrf_k:    RRF constant in 1 / (rrf_k + rank); small = top ranks dominate
 - pool:     how many candidates each retriever sends into the fusion
 
-Objective: maximise overlap MRR@5 (see evaluate_retrieval.py) on a TRAIN split.
+Objective: maximise overlap MRR@5 (see evaluate_retrieval.py) on the VALIDATION (tuning) split.
+Naming: nothing is trained in retrieval, so the 60% split used to choose settings is a VALIDATION (tuning)
+split; the code and result files call it 'train' for history. The 40% TEST split is only used to report.
 Results are reported on a held-out TEST split, so the tuning cannot overfit the numbers we publish.
 The split is by source chunk: all 5 questions of one chunk go to the same side (no leakage).
 

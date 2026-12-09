@@ -1,129 +1,267 @@
 {
- "framework (150 questions, Haiku, k=5)": {
+ "framework (Haiku, k=5)": {
   "hand-written loop": {
-   "n": 150,
-   "pass_rate": 0.893,
-   "ci95": [
-    0.834,
-    0.933
-   ],
-   "by_group": {
-    "flood": 1.0,
-    "ipcc": 0.783,
-    "papers": 0.9,
-    "mixed": 1.0,
-    "off_topic": 1.0
+   "validation": {
+    "n": 46,
+    "pass_rate": 0.913,
+    "ci95": [
+     0.797,
+     0.966
+    ],
+    "by_group": {
+     "flood": 1.0,
+     "ipcc": 0.765,
+     "papers": 1.0,
+     "mixed": 1.0,
+     "off_topic": 1.0
+    },
+    "cost_per_answer_usd": 0.00121,
+    "median_latency_s": 3.73,
+    "judge_faithful": 0.791,
+    "judge_relevant": 0.953
    },
-   "cost_per_answer_usd": 0.00127,
-   "median_latency_s": 3.98,
-   "judge_faithful": 0.836,
-   "judge_relevant": 0.936
+   "test": {
+    "n": 104,
+    "pass_rate": 0.885,
+    "ci95": [
+     0.809,
+     0.933
+    ],
+    "by_group": {
+     "flood": 1.0,
+     "ipcc": 0.791,
+     "papers": 0.85,
+     "mixed": 1.0,
+     "off_topic": 1.0
+    },
+    "cost_per_answer_usd": 0.0013,
+    "median_latency_s": 4.06,
+    "judge_faithful": 0.856,
+    "judge_relevant": 0.928
+   }
   },
   "LangChain create_agent": {
-   "n": 150,
-   "pass_rate": 0.887,
-   "ci95": [
-    0.826,
-    0.928
-   ],
-   "by_group": {
-    "flood": 1.0,
-    "ipcc": 0.767,
-    "papers": 0.9,
-    "mixed": 1.0,
-    "off_topic": 1.0
+   "validation": {
+    "n": 46,
+    "pass_rate": 0.891,
+    "ci95": [
+     0.77,
+     0.953
+    ],
+    "by_group": {
+     "flood": 1.0,
+     "ipcc": 0.706,
+     "papers": 1.0,
+     "mixed": 1.0,
+     "off_topic": 1.0
+    },
+    "cost_per_answer_usd": 0.00129,
+    "median_latency_s": 3.95
    },
-   "cost_per_answer_usd": 0.00129,
-   "median_latency_s": 4.02
-  }
+   "test": {
+    "n": 104,
+    "pass_rate": 0.885,
+    "ci95": [
+     0.809,
+     0.933
+    ],
+    "by_group": {
+     "flood": 1.0,
+     "ipcc": 0.791,
+     "papers": 0.85,
+     "mixed": 1.0,
+     "off_topic": 1.0
+    },
+    "cost_per_answer_usd": 0.00129,
+    "median_latency_s": 4.08
+   }
+  },
+  "decision (made on validation)": "hand-written loop"
  },
- "top-k (100 search questions, Haiku)": {
+ "top-k (search questions, Haiku)": {
   "k=3": {
-   "n": 100,
-   "pass_rate": 0.75,
-   "ci95": [
-    0.657,
-    0.825
-   ],
-   "by_group": {
-    "ipcc": 0.65,
-    "papers": 0.867,
-    "mixed": 1.0
+   "validation": {
+    "n": 30,
+    "pass_rate": 0.8,
+    "ci95": [
+     0.627,
+     0.905
+    ],
+    "by_group": {
+     "ipcc": 0.647,
+     "papers": 1.0,
+     "mixed": 1.0
+    },
+    "cost_per_answer_usd": 0.00151,
+    "median_latency_s": 4.29
    },
-   "cost_per_answer_usd": 0.00147,
-   "median_latency_s": 4.58
+   "test": {
+    "n": 70,
+    "pass_rate": 0.729,
+    "ci95": [
+     0.615,
+     0.819
+    ],
+    "by_group": {
+     "ipcc": 0.651,
+     "papers": 0.8,
+     "mixed": 1.0
+    },
+    "cost_per_answer_usd": 0.00146,
+    "median_latency_s": 4.67
+   }
   },
   "k=5": {
-   "n": 100,
-   "pass_rate": 0.84,
-   "ci95": [
-    0.756,
-    0.899
-   ],
-   "by_group": {
-    "ipcc": 0.783,
-    "papers": 0.9,
-    "mixed": 1.0
+   "validation": {
+    "n": 30,
+    "pass_rate": 0.867,
+    "ci95": [
+     0.703,
+     0.947
+    ],
+    "by_group": {
+     "ipcc": 0.765,
+     "papers": 1.0,
+     "mixed": 1.0
+    },
+    "cost_per_answer_usd": 0.00155,
+    "median_latency_s": 4.42,
+    "judge_faithful": 0.7,
+    "judge_relevant": 0.933
    },
-   "cost_per_answer_usd": 0.00163,
-   "median_latency_s": 4.62,
-   "judge_faithful": 0.77,
-   "judge_relevant": 0.91
+   "test": {
+    "n": 70,
+    "pass_rate": 0.829,
+    "ci95": [
+     0.724,
+     0.899
+    ],
+    "by_group": {
+     "ipcc": 0.791,
+     "papers": 0.85,
+     "mixed": 1.0
+    },
+    "cost_per_answer_usd": 0.00166,
+    "median_latency_s": 4.86,
+    "judge_faithful": 0.8,
+    "judge_relevant": 0.9
+   }
   },
   "k=8": {
-   "n": 100,
-   "pass_rate": 0.85,
-   "ci95": [
-    0.767,
-    0.907
-   ],
-   "by_group": {
-    "ipcc": 0.8,
-    "papers": 0.9,
-    "mixed": 1.0
+   "validation": {
+    "n": 30,
+    "pass_rate": 0.867,
+    "ci95": [
+     0.703,
+     0.947
+    ],
+    "by_group": {
+     "ipcc": 0.765,
+     "papers": 1.0,
+     "mixed": 1.0
+    },
+    "cost_per_answer_usd": 0.00189,
+    "median_latency_s": 4.69
    },
-   "cost_per_answer_usd": 0.00198,
-   "median_latency_s": 4.81
-  }
+   "test": {
+    "n": 70,
+    "pass_rate": 0.843,
+    "ci95": [
+     0.74,
+     0.91
+    ],
+    "by_group": {
+     "ipcc": 0.814,
+     "papers": 0.85,
+     "mixed": 1.0
+    },
+    "cost_per_answer_usd": 0.00201,
+    "median_latency_s": 4.95
+   }
+  },
+  "decision (made on validation)": "k=5"
  },
- "model (60-question stratified subset, k=5)": {
+ "model (stratified subset, k=5)": {
   "Claude Haiku 5.5": {
-   "n": 60,
-   "pass_rate": 0.917,
-   "ci95": [
-    0.819,
-    0.964
-   ],
-   "by_group": {
-    "flood": 1.0,
-    "ipcc": 0.818,
-    "papers": 0.9,
-    "mixed": 1.0,
-    "off_topic": 1.0
+   "validation": {
+    "n": 21,
+    "pass_rate": 0.952,
+    "ci95": [
+     0.773,
+     0.992
+    ],
+    "by_group": {
+     "flood": 1.0,
+     "ipcc": 0.8,
+     "papers": 1.0,
+     "mixed": 1.0,
+     "off_topic": 1.0
+    },
+    "cost_per_answer_usd": 0.00118,
+    "median_latency_s": 3.39,
+    "judge_faithful": 0.947,
+    "judge_relevant": 0.895
    },
-   "cost_per_answer_usd": 0.00116,
-   "median_latency_s": 3.66,
-   "judge_faithful": 0.889,
-   "judge_relevant": 0.944
+   "test": {
+    "n": 39,
+    "pass_rate": 0.897,
+    "ci95": [
+     0.764,
+     0.959
+    ],
+    "by_group": {
+     "flood": 1.0,
+     "ipcc": 0.824,
+     "papers": 0.75,
+     "mixed": 1.0,
+     "off_topic": 1.0
+    },
+    "cost_per_answer_usd": 0.00115,
+    "median_latency_s": 3.94,
+    "judge_faithful": 0.857,
+    "judge_relevant": 0.971
+   }
   },
   "Claude Sonnet 5.5": {
-   "n": 60,
-   "pass_rate": 1.0,
-   "ci95": [
-    0.94,
-    1.0
-   ],
-   "by_group": {
-    "flood": 1.0,
-    "ipcc": 1.0,
-    "papers": 1.0,
-    "mixed": 1.0,
-    "off_topic": 1.0
+   "validation": {
+    "n": 21,
+    "pass_rate": 1.0,
+    "ci95": [
+     0.845,
+     1.0
+    ],
+    "by_group": {
+     "flood": 1.0,
+     "ipcc": 1.0,
+     "papers": 1.0,
+     "mixed": 1.0,
+     "off_topic": 1.0
+    },
+    "cost_per_answer_usd": 0.02488,
+    "median_latency_s": 5.07,
+    "judge_faithful": 0.947,
+    "judge_relevant": 0.947
    },
-   "cost_per_answer_usd": 0.02458,
-   "median_latency_s": 4.68,
-   "judge_faithful": 0.907,
-   "judge_relevant": 0.963
-  }
+   "test": {
+    "n": 39,
+    "pass_rate": 1.0,
+    "ci95": [
+     0.91,
+     1.0
+    ],
+    "by_group": {
+     "flood": 1.0,
+     "ipcc": 1.0,
+     "papers": 1.0,
+     "mixed": 1.0,
+     "off_topic": 1.0
+    },
+    "cost_per_answer_usd": 0.02442,
+    "median_latency_s": 4.51,
+    "judge_faithful": 0.886,
+    "judge_relevant": 0.971
+   }
+  },
+  "decision (made on validation)": "Claude Haiku 5.5"
  }
 }

@@ -6,40 +6,45 @@ results and answers only from them. Built in measured versions: each step is kep
 
 ## Results
 
-End-to-end evaluation of the agent on **150 questions with known answers** (`scripts/evaluate_agent.py`):
-Claude Haiku 5.5 as the agent, Claude Sonnet 5.5 as the judge, 95% Wilson confidence intervals.
+End-to-end evaluation of the agent on **150 questions with known answers** (`scripts/evaluate_agent.py`),
+split per group into **validation (46)**, where every design choice is made, and **test (104)**, reported here
+and never used for a decision. Claude Haiku 5.5 as the agent, Claude Sonnet 5.5 as the judge, 95% Wilson intervals.
 
-| What is checked | n | Pass | 95% CI |
+| Held-out test set | n | Pass | 95% CI |
 |---|---|---|---|
-| Flood numbers: the exact value from my flood model is in the answer | 40 | **100%** | 91–100% |
-| Questions needing two tools (flood table + IPCC) | 10 | **100%** | 72–100% |
-| Off-topic questions refused without calling any tool | 10 | **100%** | 72–100% |
-| Paper and method questions: the right document retrieved | 30 | **90%** | 74–97% |
-| IPCC questions (held-out split): the source page retrieved (±1) | 60 | **78%** | 66–87% |
-| **Overall** | 150 | **89%** | 83–93% |
-| Judge: answer relevant · fully faithful to the retrieved sources | 140 | **94% · 84%** | faithful 77–89% |
-| **Cost per answer** · median latency | 150 | **$0.0013** · 4.0 s | |
+| Flood numbers: the exact value from my flood model is in the answer | 27 | **100%** | 88–100% |
+| Questions needing two tools (flood table + IPCC) | 7 | **100%** | 65–100% |
+| Off-topic questions refused without calling any tool | 7 | **100%** | 65–100% |
+| Paper and method questions: the right document retrieved | 20 | **85%** | 64–95% |
+| IPCC questions (held-out retrieval split): the source page retrieved (±1) | 43 | **79%** | 65–89% |
+| **Overall** | 104 | **88.5%** | 81–93% |
+| Judge: answer relevant · fully faithful to the retrieved sources | 97 | **93% · 86%** | faithful 77–91% |
+| **Cost per answer** · median latency | 104 | **$0.0013** · 4.1 s | |
 
-How the set avoids inflated scores: IPCC questions come only from the split the search settings were **not** tuned on
-(split by source passage); sampling is stratified (by report; over all 9 areas × 3 storms × 2 scenarios × 4 years);
-paper questions are written by a different model than the agent and never name their source; the set is frozen
-and no prompt was tuned on it. The judge itself was checked: its first version saw tool results cut at 6,000
-characters and wrongly failed answers, which was fixed before these numbers.
+How the set avoids inflated scores: IPCC questions come only from the retrieval split the search settings were
+**not** tuned on, and the 2 questions of one source page always sit on the same side of the validation/test split;
+sampling is stratified (by report; over all 9 areas × 3 storms × 2 scenarios × 4 years); paper questions are written
+by a different model than the agent and never name their source; no prompt was tuned on the set. The judge itself
+was checked: its first version saw tool results cut at 6,000 characters and wrongly failed answers, which was fixed
+before these numbers.
 
-### Model and design selection (`scripts/compare_agents.py`, same frozen questions)
+### Model and design selection (`scripts/compare_agents.py`): decided on validation only
 
-| Experiment | Variant | Pass | Cost / answer | Decision |
-|---|---|---|---|---|
-| Framework (150 q) | hand-written loop | 89.3% | $0.0013 | **kept** |
-| | LangChain `create_agent` | 88.7% | $0.0013 | same quality: reference implementation |
-| Top-k passages (100 search q) | k = 3 | 75.0% | $0.0015 | |
-| | **k = 5** | 84.0% | $0.0016 | **kept** |
-| | k = 8 | 85.0% | $0.0020 | +1 point for +21% cost |
-| Model (60-q stratified subset) | **Claude Haiku 5.5** | 91.7% (judge: 89% faithful) | **$0.0012** | **default** |
-| | Claude Sonnet 5.5 | 100% (judge: 91% faithful) | $0.025 | 21× cost: for hard cases only |
+Rule: best validation pass rate within a cost budget of $0.005 per answer; a variant must win by more than 2 points
+to beat a cheaper one. Test numbers are shown, never used to choose.
+
+| Experiment | Variant | Validation | Test | Cost / answer | Decision |
+|---|---|---|---|---|---|
+| Framework | **hand-written loop** | 91.3% | 88.5% | $0.0012 | **kept** |
+| | LangChain `create_agent` | 89.1% | 88.5% | $0.0013 | same quality, reference implementation |
+| Top-k passages (search questions) | k = 3 | 80.0% | 72.9% | $0.0015 | |
+| | **k = 5** | 86.7% | 82.9% | $0.0016 | **kept** |
+| | k = 8 | 86.7% | 84.3% | $0.0019 | no gain on validation, +22% cost |
+| Model (stratified subset) | **Claude Haiku 5.5** | 95.2% | 89.7% | **$0.0012** | **default** |
+| | Claude Sonnet 5.5 | 100% | 100% | $0.025 | over budget (21×): for hard cases only |
 
 Retrieval tuning (v1 → v3, 200 held-out questions): keyword Hit@5 0.65 → hybrid search with weighted
-Reciprocal Rank Fusion, weights tuned with Hyperopt on the train split, **0.705** (local embedder, no API cost).
+Reciprocal Rank Fusion, weights tuned with Hyperopt on a validation (tuning) split, **0.705** (local embedder, no API cost).
 Also measured and **not kept**, because they did not beat it on held-out questions:
 - **weighted sum of scores** (`alpha · vector + (1 − alpha) · keyword`, LLM Zoomcamp best practices), alpha tuned
   to 0.745: Hit@5 0.705 / MRR 0.515, a tie with RRF (0.705 / 0.512); RRF kept, as it needs no score normalisation
@@ -47,7 +52,7 @@ Also measured and **not kept**, because they did not beat it on held-out questio
 - **title boost** tuned with Hyperopt: best weight ≈ 0 (`results/boost_tuning.json`);
 - **question vs answer field boost** (Zoomcamp FAQ style): 3 questions per chunk written by Claude Haiku (doc2query)
   indexed as a `questions` field; best boost 0.174, hybrid MRR 0.512 → 0.501, and re-tuning RRF on top overfitted the
-  train split (test Hit@5 0.650) (`results/qa_boost_tuning.json`).
+  validation (tuning) split (test Hit@5 0.650) (`results/qa_boost_tuning.json`).
 Every run is logged to MLflow (`scripts/log_to_mlflow.py`); every request is traced in Langfuse.
 
 **Stack:** Python · Claude API (tool use, structured output) · LangChain (comparison) · Qdrant hybrid search

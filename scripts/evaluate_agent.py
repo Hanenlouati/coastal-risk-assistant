@@ -1,6 +1,8 @@
 """End-to-end evaluation of the agent (v4) on questions with known answers.
 
-Question groups (data/eval/agent_eval_set.csv, built here with fixed seeds and stratified, no human labels needed):
+Question groups (data/eval/agent_eval_set.csv, built here with fixed seeds and stratified, no human labels needed),
+split per group into VALIDATION (1/3: every design choice is made there, scripts/compare_agents.py) and TEST
+(2/3: the reported numbers, never used for a decision):
 - flood:     numbers from my flood table; correct = the expected value appears in the answer (+-0.01)
 - ipcc:      IPCC questions with a known source chunk; hit = the agent retrieved that page (+-1 page)
 - papers:    questions on the papers and my method READMEs; hit = the agent retrieved the expected document
@@ -162,6 +164,24 @@ def build_set() -> list[dict]:
     return qs
 
 
+VALIDATION_SHARE = 1 / 3
+
+
+def assign_splits(qs: list[dict], seed: int = 7) -> list[dict]:
+    """Stratified validation / test split: in every group, a third of the questions go to validation (where top-k,
+    model and framework are chosen, scripts/compare_agents.py) and the rest to test (the reported numbers).
+    IPCC questions from the same source page stay on the same side, so near-duplicates cannot leak across."""
+    rng = random.Random(seed)
+    for group in dict.fromkeys(q["group"] for q in qs):
+        members = [q for q in qs if q["group"] == group]
+        units = list(dict.fromkeys(q["expected"] if group == "ipcc" else q["question"] for q in members))
+        rng.shuffle(units)
+        val_units = set(units[: round(len(units) * VALIDATION_SHARE)])
+        for q in members:
+            q["split"] = "validation" if (q["expected"] if group == "ipcc" else q["question"]) in val_units else "test"
+    return qs
+
+
 def wilson(k: int, n: int, z: float = 1.96) -> list[float]:
     """95% confidence interval for a pass rate k/n (Wilson score interval)."""
     if n == 0:
@@ -224,9 +244,9 @@ def grade(q: dict, run: dict) -> dict:
 
 
 def main():
-    qs = build_set()
+    qs = assign_splits(build_set())
     with SET.open("w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=["group", "question", "expected"])
+        w = csv.DictWriter(f, fieldnames=["group", "split", "question", "expected"])
         w.writeheader()
         w.writerows(qs)
     runs = json.loads(RUNS.read_text()) if RUNS.exists() else {}
@@ -247,35 +267,41 @@ def main():
     RUNS.write_text(json.dumps(runs, indent=1, ensure_ascii=False))
     tracing.flush()   # send the Langfuse traces of this run (no-op without keys)
 
-    per_group, cost_agent, cost_judge, latencies = {}, 0.0, 0.0, []
     rows = []
     for q in qs:
         run = runs[q["question"]]
-        g = grade(q, run)
-        cost_agent += llm.cost_usd(agent.MODEL, run["usage"])
-        latencies.append(run["latency_s"])
         j = run.get("judge")
-        if j:
-            cost_judge += llm.cost_usd(JUDGE, j["usage"])
-        rows.append({**q, **g, "relevance": j and j["relevance"], "faithful": j and j["faithful"],
-                     "tools": [s["tool"] for s in run["steps"]], "answer": run["answer"]})
-        per_group.setdefault(q["group"], []).append(rows[-1])
+        rows.append({**q, **grade(q, run), "relevance": j and j["relevance"], "faithful": j and j["faithful"],
+                     "tools": [s["tool"] for s in run["steps"]], "answer": run["answer"],
+                     "cost_agent": llm.cost_usd(agent.MODEL, run["usage"]) or 0,
+                     "cost_judge": (llm.cost_usd(JUDGE, j["usage"]) or 0) if j else 0, "latency_s": run["latency_s"]})
 
-    judged = [r for r in rows if r["relevance"]]
-    summary = {
-        "model": agent.MODEL, "judge": JUDGE, "questions": len(rows),
-        "pass_rate_by_group": {g: round(sum(r["pass"] for r in rs) / len(rs), 3) for g, rs in per_group.items()},
-        "ci95_by_group": {g: wilson(sum(r["pass"] for r in rs), len(rs)) for g, rs in per_group.items()},
-        "n_by_group": {g: len(rs) for g, rs in per_group.items()},
-        "overall_pass_rate": round(sum(r["pass"] for r in rows) / len(rows), 3),
-        "overall_ci95": wilson(sum(r["pass"] for r in rows), len(rows)),
-        "judge_relevant": round(sum(r["relevance"] == "RELEVANT" for r in judged) / len(judged), 3),
-        "judge_faithful": round(sum(bool(r["faithful"]) for r in judged) / len(judged), 3),
-        "judge_faithful_ci95": wilson(sum(bool(r["faithful"]) for r in judged), len(judged)),
-        "cost_usd": {"agent": round(cost_agent, 4), "judge": round(cost_judge, 4),
-                     "agent_per_question": round(cost_agent / len(rows), 5)},
-        "latency_s": {"median": sorted(latencies)[len(latencies) // 2], "max": max(latencies)},
-    }
+    def summarise(rs: list[dict]) -> dict:
+        per_group = {}
+        for r in rs:
+            per_group.setdefault(r["group"], []).append(r)
+        judged = [r for r in rs if r["relevance"]]
+        lat = sorted(r["latency_s"] for r in rs)
+        return {
+            "questions": len(rs),
+            "pass_rate_by_group": {g: round(sum(r["pass"] for r in v) / len(v), 3) for g, v in per_group.items()},
+            "ci95_by_group": {g: wilson(sum(r["pass"] for r in v), len(v)) for g, v in per_group.items()},
+            "n_by_group": {g: len(v) for g, v in per_group.items()},
+            "overall_pass_rate": round(sum(r["pass"] for r in rs) / len(rs), 3),
+            "overall_ci95": wilson(sum(r["pass"] for r in rs), len(rs)),
+            "judge_relevant": round(sum(r["relevance"] == "RELEVANT" for r in judged) / len(judged), 3),
+            "judge_faithful": round(sum(bool(r["faithful"]) for r in judged) / len(judged), 3),
+            "judge_faithful_ci95": wilson(sum(bool(r["faithful"]) for r in judged), len(judged)),
+            "cost_usd": {"agent": round(sum(r["cost_agent"] for r in rs), 4),
+                         "judge": round(sum(r["cost_judge"] for r in rs), 4),
+                         "agent_per_question": round(sum(r["cost_agent"] for r in rs) / len(rs), 5)},
+            "latency_s": {"median": lat[len(lat) // 2], "max": lat[-1]},
+        }
+
+    summary = {"model": agent.MODEL, "judge": JUDGE,
+               "test": summarise([r for r in rows if r["split"] == "test"]),          # the reported numbers
+               "validation": summarise([r for r in rows if r["split"] == "validation"]),
+               "all": summarise(rows)}
     OUT.write_text(json.dumps({"summary": summary, "questions": rows}, indent=1, ensure_ascii=False))
     print(json.dumps(summary, indent=1))
     for r in rows:

@@ -40,8 +40,10 @@ def main():
     agent = json.loads((ROOT / "results" / "agent_eval.json").read_text())["summary"]
     with mlflow.start_run(run_name=f"v4-agent-{agent['model']}"):
         mlflow.log_params({"stage": "v4 agent", "model": agent["model"], "judge": agent["judge"],
-                           "embedder": EMBEDDER, "questions": agent["questions"], **{f"rrf.{k}": v for k, v in TUNED.items()}})
-        mlflow.log_metrics(flat({k: v for k, v in agent.items() if k not in ("questions",)}))
+                           "embedder": EMBEDDER, "questions_test": agent["test"]["questions"],
+                           "questions_validation": agent["validation"]["questions"],
+                           **{f"rrf.{k}": v for k, v in TUNED.items()}})
+        mlflow.log_metrics(flat({k: v for k, v in agent.items() if isinstance(v, dict)}))
         mlflow.log_artifact(str(ROOT / "results" / "agent_eval.json"))
 
     tuning_path = ROOT / "results" / "hybrid_tuning.json"
@@ -66,9 +68,11 @@ def main():
     if comparison_path.exists():
         for experiment, variants in json.loads(comparison_path.read_text()).items():
             for name, m in variants.items():
+                if not isinstance(m, dict):
+                    continue
                 with mlflow.start_run(run_name=f"{experiment.split(' (')[0]}: {name}"):
                     mlflow.log_params({"stage": "v5 selection", "experiment": experiment, "variant": name})
-                    mlflow.log_metrics(flat({k: v for k, v in m.items() if k != "ci95"}))
+                    mlflow.log_metrics(flat(m))
     print("logged to", mlflow.get_tracking_uri())
 
 
