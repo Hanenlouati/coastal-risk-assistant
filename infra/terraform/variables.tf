@@ -32,3 +32,9 @@ variable "alert_email" {
   description = "Where budget alerts are sent"
   type        = string
 }
+
+variable "github_repo" {
+  description = "owner/name of the repository whose main branch may deploy (GitHub OIDC)"
+  type        = string
+  default     = "Hanenlouati/coastal-risk-assistant"
+}

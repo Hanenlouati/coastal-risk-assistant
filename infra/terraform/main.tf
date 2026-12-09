@@ -104,7 +104,7 @@ resource "aws_instance" "app" {
   vpc_security_group_ids = [aws_security_group.api.id]
 
   metadata_options {
-    http_tokens = "required"   # IMDSv2 only
+    http_tokens = "required" # IMDSv2 only
   }
 
   root_block_device {

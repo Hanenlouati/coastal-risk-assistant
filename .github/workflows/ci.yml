@@ -52,6 +52,20 @@ jobs:
           curl -sf "http://localhost:8000/flood?area=Idume&return_period_years=100&scenario=SSP5-8.5&year=2080" | grep -q 0.8462
           docker rm -f api
 
+  terraform:
+    # Infrastructure code must stay formatted and valid (no AWS credentials needed).
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: infra/terraform
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform fmt -check -recursive
+      - run: terraform init -backend=false -input=false
+      - run: terraform validate
+
   eval-gate:
     # Runs the real agent on 12 known-answer questions (~$0.01); skipped when the secret is not set.
     runs-on: ubuntu-latest
@@ -72,3 +86,44 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: PYTHONPATH=src uv run python scripts/eval_gate.py
+
+  deploy:
+    # CD: only on main, only after tests, the Docker check and the eval gate pass, and only once AWS is set up
+    # (repository variables AWS_DEPLOY_ROLE_ARN, AWS_REGION, AWS_INSTANCE_ID from `terraform output`).
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.AWS_DEPLOY_ROLE_ARN != ''
+    needs: [test, docker, eval-gate, terraform]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      id-token: write     # GitHub OIDC token, exchanged for the AWS role: no AWS keys stored in GitHub
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build and push the image (tagged with the commit and latest)
+        env:
+          REPO: ${{ steps.ecr.outputs.registry }}/coastal-risk-assistant
+        run: |
+          docker build --platform linux/amd64 -t "$REPO:${{ github.sha }}" -t "$REPO:latest" .
+          docker push "$REPO:${{ github.sha }}"
+          docker push "$REPO:latest"
+
+      - name: Restart the API on the instance (SSM, no SSH)
+        env:
+          REGISTRY: ${{ steps.ecr.outputs.registry }}
+        run: |
+          id=$(aws ssm send-command --instance-ids "${{ vars.AWS_INSTANCE_ID }}" \
+                 --document-name AWS-RunShellScript --comment "deploy ${{ github.sha }}" \
+                 --parameters commands="[\"cd /opt/app\",\"aws ecr get-login-password --region ${{ vars.AWS_REGION }} | docker login --username AWS --password-stdin $REGISTRY\",\"docker compose pull api\",\"docker compose up -d api\"]" \
+                 --query Command.CommandId --output text)
+          aws ssm wait command-executed --command-id "$id" --instance-id "${{ vars.AWS_INSTANCE_ID }}"
+          aws ssm get-command-invocation --command-id "$id" --instance-id "${{ vars.AWS_INSTANCE_ID }}" \
+            --query '[Status, StandardOutputContent]' --output text

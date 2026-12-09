@@ -235,6 +235,11 @@ neighbouring section, and one paper question answered from the IPCC reports inst
   Deployment (readiness/liveness probes on `/health`, rolling updates with zero downtime, resource limits),
   the MCP server, keys in a Secret created from `.env` (never in a manifest). Checked: a deleted API pod is
   replaced automatically and `/ask` answers through the cluster.
+- **Abuse and cost protection:** `/ask` allows 10 questions per minute per client IP (429 above) and stops paid
+  calls once the day's LLM cost reaches `DAILY_BUDGET_USD` (default $1; per API process).
+- **Continuous deployment:** after tests, Docker check, evaluation gate and Terraform check pass on `main`, GitHub
+  Actions assumes an AWS role through **OIDC** (no stored AWS keys), pushes the image to ECR and restarts the API
+  on the instance through SSM. Off until the AWS variables are set.
 - **AWS with Terraform** (`infra/terraform/`): ECR + one EC2 instance running the Compose stack, keys in SSM
   Parameter Store, no SSH, IMDSv2, encrypted disk, budget alert. About $15–20/month; not deployed by default.
 

@@ -11,3 +11,8 @@ output "instance_id" {
   description = "aws ssm start-session --target <id> to open a shell"
   value       = aws_instance.app.id
 }
+
+output "github_deploy_role_arn" {
+  description = "Set as the GitHub repository variable AWS_DEPLOY_ROLE_ARN"
+  value       = aws_iam_role.github_deploy.arn
+}

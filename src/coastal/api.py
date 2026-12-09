@@ -17,10 +17,10 @@ from pathlib import Path
 from typing import get_args
 
 import anthropic
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse
 
-from coastal import agent, flood, llm, rag, tracing
+from coastal import agent, flood, limits, llm, rag, tracing
 from coastal.schemas import (
     AskRequest,
     AskResponse,
@@ -78,9 +78,16 @@ def home() -> FileResponse:
 
 
 @app.post("/ask", response_model=AskResponse)
-def ask(req: AskRequest) -> AskResponse:
+def ask(req: AskRequest, request: Request) -> AskResponse:
+    client = request.headers.get("x-forwarded-for", request.client.host if request.client else "unknown")
+    if not limits.allow_request(client.split(",")[0].strip()):
+        raise HTTPException(429, f"Too many questions: at most {limits.RATE_LIMIT_PER_MINUTE} per minute.")
+    if not limits.budget_left():
+        raise HTTPException(503, "Daily budget for this demo is used up; please come back tomorrow.")
     request_id = uuid.uuid4().hex                  # also the Langfuse trace id
-    return _ask(req, request_id, **tracing.trace_id_kwargs(request_id))
+    response = _ask(req, request_id, **tracing.trace_id_kwargs(request_id))
+    limits.record_cost(response.cost_usd)
+    return response
 
 
 @tracing.traced("ask")

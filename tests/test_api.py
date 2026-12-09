@@ -16,6 +16,8 @@ CHUNKS = [{"id": "IPCC_AR6_WGI_SPM_p21_c0", "doc": "IPCC_AR6_WGI_SPM", "page": 2
 def client(monkeypatch, tmp_path):
     monkeypatch.setenv("WARM_UP", "0")
     monkeypatch.setattr(api, "LOG_DIR", tmp_path)
+    from coastal import limits
+    limits.reset()
     with TestClient(api.app) as c:
         yield c
 
@@ -101,3 +103,28 @@ def test_missing_key_is_503_without_calling_the_llm(client, fake_claude, monkeyp
 def test_chat_page_is_served(client):
     r = client.get("/")
     assert r.status_code == 200 and "Coastal climate-risk assistant" in r.text and "/feedback" in r.text
+
+
+def test_rate_limit_per_client(client, fake_claude, monkeypatch):
+    from coastal import limits
+    monkeypatch.setattr(limits, "RATE_LIMIT_PER_MINUTE", 2)
+    fake_claude.replies = [reply([text("a")]), reply([text("b")])]
+    codes = [client.post("/ask", json={"question": "Will Lecce flood?"}).status_code for _ in range(3)]
+    assert codes == [200, 200, 429] and len(fake_claude.requests) == 2
+
+
+def test_daily_budget_stops_paid_calls(client, fake_claude, monkeypatch):
+    from coastal import limits
+    monkeypatch.setattr(limits, "DAILY_BUDGET_USD", 0.0001)
+    fake_claude.replies = [reply([text("a")], input_tokens=10_000, output_tokens=1_000)]   # ~$0.0015
+    assert client.post("/ask", json={"question": "Will Lecce flood?"}).status_code == 200
+    assert client.post("/ask", json={"question": "And in 2080?"}).status_code == 503
+    assert len(fake_claude.requests) == 1
+
+
+def test_sliding_window_forgets_old_requests():
+    from coastal import limits
+    limits.reset()
+    assert all(limits.allow_request("ip", now=t) for t in range(limits.RATE_LIMIT_PER_MINUTE))
+    assert not limits.allow_request("ip", now=30)
+    assert limits.allow_request("ip", now=61)

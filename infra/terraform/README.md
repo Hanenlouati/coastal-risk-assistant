@@ -28,3 +28,20 @@ docker build --platform linux/amd64 -t "$REPO:latest" . && docker push "$REPO:la
 terraform apply -var alert_email=you@example.com                                     # 3. everything else
 terraform output api_url
 ```
+
+## Continuous deployment (after the first apply)
+
+`cd.tf` creates a GitHub **OIDC** identity provider and a role that only the `main` branch of this repository can
+assume: GitHub Actions gets short-lived AWS credentials, so no AWS keys are stored in GitHub. The role may only
+push to the ECR repository and send the restart command to this instance (SSM). Set three repository variables:
+
+```bash
+gh variable set AWS_DEPLOY_ROLE_ARN --body "$(terraform -chdir=infra/terraform output -raw github_deploy_role_arn)"
+gh variable set AWS_INSTANCE_ID     --body "$(terraform -chdir=infra/terraform output -raw instance_id)"
+gh variable set AWS_REGION          --body eu-south-1
+```
+
+From then on every push to `main` that passes lint, tests, the Docker check, the evaluation gate and the Terraform
+check is built for linux/amd64, pushed to ECR (tagged with the commit) and rolled out on the instance.
+The public API is protected by a per-IP rate limit (10 questions/min) and a daily LLM spend cap
+(`DAILY_BUDGET_USD`, default $1), on top of the AWS budget alert.

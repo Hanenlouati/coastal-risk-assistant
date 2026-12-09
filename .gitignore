@@ -21,3 +21,10 @@ data/logs/
 mlflow.db
 mlruns/
 mlartifacts/
+
+# terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+.terraform.lock.hcl.bak
