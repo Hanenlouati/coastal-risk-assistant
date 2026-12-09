@@ -21,8 +21,11 @@ from coastal.hybrid import TUNED  # noqa: E402
 
 
 def flat(d: dict, prefix: str = "") -> dict:
+    """Nested dict -> {"a.b": number}; MLflow metric names allow only letters, digits and _ - . / space."""
+    import re
     out = {}
     for k, v in d.items():
+        k = re.sub(r"[^\w\-. /]", "_", str(k))
         if isinstance(v, dict):
             out.update(flat(v, f"{prefix}{k}."))
         elif isinstance(v, int | float) and not isinstance(v, bool):
@@ -47,6 +50,18 @@ def main():
             mlflow.log_params({"stage": "v3 hybrid search", **{f"rrf.{k}": v for k, v in TUNED.items()}})
             mlflow.log_metrics(flat(json.loads(tuning_path.read_text())))
             mlflow.log_artifact(str(tuning_path))
+    for name, file, params in (
+            ("v3-title-boost", "boost_tuning.json", {"space": "doc_title boost 0-2"}),
+            ("v3-weighted-sum-vs-rrf", "weighted_sum_tuning.json", {"fusion": "alpha*vector + (1-alpha)*keyword"}),
+            ("v3-question-answer-boost", "qa_boost_tuning.json", {"index": "text + doc2query questions field"})):
+        path = ROOT / "results" / file
+        if path.exists():
+            data = json.loads(path.read_text())
+            with mlflow.start_run(run_name=name):
+                mlflow.log_params({"stage": "v3 retrieval tuning", **params,
+                                   **{k: v for k, v in data.items() if isinstance(v, int | float | str)}})
+                mlflow.log_metrics(flat({k: v for k, v in data.items() if isinstance(v, dict)}))
+                mlflow.log_artifact(str(path))
     comparison_path = ROOT / "results" / "agent_comparison.json"
     if comparison_path.exists():
         for experiment, variants in json.loads(comparison_path.read_text()).items():

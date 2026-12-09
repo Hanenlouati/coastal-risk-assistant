@@ -2,7 +2,7 @@
 
     PYTHONPATH=src uv run uvicorn coastal.api:app --reload      # http://localhost:8000/docs
 
-Endpoints: POST /ask, POST /feedback, GET /flood, GET /health.
+Endpoints: GET / (chat page), POST /ask, POST /feedback, GET /flood, GET /health.
 Every /ask and /feedback is appended to a JSON-lines log (LOG_DIR, default data/logs/, git-ignored),
 so answers and ratings can be joined by request_id for evaluation.
 """
@@ -18,6 +18,7 @@ from typing import get_args
 
 import anthropic
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
 
 from coastal import agent, flood, llm, rag, tracing
 from coastal.schemas import (
@@ -65,6 +66,15 @@ def _append(name: str, record: dict) -> None:
     LOG_DIR.mkdir(parents=True, exist_ok=True)
     with (LOG_DIR / name).open("a") as f:
         f.write(json.dumps(record, ensure_ascii=False) + "\n")
+
+
+STATIC = Path(__file__).parent / "static"
+
+
+@app.get("/", include_in_schema=False)
+def home() -> FileResponse:
+    """Chat page: ask a question, see the answer with its sources, cost and latency, rate it."""
+    return FileResponse(STATIC / "index.html")
 
 
 @app.post("/ask", response_model=AskResponse)

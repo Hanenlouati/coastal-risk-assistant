@@ -96,3 +96,8 @@ def test_missing_key_is_503_without_calling_the_llm(client, fake_claude, monkeyp
     monkeypatch.delenv("ANTHROPIC_API_KEY")
     assert client.post("/ask", json={"question": "Will Lecce flood?"}).status_code == 503
     assert fake_claude.requests == []
+
+
+def test_chat_page_is_served(client):
+    r = client.get("/")
+    assert r.status_code == 200 and "Coastal climate-risk assistant" in r.text and "/feedback" in r.text

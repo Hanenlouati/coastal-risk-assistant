@@ -40,7 +40,14 @@ characters and wrongly failed answers, which was fixed before these numbers.
 
 Retrieval tuning (v1 → v3, 200 held-out questions): keyword Hit@5 0.65 → hybrid search with weighted
 Reciprocal Rank Fusion, weights tuned with Hyperopt on the train split, **0.705** (local embedder, no API cost).
-The keyword field boost (document title vs text) was tuned the same way: best weight ≈ 0 (`results/boost_tuning.json`).
+Also measured and **not kept**, because they did not beat it on held-out questions:
+- **weighted sum of scores** (`alpha · vector + (1 − alpha) · keyword`, LLM Zoomcamp best practices), alpha tuned
+  to 0.745: Hit@5 0.705 / MRR 0.515, a tie with RRF (0.705 / 0.512); RRF kept, as it needs no score normalisation
+  (`results/weighted_sum_tuning.json`);
+- **title boost** tuned with Hyperopt: best weight ≈ 0 (`results/boost_tuning.json`);
+- **question vs answer field boost** (Zoomcamp FAQ style): 3 questions per chunk written by Claude Haiku (doc2query)
+  indexed as a `questions` field; best boost 0.174, hybrid MRR 0.512 → 0.501, and re-tuning RRF on top overfitted the
+  train split (test Hit@5 0.650) (`results/qa_boost_tuning.json`).
 Every run is logged to MLflow (`scripts/log_to_mlflow.py`); every request is traced in Langfuse.
 
 **Stack:** Python · Claude API (tool use, structured output) · LangChain (comparison) · Qdrant hybrid search
@@ -214,6 +221,9 @@ does not contain, one generalisation across two papers). Remaining misses: gener
 neighbouring section, and one paper question answered from the IPCC reports instead of Kirezci et al.
 
 ## Monitoring and deployment
+
+- **Chat page:** `http://localhost:8000/` (served by FastAPI, no extra service): question box, answer with the
+  tools used, cost and latency, 👍/👎 feedback.
 
 - **Langfuse:** one trace per question with the agent loop, every tool call and every Claude call (model, tokens,
   cost, latency). The API's `request_id` is the trace id, so `POST /feedback` (👍/👎) lands as a score on the

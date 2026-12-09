@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coastal climate-risk assistant</title>
+<style>
+  :root { --bg:#f7f9fb; --card:#fff; --text:#16202a; --muted:#5b6b7a; --accent:#0b7a8f; --border:#dde4ea; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--text); }
+  main { max-width: 820px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 24px; }
+  form { display:flex; flex-direction:column; gap:10px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; }
+  textarea { width:100%; min-height:84px; resize:vertical; font:inherit; padding:10px; border:1px solid var(--border); border-radius:8px; }
+  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  select, button { font:inherit; padding:8px 14px; border-radius:8px; border:1px solid var(--border); background:#fff; }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); cursor:pointer; }
+  button:disabled { opacity:.6; cursor:wait; }
+  .examples button { font-size:.85rem; padding:5px 10px; cursor:pointer; color:var(--muted); }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; margin-top:16px; }
+  .answer { white-space: pre-wrap; line-height: 1.55; }
+  .meta { color:var(--muted); font-size:.85rem; margin-top:10px; }
+  .steps { font-size:.85rem; color:var(--muted); margin:10px 0 0; padding-left:18px; }
+  .fb { margin-top:12px; display:flex; gap:8px; align-items:center; }
+  .fb button { cursor:pointer; }
+  .error { color:#a12; }
+  footer { color:var(--muted); font-size:.8rem; margin-top:28px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Coastal climate-risk assistant</h1>
+  <p class="sub">Sea-level rise and coastal flooding in Lecce (Italy), answered from IPCC reports, research papers and a
+  coastal-flood model, with citations.</p>
+
+  <form id="ask">
+    <textarea id="q" maxlength="1000" placeholder="e.g. How deep does Idume flood in a 100-year storm in 2080 under SSP5-8.5?" required></textarea>
+    <div class="row examples">
+      <button type="button">How much of the Lecce coast floods in a 100-year storm in 2060 under SSP2-4.5?</button>
+      <button type="button">What does the IPCC project for sea-level rise by 2100 under SSP5-8.5?</button>
+      <button type="button">Why was k = 0.005 chosen in the Lecce flood model?</button>
+    </div>
+    <div class="row">
+      <select id="mode" title="agent: Claude chooses the tools; rag: IPCC search + one answer">
+        <option value="agent">Agent (all sources)</option>
+        <option value="rag">RAG (IPCC only)</option>
+      </select>
+      <button class="primary" id="go" type="submit">Ask</button>
+    </div>
+  </form>
+
+  <div id="out"></div>
+  <footer>Research and portfolio project. Answers can contain mistakes; check the cited sources.
+    · <a href="/docs">API docs</a> · <a href="https://github.com/Hanenlouati/coastal-risk-assistant">code</a></footer>
+</main>
+<script>
+const form = document.getElementById('ask'), q = document.getElementById('q'), out = document.getElementById('out');
+const go = document.getElementById('go');
+document.querySelectorAll('.examples button').forEach(b => b.onclick = () => { q.value = b.textContent; q.focus(); });
+
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+
+form.onsubmit = async (ev) => {
+  ev.preventDefault();
+  go.disabled = true; go.textContent = 'Thinking…';
+  const card = el('div', 'card'); out.prepend(card);
+  card.append(el('div', 'meta', q.value));
+  try {
+    const r = await fetch('/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                                    body: JSON.stringify({ question: q.value, mode: document.getElementById('mode').value }) });
+    const data = await r.json();
+    if (!r.ok) throw new Error(typeof data.detail === 'string' ? data.detail : 'Invalid question (3 to 1000 characters).');
+    card.append(el('div', 'answer', data.answer));
+    const steps = el('ul', 'steps');
+    data.steps.forEach(s => steps.append(el('li', null, s.tool + ': ' + s.query)));
+    if (data.steps.length) card.append(steps);
+    const cost = data.cost_usd == null ? '' : ' · $' + data.cost_usd.toFixed(4);
+    const tokens = data.usage.input_tokens + data.usage.output_tokens;
+    card.append(el('div', 'meta', data.model + ' · ' + (data.latency_ms / 1000).toFixed(1) + ' s' + cost + ' · ' + tokens + ' tokens'));
+    const fb = el('div', 'fb'); fb.append(el('span', 'meta', 'Was this helpful?'));
+    for (const [label, rating] of [['👍', 1], ['👎', -1]]) {
+      const b = el('button', null, label);
+      b.onclick = async () => {
+        await fetch('/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                                   body: JSON.stringify({ request_id: data.request_id, rating: rating }) });
+        fb.replaceChildren(el('span', 'meta', 'Thanks, feedback recorded.'));
+      };
+      fb.append(b);
+    }
+    card.append(fb);
+  } catch (e) {
+    card.append(el('div', 'error', e.message));
+  } finally {
+    go.disabled = false; go.textContent = 'Ask';
+  }
+};
+</script>
+</body>
+</html>
