@@ -6,16 +6,16 @@ authors = [{ name = "Hanen Louati", email = "louatihanen3@gmail.com" }]
 requires-python = ">=3.14"
 dependencies = [
     "anthropic>=2.18.0",
+    "fastapi>=0.166.0",
     "fastembed>=0.9.1",
     "httpx>=0.29.0",
-    "hyperopt>=0.3.0",
-    "jupyter>=1.1.1",
+    "mcp>=2.3.0",
     "minsearch>=0.2.0",
     "numpy>=2.5.5",
-    "openai>=3.60.0",
     "pypdf>=7.2.0",
     "python-dotenv>=1.2.4",
     "qdrant-client>=1.15",
+    "uvicorn>=0.56.0",
 ]
 
 [dependency-groups]
@@ -24,6 +24,14 @@ dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.6",
 ]
+experiments = [
+    "hyperopt>=0.3.0",
+    "jupyter>=1.1.1",
+    "openai>=3.66.0",
+]
+
+[tool.uv]
+default-groups = ["dev", "experiments"]   # the Docker image installs neither
 
 [tool.ruff]
 line-length = 120

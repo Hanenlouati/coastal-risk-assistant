@@ -1,5 +1,7 @@
-# Local services for the coastal-risk assistant.
-# Start:  docker compose up -d      Stop:  docker compose down
+# Local stack for the coastal-risk assistant.
+#   docker compose up -d --build                          # Qdrant + API (http://localhost:8000/docs) + MCP (:8001/mcp)
+#   docker compose run --rm api python -m coastal.index   # first time only: load the vectors into Qdrant
+#   docker compose down
 services:
   qdrant:
     image: qdrant/qdrant:v1.20.3   # same minor version as qdrant-client
@@ -9,5 +11,33 @@ services:
     volumes:
       - qdrant_data:/qdrant/storage   # vectors survive container restarts
 
+  api:
+    build: .
+    image: coastal-risk-assistant:latest
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env        # ANTHROPIC_API_KEY, TAVILY_API_KEY (never baked into the image)
+        required: false
+    environment:
+      QDRANT_URL: http://qdrant:6333
+    volumes:
+      - api_logs:/app/logs
+    depends_on:
+      - qdrant
+
+  mcp:
+    image: coastal-risk-assistant:latest   # same image as api, different command
+    pull_policy: never
+    command: ["python", "-m", "coastal.mcp_server", "--http"]
+    ports:
+      - "8001:8001"
+    healthcheck:   # the image's own check watches the API port; check the MCP port instead
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('localhost', 8001), 2)"]
+      interval: 30s
+    depends_on:
+      - api
+
 volumes:
   qdrant_data:
+  api_logs:

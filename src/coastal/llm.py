@@ -20,6 +20,9 @@ STRONG_MODEL = os.getenv("STRONG_MODEL", "claude-sonnet-5-5")
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
 FALLBACK_MODELS = {"claude-sonnet-5-5", "claude-opus-5-5"}
 
+# USD per 1M tokens (input, output). Used to report the cost of every request.
+PRICES = {"claude-haiku-5-5": (0.10, 0.50), "claude-sonnet-5-5": (2.0, 10.0)}
+
 _client = None
 
 
@@ -45,3 +48,11 @@ def text_of(response) -> str:
 def usage_of(response) -> dict:
     u = response.usage
     return {"input_tokens": u.input_tokens, "output_tokens": u.output_tokens}
+
+
+def cost_usd(model: str, usage: dict) -> float | None:
+    """Price of the given token usage; None for a model without a known price."""
+    if model not in PRICES:
+        return None
+    price_in, price_out = PRICES[model]
+    return round((usage["input_tokens"] * price_in + usage["output_tokens"] * price_out) / 1e6, 6)

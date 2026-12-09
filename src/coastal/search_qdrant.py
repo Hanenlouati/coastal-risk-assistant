@@ -7,6 +7,8 @@ Load the vectors once (reuses the saved vectors, e.g. data/processed/embeddings_
     docker compose up -d
     PYTHONPATH=src uv run python -m coastal.search_qdrant
 """
+import os
+
 import numpy as np
 from qdrant_client import QdrantClient, models
 
@@ -14,7 +16,7 @@ from coastal.embeddings import SUFFIX, embed
 from coastal.ingest import load_chunks
 from coastal.search_v2 import EMB
 
-URL = "http://localhost:6333"
+URL = os.getenv("QDRANT_URL", "http://localhost:6333")   # http://qdrant:6333 inside Docker Compose
 COLLECTION = f"ipcc_chunks_{SUFFIX}"   # one collection per embedder (vector sizes differ)
 
 

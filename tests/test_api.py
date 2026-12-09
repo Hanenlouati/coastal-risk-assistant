@@ -1,0 +1,94 @@
+"""HTTP API: request validation, both answer modes, cost reporting, error mapping, feedback log."""
+import json
+
+import anthropic
+import httpx
+import pytest
+from conftest import reply, text
+from fastapi.testclient import TestClient
+
+from coastal import agent, api
+
+CHUNKS = [{"id": "IPCC_AR6_WGI_SPM_p21_c0", "doc": "IPCC_AR6_WGI_SPM", "page": 21, "text": "0.63-1.01 m by 2100"}]
+
+
+@pytest.fixture
+def client(monkeypatch, tmp_path):
+    monkeypatch.setenv("WARM_UP", "0")
+    monkeypatch.setattr(api, "LOG_DIR", tmp_path)
+    with TestClient(api.app) as c:
+        yield c
+
+
+def test_agent_mode_returns_answer_steps_and_cost(client, fake_claude, tmp_path):
+    fake_claude.replies = [reply([text("About 4.39 km2 [Lecce flood model].")], input_tokens=1000, output_tokens=100)]
+    r = client.post("/ask", json={"question": "How much of Lecce floods in 2080?"})
+    assert r.status_code == 200
+    body = r.json()
+    assert body["answer"] == "About 4.39 km2 [Lecce flood model]." and body["mode"] == "agent"
+    assert body["model"] == agent.MODEL and body["usage"] == {"input_tokens": 1000, "output_tokens": 100}
+    assert body["cost_usd"] == pytest.approx((1000 * 0.10 + 100 * 0.50) / 1e6)
+    logged = [json.loads(line) for line in (tmp_path / "requests.jsonl").read_text().splitlines()]
+    assert logged[0]["request_id"] == body["request_id"] and logged[0]["question"].startswith("How much")
+
+
+def test_rag_mode_searches_ipcc_and_cites(client, fake_claude, monkeypatch):
+    class FakeSearch:
+        def search(self, query, k=5):
+            return CHUNKS
+
+    monkeypatch.setattr(api, "_ipcc", FakeSearch())
+    fake_claude.replies = [reply([text("0.63-1.01 m [AR6 WGI SPM, p.21]")])]
+    body = client.post("/ask", json={"question": "Sea level rise by 2100?", "mode": "rag"}).json()
+    assert body["steps"] == [{"tool": "search_ipcc", "query": "Sea level rise by 2100?",
+                              "ids": ["IPCC_AR6_WGI_SPM_p21_c0"]}]
+    assert "[AR6 WGI SPM, p.21]" in fake_claude.requests[0]["messages"][0]["content"]
+
+
+@pytest.mark.parametrize("payload", [{"question": "hi"}, {"question": "x" * 1001}, {"question": "valid?", "mode": "x"}, {}])
+def test_invalid_requests_are_rejected_before_any_llm_call(client, fake_claude, payload):
+    assert client.post("/ask", json=payload).status_code == 422
+    assert fake_claude.requests == []
+
+
+def _api_error(cls, status):
+    request = httpx.Request("POST", "https://api.anthropic.com/v1/messages")
+    return cls("error", response=httpx.Response(status, request=request), body=None)
+
+
+@pytest.mark.parametrize(("error", "status"), [
+    (_api_error(anthropic.AuthenticationError, 401), 503),
+    (_api_error(anthropic.RateLimitError, 429), 429),
+    (_api_error(anthropic.InternalServerError, 500), 502),
+])
+def test_llm_errors_become_clear_http_errors(client, monkeypatch, error, status):
+    def fail(*args, **kwargs):
+        raise error
+
+    monkeypatch.setattr(agent, "run", fail)
+    assert client.post("/ask", json={"question": "Will Lecce flood?"}).status_code == status
+
+
+def test_feedback_is_logged(client, tmp_path):
+    r = client.post("/feedback", json={"request_id": "abc", "rating": -1, "comment": "wrong year"})
+    assert r.json() == {"status": "recorded"}
+    assert json.loads((tmp_path / "feedback.jsonl").read_text())["comment"] == "wrong year"
+    assert client.post("/feedback", json={"request_id": "abc", "rating": 5}).status_code == 422
+
+
+def test_flood_endpoint_filters_and_validates(client):
+    body = client.get("/flood", params={"sea_level": "extreme", "scenario": "SSP5-8.5",
+                                        "vertical_land_movement": "with", "year": 2080}).json()
+    assert [r["flooded_area_km2"] for r in body["rows"]] == [4.392] and "Lecce" in body["source"]
+    assert client.get("/flood", params={"year": 2100}).status_code == 422
+
+
+def test_openapi_documents_the_endpoints(client):
+    paths = client.get("/openapi.json").json()["paths"]
+    assert {"/ask", "/feedback", "/flood", "/health"} <= set(paths)
+
+
+def test_missing_key_is_503_without_calling_the_llm(client, fake_claude, monkeypatch):
+    monkeypatch.delenv("ANTHROPIC_API_KEY")
+    assert client.post("/ask", json={"question": "Will Lecce flood?"}).status_code == 503
+    assert fake_claude.requests == []

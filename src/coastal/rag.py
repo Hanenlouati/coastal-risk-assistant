@@ -39,14 +39,19 @@ def build_context(chunks: list[dict]) -> str:
     return "\n\n".join(f"[{cite(c)}]\n{c['text']}" for c in chunks)
 
 
-def answer(question: str, chunks: list[dict], model: str = MODEL) -> str:
+def generate(question: str, chunks: list[dict], model: str = MODEL) -> tuple[str, dict]:
+    """The answer and its token usage."""
     reply = llm.create(
         model, max_tokens=4000,
         messages=[{"role": "user", "content": PROMPT.format(question=question, context=build_context(chunks))}],
     )
     if reply.stop_reason == "refusal":
-        return "I can't answer this request."
-    return llm.text_of(reply)
+        return "I can't answer this request.", llm.usage_of(reply)
+    return llm.text_of(reply), llm.usage_of(reply)
+
+
+def answer(question: str, chunks: list[dict], model: str = MODEL) -> str:
+    return generate(question, chunks, model)[0]
 
 
 if __name__ == "__main__":

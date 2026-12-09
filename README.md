@@ -158,6 +158,40 @@ First tests on an earlier corpus showed why numbers belong in a structured tool:
 agent misread values and mixed units, while the table tool answered every number question correctly.
 The agent evaluation is being redone on the final corpus, with questions I write and check myself.
 
+## API, MCP server and Docker
+The assistant runs as three containers (`docker-compose.yml`):
+
+| Service | What | Port |
+|---|---|---|
+| `api` | FastAPI app, request/response models in Pydantic (`coastal/schemas.py`), interactive docs at `/docs` | 8000 |
+| `mcp` | MCP server (official `mcp` SDK) exposing my Lecce flood table as a read-only tool + a method resource | 8001 (`/mcp`) |
+| `qdrant` | Vector database with the IPCC and paper collections | 6333 |
+
+| Endpoint | Does |
+|---|---|
+| `POST /ask` | `{"question", "mode": "agent" \| "rag"}` → answer, tools used, token usage, **cost in USD**, latency |
+| `POST /feedback` | `{"request_id", "rating": 1 \| -1, "comment"}`, joined to the answer by `request_id` |
+| `GET /flood` | The flood table with filters (no LLM, no cost) |
+| `GET /health` | Qdrant reachable? Claude key configured? |
+
+Answers and ratings are appended to JSON-lines logs (`data/logs/`, git-ignored) to build an evaluation set
+from real use. Bad input is refused with 422 before any LLM call; a missing key gives 503, provider rate
+limits 429, provider errors 502. The flood logic lives once in `coastal/flood.py` and serves the agent tool,
+`/flood` and the MCP server.
+
+```bash
+docker compose up -d --build                          # API on :8000/docs, MCP on :8001/mcp
+docker compose run --rm api python -m coastal.index   # first time: load the saved vectors into Qdrant
+curl -X POST localhost:8000/ask -H 'content-type: application/json' \
+     -d '{"question": "How much of the Lecce coast floods in a 100-year storm in 2080 under SSP5-8.5?"}'
+```
+
+Use the flood tool from Claude Code (stdio):
+`claude mcp add lecce-flood -- uv --directory $PWD run python -m coastal.mcp_server`
+
+The image (python:3.14-slim + uv, ~1.3 GB, mostly the ONNX runtime and the embedding model baked in) runs as
+a non-root user, holds no secrets (keys come from `.env` at run time) and has a health check.
+
 ## Run it
 Keys go in `.env` (copy `.env.example`): `ANTHROPIC_API_KEY` for Claude, `TAVILY_API_KEY` for web search.
 The v1–v3 LLM steps were measured with OpenAI models (gpt-4o-mini, gpt-4.1-mini); the app now uses
@@ -183,10 +217,12 @@ PYTHONPATH=src uv run python -m coastal.agent "How deep will floods be in Lecce 
 ```
 
 ## Tests and CI
-36 unit tests run in a few seconds with no API key and no money spent: Claude is replaced by scripted
+56 unit tests run in a few seconds with no API key and no money spent: Claude is replaced by scripted
 replies, so the tests check our code (agent tool loop, refusals, tool errors, forced last answer,
-re-ranker JSON fallback, RRF fusion, chunking, the flood table) and not the model.
-GitHub Actions (`.github/workflows/ci.yml`) runs `ruff` and `pytest` on every push and pull request.
+re-ranker JSON fallback, RRF fusion, chunking, the flood table, API validation and error codes, the MCP
+server through the official MCP client) and not the model.
+GitHub Actions (`.github/workflows/ci.yml`) runs `ruff` and `pytest`, then builds the Docker image and checks
+`/health` and `/flood` in the running container, on every push and pull request.
 
 ```bash
 uv run ruff check src scripts tests
@@ -194,6 +230,6 @@ uv run pytest
 ```
 
 ## Roadmap
-Production build (details in `PLAN.md`): FastAPI + Pydantic API, flood tool as an MCP server,
-OpenAI vs Claude vs Mistral comparison, evaluation gate in GitHub Actions, Langfuse tracing,
-MLflow, Docker, AWS with Terraform.
+Done: tests + CI, FastAPI + Pydantic API, MCP flood server, Docker Compose.
+Next (details in `PLAN.md`): gold question set, agent evaluation and model comparison, evaluation gate in
+GitHub Actions, Langfuse tracing, MLflow, AWS with Terraform.

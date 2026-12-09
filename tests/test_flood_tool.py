@@ -1,13 +1,14 @@
 import csv
 
-from coastal.agent import FLOOD_CSV, flood_metrics
+from coastal import flood
+from coastal.agent import flood_metrics
 
 COLUMNS = ["sea_level", "return_period_years", "scenario", "vertical_land_movement", "year",
            "flooded_area_km2", "mean_depth_m", "max_depth_m", "volume_million_m3"]
 
 
 def rows():
-    return list(csv.DictReader(FLOOD_CSV.open()))
+    return list(csv.DictReader(flood.CSV.open()))
 
 
 def test_table_is_complete():
@@ -39,3 +40,14 @@ def test_empty_filters_return_everything():
 
 def test_no_match_says_so():
     assert flood_metrics(year=2100).startswith("No rows")
+
+
+def test_typed_rows_match_the_csv():
+    typed = flood.rows()
+    assert len(typed) == 32 and typed[0].year == 2020 and isinstance(typed[0].flooded_area_km2, float)
+    assert {r.return_period_years for r in typed} == {100, None}
+
+
+def test_query_filters_typed_rows():
+    found = flood.query(scenario="SSP2-4.5", year=2060)
+    assert len(found) == 4 and all(r.scenario == "SSP2-4.5" and r.year == 2060 for r in found)

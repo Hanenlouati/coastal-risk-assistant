@@ -45,10 +45,10 @@ v4 agent built; its evaluation is redone on the final corpus.
 
 | Step | Done means | Paid API? |
 |---|---|---|
-| ~~S0 Clean repo + tests + CI~~ ✅ | 36 unit tests (mocked Claude), ruff, GitHub Actions workflow; green once pushed | No |
+| ~~S0 Clean repo + tests + CI~~ ✅ | Unit tests (mocked Claude), ruff, GitHub Actions green | No |
 | Gold set | ≥ 30 questions written and checked by me (IPCC, papers, flood numbers) + generated ones | Small |
 | v4 eval + v5 models | Agent scored on the gold set; cheap vs strong model across providers | Yes (ask if > $2) |
-| API + MCP + Docker | FastAPI /ask /feedback, Pydantic schemas, MCP flood server, Compose up | No |
+| ~~API + MCP + Docker~~ ✅ | FastAPI /ask /feedback /flood /health, Pydantic schemas, MCP flood server (stdio + HTTP), Compose with 3 services, image build checked in CI | No |
 | Langfuse + MLflow | Every request traced with cost/latency; every eval run logged | Small |
 | Deploy (AWS, Terraform) | Public demo URL, rate limit and daily budget cap | Hosting cost (ask) |
 | Optional | Kubernetes, Airflow, React UI | – |

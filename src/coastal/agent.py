@@ -13,12 +13,11 @@ import json
 import os
 import sys
 from datetime import date
-from pathlib import Path
 from urllib.parse import urlparse
 
 import httpx
 
-from coastal import llm
+from coastal import flood, llm
 from coastal.rag import cite
 
 MODEL = os.getenv("AGENT_MODEL", llm.FAST_MODEL)
@@ -125,25 +124,9 @@ def search_papers(query: str) -> tuple[str, list[str]]:
     return "\n\n".join(f"[{cite_paper(c)}]\n{c['text']}" for c in chunks), [c["id"] for c in chunks]
 
 
-FLOOD_CSV = Path(__file__).resolve().parents[2] / "data" / "public" / "lecce_flood_results.csv"
-FLOOD_NOTE = """Source: my coastal-flooding model of the Lecce coast (github.com/Hanenlouati/coastal-flooding, v1).
-Cite as [Lecce flood model]. Enhanced bathtub on a 1 m terrain model: only cells connected to the sea flood,
-and depth is reduced by terrain friction (slope x land-cover roughness). Sea levels: AdriaClimPlus projections
-(mean sea level; 100-year extreme sea level with storm surge and waves). Coast from Torre Rinalda to Frigole;
-hot spots: Idume and the Acquatina lagoon. Projections stop at 2080."""
-
-
 def flood_metrics(sea_level: str | None = None, scenario: str | None = None,
                   vertical_land_movement: str | None = None, year: int | None = None) -> str:
-    import csv
-    wanted = {"sea_level": sea_level, "scenario": scenario,
-              "vertical_land_movement": vertical_land_movement, "year": year}
-    rows = [r for r in csv.DictReader(FLOOD_CSV.open())
-            if all(v in (None, "") or str(r[k]) == str(v) for k, v in wanted.items())]
-    if not rows:
-        return "No rows for these filters. " + FLOOD_NOTE
-    cols = list(rows[0])
-    return FLOOD_NOTE + "\n\n" + "\n".join([",".join(cols)] + [",".join(r[c] for c in cols) for r in rows])
+    return flood.as_text(flood.query(sea_level, scenario, vertical_land_movement, year))
 
 
 def web_search(query: str) -> str:

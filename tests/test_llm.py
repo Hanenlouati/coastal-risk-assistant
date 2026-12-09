@@ -41,3 +41,9 @@ def test_sonnet_opts_into_server_side_fallbacks(sent):
 
 def test_default_models():
     assert llm.FAST_MODEL.startswith("claude-haiku") and llm.STRONG_MODEL.startswith("claude-sonnet")
+
+
+def test_cost_usd():
+    assert llm.cost_usd("claude-haiku-5-5", {"input_tokens": 1_000_000, "output_tokens": 1_000_000}) == 0.6
+    assert llm.cost_usd("claude-sonnet-5-5", {"input_tokens": 1000, "output_tokens": 0}) == 0.002
+    assert llm.cost_usd("unknown-model", {"input_tokens": 1, "output_tokens": 1}) is None

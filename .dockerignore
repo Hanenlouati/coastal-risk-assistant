@@ -1,0 +1,14 @@
+.git
+.github
+.venv
+.env
+**/__pycache__
+.ipynb_checkpoints
+data/raw
+data/eval
+data/logs
+results
+review
+scripts
+tests
+*.md

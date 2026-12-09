@@ -34,3 +34,20 @@ jobs:
 
       - name: Unit tests
         run: uv run pytest
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the API image
+        run: docker build -t coastal-risk-assistant:ci .
+
+      - name: Start it and check /health and /flood (no API key, no Qdrant)
+        run: |
+          docker run -d --name api -p 8000:8000 -e WARM_UP=0 coastal-risk-assistant:ci
+          curl -sf --retry 20 --retry-connrefused --retry-delay 2 http://localhost:8000/health
+          curl -sf "http://localhost:8000/flood?sea_level=extreme&scenario=SSP5-8.5&vertical_land_movement=with&year=2080" | grep -q 4.392
+          docker rm -f api

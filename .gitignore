@@ -13,3 +13,6 @@ data/raw/
 # local review notes written by scripts/build_review.py and scripts/show_questions.py
 review/
 data/eval/rerank_cache.json
+
+# API request and feedback logs (questions people asked)
+data/logs/
