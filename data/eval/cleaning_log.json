@@ -1,0 +1,3002 @@
+{
+ "08_SROCC_Ch04_FINAL_p24_c2": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and can be asked independently without reference to the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is specific but does not rely on the passage and can be understood on its own."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question is clear and self-contained."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question is general and does not require the passage to be understood."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question is clear and can be asked independently."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_Chapter09_p8_c1": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and can be asked independently without reference to the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is specific and understandable without needing the passage."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question is clear and self-contained."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question is specific and can be understood without the passage."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question is clear and does not rely on the passage."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_SPM_p11_c2": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question asks for a general scientific estimate that can be answered without the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is about a general change in human-caused radiative forcing since 2011, which can be answered independently."
+   },
+   {
+    "n": 3,
+    "standalone": false,
+    "reason": "The question refers to specific regions affected by marine heatwaves mentioned only in the passage."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question asks about the increase in radiative forcing relative to AR5, which is a specific numeric fact but can be answered without the passage."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question asks about factors contributing to climate system warming, which is a general scientific question."
+   }
+  ]
+ },
+ "08_SROCC_Ch04_FINAL_p49_c2": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is general and clear without needing the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is clear and can be asked independently of the passage."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question is general and does not rely on the passage."
+   },
+   {
+    "n": 4,
+    "standalone": false,
+    "reason": "The question specifically references Liu et al., which requires the passage context."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question is about the evolution of vulnerability indicators since AR5, which can be asked independently."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_Chapter09_p47_c1": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and can be asked independently of the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is specific and understandable without reference to the passage."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question is clear and self-contained."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question is clear and does not rely on the passage."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question is specific and understandable on its own."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_Chapter09_p39_c4": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and does not require the passage to understand."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is general and understandable without the passage."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question is clear and can be asked independently."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question is specific but clear and does not rely on the passage."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question is specific but can be asked without the passage."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_Chapter09_p35_c0": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question asks generally about models used for GMTSL rise projections in previous assessments, which can be understood without the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question asks about how uncertainties were derived according to AR5, which is a known report and can be asked independently."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question asks about the main method used in this report for GMTSL projections, which can be asked independently."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question asks for a specific numeric value (mean expansion efficiency coefficient) which can be asked independently."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question asks for the projected GMTSL range for a specific scenario (SSP2-4.5), which can be asked independently."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_Chapter09_p16_c0": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and specific about the rate of summer stratification change since 1970."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is general and clear about the relationship between stratification and mixed-layer depth."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question clearly asks about the location of the largest mixed-layer deepening."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question is clear about predictions for mixed-layer depth in the 21st century."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question clearly asks about the reliability of data on winter mixed-layer trends."
+   }
+  ]
+ },
+ "08_SROCC_Ch04_FINAL_p48_c1": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question asks generally about methodologies used for mapping population distribution in coastal assessments, which can be understood without the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is about how population distribution impacts risk assessments for coastal areas, which is a general concept understandable without the passage."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question asks about factors considered in future exposure assessments related to sea-level rise, which is a general topic that can be asked independently."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question about how migration patterns influence future population distribution in coastal regions is clear and can be asked without the passage."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question on the significance of social heterogeneity in future exposure scenarios is general and does not rely on the passage."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_Chapter09_p6_c0": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and does not rely on the passage wording."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is specific and understandable without the passage."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question is clear and can be asked independently."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question is specific and clear on its own."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question is understandable without reference to the passage."
+   }
+  ]
+ },
+ "08_SROCC_Ch04_FINAL_p32_c1": {
+  "chunk_type": "table_or_figure",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question asks generally about projected sea level rises for specific periods, which can be answered without referencing the passage explicitly."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question asks about thermal expansion contributions under different scenarios, which is clear and can be answered independently."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question asks about Antarctica's contribution by 2100, which is specific but clear and does not require referencing the passage."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question asks for the range of GMSL rise for a specific scenario and year, which is clear and self-contained."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question asks about the expected rate of sea level rise under a specific scenario by 2100, which is clear and self-contained."
+   }
+  ]
+ },
+ "08_SROCC_Ch04_FINAL_p49_c1": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and general about climate change effects on coastal ecosystems."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question asks about recent innovations in flood risk assessment, which is clear without needing the passage."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question is generally about how ecosystem vulnerabilities impact populations, understandable without the passage."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question asks about methods developed for social-ecological vulnerability assessment, which is clear on its own."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question about the importance of local adaptation of management interventions is clear without the passage."
+   }
+  ]
+ },
+ "08_SROCC_Ch04_FINAL_p81_c1": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and can be asked independently without reference to the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is clear and self-contained, not requiring the passage for understanding."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question is specific but clear and can be asked without the passage."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question is clear and does not rely on the passage context."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question is clear and can be understood without the passage."
+   }
+  ]
+ },
+ "08_SROCC_Ch04_FINAL_p4_c0": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question clearly asks for projected sea-level rise by 2100 under different RCP scenarios, which is a common climate science query and does not require the passage context."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question asks how RCP emission scenarios affect sea-level rise, which is a general question understandable without the passage."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question about Antarctica's contribution to sea-level rise by 2100 is clear and specific, and can be asked independently."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question about the rate of sea-level rise under RCP8.5 is clear and does not depend on the passage."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question about challenges posed by high rates of sea-level rise for adaptation measures is clear and general."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_SPM_p31_c1": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and does not rely on the passage for context."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is clear and can be understood without the passage."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question is clear and self-contained."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question is clear and does not depend on the passage."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question is clear and can be asked independently."
+   }
+  ]
+ },
+ "08_SROCC_Ch04_FINAL_p14_c1": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and can be asked without reference to the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is specific but clear and does not require the passage to understand."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question is general and understandable without the passage."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question is clear and can be asked independently."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question is clear and does not rely on the passage."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_Chapter09_p79_c2": {
+  "chunk_type": "table_or_figure",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question asks for a general fact about observed global mean sea level change, which can be understood without referencing the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question asks about the Greenland Ice Sheet's contribution to sea-level rise, which is a clear and specific fact that can be asked independently."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question asks about the rate of sea-level rise from the Antarctic Ice Sheet, a clear and specific fact."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question asks about the trend in land-water storage affecting sea levels, which is a clear and standalone question."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question asks about total observed contributions to sea-level rise, which is a clear and standalone fact."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_SPM_p13_c0": {
+  "chunk_type": "table_or_figure",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question asks for the five illustrative scenarios mentioned in the report, which can be asked independently of the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question about which gas emissions are primarily responsible for future warming is clear and can be asked without reference to the passage."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The role of non-CO\u2082 greenhouse gases in warming is a general question that does not require the passage context."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question about how CO\u2082 emissions are projected to change from 2015 to 2100 is clear and can be asked independently."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question about factors contributing to the cooling effect in climate change is clear and can be asked without the passage."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_SPM_p12_c2": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and does not require the passage to understand."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is specific but clear on its own about improvements in CMIP6 models."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question asks about observed accuracy of CMIP6 simulations, which is clear without the passage."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question clearly asks about differences between CMIP6 and CMIP5 climate sensitivity."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question asks about new aspects assessed in the report, which is clear on its own."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_Chapter09_p4_c1": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question clearly asks for a specific projection of ocean surface temperature increase under a named scenario by a specific year, which can be understood without the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question asks for a time reference for when ocean heat content began increasing, which is a clear factual question."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question asks for a specific quantitative increase in ocean heat content over a defined period, which is clear and self-contained."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question asks about the likelihood of a stated percentage of ocean surface warming over the 21st century, which is clear and does not rely on the passage."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question asks when deep-ocean warming will become scenario-dependent, which is a clear and specific question."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_Chapter09_p34_c0": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and does not rely on the passage for context."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is general and understandable without the passage."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question is specific but clear and can be asked independently."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question is clear and does not require the passage for understanding."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question is specific but self-contained and understandable without the passage."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_Chapter09_p37_c1": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and does not require the passage to understand."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is clear and self-contained."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question is clear and does not rely on the passage."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question is clear and can be asked independently."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question is general and understandable without the passage."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_Chapter09_p100_c0": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and can be asked without reference to the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is specific and clear on its own."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question is clear and does not rely on the passage."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question is clear and understandable without the passage."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question is clear and can be asked independently."
+   }
+  ]
+ },
+ "08_SROCC_Ch04_FINAL_p16_c3": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question asks for a specific starting year for sea level reconstructions, which is a clear factual query."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question asks how uncertainty is derived, which is a general method question and clear on its own."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question asks which studies contribute to land water storage estimates, which is a clear factual question."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question asks when ice discharge contribution is zero, a clear factual question."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question asks how uncertainties from different climate models are treated, which is clear and self-contained."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_SPM_p11_c4": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and does not require the passage to understand."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is clear and self-contained."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question is clear and can be asked independently."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question is general and does not depend on the passage."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question is clear and self-contained."
+   }
+  ]
+ },
+ "08_SROCC_Ch04_FINAL_p8_c0": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and does not require reference to the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question specifies the year and scenario, making it clear and self-contained."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question is general and clear about factors contributing to risks."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question asks for coastal hazards associated with rising sea levels, which is clear."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question asks what is needed to reduce risks, which is clear and self-contained."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_Chapter09_p30_c0": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and can be asked independently about model improvements."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is specific about SROCC's statement on ACC transport and wind sensitivity and can be asked without the passage."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question asks about evidence of ACC migration recently and is clear on its own."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question about the impact of increased wind stress on ACC transport is clear and standalone."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question about factors influencing the Southern Hemisphere westerly wind jet strength is clear and can be asked independently."
+   }
+  ]
+ },
+ "08_SROCC_Ch04_FINAL_p42_c5": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and does not rely on the passage; it asks about projected sea level rise from Greenland and Antarctica under various emission scenarios."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is clear and self-contained, asking about the effect of 2\u00baC warming on threshold crossing likelihood."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question is clear and specific about the maximum rate of global mean sea level rise projected."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question is clear and asks which scenario leads to complete loss of the Antarctic Ice Sheet."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question is clear and asks about the time frame discussed for ice sheet evolution."
+   }
+  ]
+ },
+ "08_SROCC_Ch04_FINAL_p26_c3": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is general and clear without needing the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is specific but can be understood without the passage."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question is clear and does not rely on the passage."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question is specific but can be asked independently."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question is clear and does not require the passage."
+   }
+  ]
+ },
+ "08_SROCC_Ch04_FINAL_p40_c1": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and does not require the passage to understand."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is specific about models used for wind-wave projections and is clear on its own."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question asks about regions vulnerable to wave action and is understandable without the passage."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question about trends in significant wave heights is clear and self-contained."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question about sea ice retreat influence on wave action in the Arctic Ocean is clear and does not rely on the passage."
+   }
+  ]
+ },
+ "08_SROCC_Ch04_FINAL_p88_c2": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is general and clear without needing the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is clear and can be asked independently."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question is specific but does not rely on the passage wording."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question is clear and understandable on its own."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question is general and does not require the passage context."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_Chapter09_p78_c4": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question clearly asks about the periods covered by satellite era data, which is a general fact."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question asks what has improved data quality since 2006, which is clear and does not rely on the passage."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question asks about the primary driver of sea level rise acceleration, which is a clear, standalone question."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question asks for a specific percentage of GMSL change due to ice sheets from 2006 to 2018, which is clear and standalone."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question asks which contributor was largest to GMSL rise during 2006\u20132018, which is clear and standalone."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_Chapter09_p34_c2": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and can be asked without reference to the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is clear and can be asked independently."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question is specific and does not require the passage to be understood."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question is clear and self-contained."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question is clear and can be asked without the passage."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_Chapter09_p85_c2": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question asks for a specific fact about 20th-century global mean sea level rise, which can be understood without referring to the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question asks which regions showed significant changes in relative sea level trends, which is clear and can be asked independently."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question compares 20th-century sea level rise to the past 3000 years, which is a clear and self-contained inquiry."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question asks about the confidence level of 19th-century sea level rise in the North Atlantic, which is specific but clear on its own."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question asks about time frames used for future sea level projections, which is a clear and standalone question."
+   }
+  ]
+ },
+ "08_SROCC_Ch04_FINAL_p14_c0": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question asks for a specific numeric range of global mean sea level variation over the last 2400 years, which can be understood without reference to the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question asks about the change in rate of global mean sea level over the last two centuries, which is clear and does not require the passage."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question asks about methods improving understanding of sea level changes since 1992, which is clear and self-contained."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question asks about technological advancements aiding monitoring of land ice loss, which is clear and self-contained."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question asks for a comparison between recent sea level measurements and earlier AR5 assessments, which can be understood without the passage."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_Chapter09_p47_c4": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and can be understood without the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is clear and self-contained."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question is clear and does not rely on the passage."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question is clear and understandable on its own."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question is clear and does not require the passage for context."
+   }
+  ]
+ },
+ "08_SROCC_Ch04_FINAL_p63_c2": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and specific about elevation thresholds in South Tarawa."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is general and can be asked without reference to the passage."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question is clear and general about factors affecting habitability."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question is specific but clear about locations of coastal erosion concern."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question is clear about salinisation effects in different locations."
+   }
+  ]
+ },
+ "08_SROCC_Ch04_FINAL_p76_c3": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and does not rely on the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is clear and self-contained."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question is clear and does not require the passage."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question is clear and self-explanatory."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question is clear and understandable without the passage."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_SPM_p4_c3": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and does not rely on the passage wording."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is clear and can be asked independently."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question is specific and clear without needing the passage."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question is clear and self-contained."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question is clear and does not depend on the passage."
+   }
+  ]
+ },
+ "08_SROCC_Ch04_FINAL_p53_c0": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and can be asked independently without needing the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is general and does not rely on the passage context."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question defines a concept and asks about its impact, which can be asked independently."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question is clear and can be understood without the passage."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question is general and does not depend on the passage."
+   }
+  ]
+ },
+ "08_SROCC_Ch04_FINAL_p62_c4": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and does not require the passage to understand."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is general and understandable without the passage."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question is specific but clear on its own."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question is general and can be asked independently."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question is clear and does not rely on the passage."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_Chapter09_p22_c0": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and can be asked independently of the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "Although 'thermosteric sea level' is a technical term, the question is clear and self-contained."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question is general and does not rely on the passage context."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question is clear and can be asked without reference to the passage."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question is general and does not depend on the passage."
+   }
+  ]
+ },
+ "08_SROCC_Ch04_FINAL_p38_c0": {
+  "chunk_type": "table_or_figure",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question asks for locations used in the analysis, which can be understood without the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question about how return periods change over time is general and can be asked independently."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The amplification factor concept can be asked about independently of the passage."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "Projected conditions by 2100 can be asked as a standalone question."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The effect of RCP scenarios on extreme sea level events is a general question."
+   }
+  ]
+ },
+ "08_SROCC_Ch04_FINAL_p87_c3": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question asks generally about areas implementing spatial planning for sea-level rise, which can be understood without the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question asks for reasons why limiting future development in high-risk areas is preferred, which is a general concept."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question asks for a definition or explanation of proactive managed retreat, which can be asked independently."
+   },
+   {
+    "n": 4,
+    "standalone": false,
+    "reason": "The question specifically references Hurricane Sandy's influence on managed retreat in Staten Island, which requires the passage context."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question asks about lessons learned from coastal disaster responses, which can be asked generally."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_Chapter09_p60_c2": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question asks for a specific value (likely sea-level rise under RCP2.6 by 2100) that can be understood without referring to the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is general about the relationship between dynamic losses and ice-sheet modeling, which can be asked independently."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question asks about improvements made in new ice-sheet modeling studies, which can be asked without the passage."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question about how SMB changes affect dynamic losses in projections is clear and can be asked independently."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question about contributions of ISMIP6 and LARMIP-2 to sea-level rise estimates is clear and standalone."
+   }
+  ]
+ },
+ "08_SROCC_Ch04_FINAL_p82_c4": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and does not require the passage to understand."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is clear and self-contained."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question is clear and can be asked independently."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question is clear and does not rely on the passage."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question is clear and specific without needing the passage."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_Chapter09_p20_c2": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and can be asked without reference to the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is general and does not rely on the passage context."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question is about factors influencing ocean heat and carbon storage, which can be asked independently."
+   },
+   {
+    "n": 4,
+    "standalone": false,
+    "reason": "The question refers specifically to 'medium confidence' in the passage context, which is unclear without it."
+   },
+   {
+    "n": 5,
+    "standalone": false,
+    "reason": "The question refers to 'temperature profiles in the ocean' which are shown in Figure 9.7 in the passage, so it depends on the passage."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_Chapter09_p33_c2": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and does not rely on the passage for context."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is specific and understandable without the passage."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question clearly asks about challenges in climate models related to Bering Strait transport."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question is clear and does not depend on the passage."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question is general and understandable without the passage."
+   }
+  ]
+ },
+ "08_SROCC_Ch04_FINAL_p53_c4": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and specific about leadership systems managing resources in Pacific communities without needing the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question clearly asks how traditional practices aid food and water security, understandable without the passage."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question is specific about the role of traditional food preservation in resource management and can be asked independently."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question about indigenous knowledge supporting survival in challenging environments is clear and standalone."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question about challenges climate change poses to traditional knowledge systems is general and clear on its own."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_Chapter09_p59_c3": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question asks about confidence level in simulating marine ice-sheet instability, which is a general concept understandable without the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question asks about evidence suggesting past rapid retreat of Antarctic ice sheets, which is a clear, general question."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question asks about retreat rates on the Larsen continental shelf during deglaciation, which is specific but clear and can be asked independently."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question asks about expected impact of ice-sheet interactions with the solid Earth on sea level rise, a clear and general question."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question asks about recent modeling of Ross Embayment's deglaciation, which is specific but can be asked independently."
+   }
+  ]
+ },
+ "08_SROCC_Ch04_FINAL_p89_c2": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and can be understood without the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is general and does not rely on the passage."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question is clear and does not reference the passage explicitly."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question is general and understandable without the passage."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question is clear and does not depend on the passage."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_Chapter09_p4_c0": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question clearly asks about time periods analyzed for ocean temperature changes, which can be understood without the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question asks for the amount of ocean surface temperature increase since 1980, which is clear and specific on its own."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question asks about projected temperature increases by 2100, which is clear without needing the passage."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question asks which regions have experienced fastest surface warming since the 1950s, which is clear and self-contained."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question asks how the report expresses uncertainty, which is clear and does not require the passage."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_Chapter09_p69_c2": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and specific about estimated sea level rise contribution from glaciers by 2100, which can be answered without needing the passage explicitly."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question asks which regions will lose the most glacier mass by 2100, which is clear and can be answered independently."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question about how glacier mass loss varies between scenarios is clear and does not require the passage explicitly."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question about the significant source of sea level rise among glaciers is clear and can be answered independently."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question about which RCP scenarios are mentioned is clear and can be answered without the passage."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_Chapter09_p5_c0": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question clearly asks about expected changes in a specific ocean current and can be understood without the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question asks for a projected timing of an event and is clear on its own."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question asks about the relationship between Arctic sea ice loss and global temperature increases, which is clear without the passage."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question asks about factors contributing to variability in Antarctic sea ice trends and is understandable without the passage."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question asks about confidence levels regarding future Antarctic sea ice predictions and is clear on its own."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_Chapter09_p64_c0": {
+  "chunk_type": "table_or_figure",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question asks about the time period covered by the data, which can be understood without needing the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question about which regions are included is clear and can be asked independently."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question about methods used to calculate mass change rates is clear and does not rely on the passage."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question about authorship of referenced studies is clear and can be asked without the passage."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question about the significance of GRACE data is clear and can be asked independently."
+   }
+  ]
+ },
+ "08_SROCC_Ch04_FINAL_p72_c0": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and does not rely on the passage for context."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is specific and clear without needing the passage."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question is clear and self-contained."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question is clear and does not depend on the passage."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question is clear and understandable on its own."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_Chapter09_p61_c1": {
+  "chunk_type": "table_or_figure",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question asks generally about projected sea level contribution by 2100, which can be answered without direct reference to the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is about the impact of sub-shelf melt sensitivity on sea level rise estimates, which is a general concept and can be asked independently."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question asks about median contributions under different RCPs, which is a general topic that can be asked without the passage."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question about the estimated historical dynamic response omitted from ISMIP6 simulations is specific but can be asked independently."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question about which studies contributed to the estimates is general and can be asked without the passage."
+   }
+  ]
+ },
+ "08_SROCC_Ch04_FINAL_p17_c1": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and specific about the global ocean mass increase over a defined period."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question asks about the duration of GRACE missions' observations, which is a clear factual query."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question asks for factors contributing to uncertainty in ocean mass estimates, which is clear and self-contained."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question asks about recent findings confirming glacier mass loss globally, which is clear without needing the passage."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question asks about methods used to update glacier mass loss estimates, which is clear and self-contained."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_Chapter09_p44_c1": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and can be asked independently about observed mass changes of the Greenland Ice Sheet."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is clear and asks about variation in mass change rates over decades, which is understandable without the passage."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question clearly asks which platforms contributed to observations, which can be asked independently."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question about timing of significant mass loss is clear and can be asked without the passage."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question about the general trend in extent is clear and can be asked independently."
+   }
+  ]
+ },
+ "08_SROCC_Ch04_FINAL_p63_c0": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and can be understood without the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question asks about historical events impacting coastal megacities, which is clear on its own."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question about how high density affects coastal vulnerability is clear and self-contained."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question about the role of natural ecosystems in coastal protection is clear without needing the passage."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question about barriers to adaptation measures in coastal cities is clear and does not rely on the passage."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_SPM_p17_c1": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question asks about global warming levels, which is a general concept and can be understood without the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question asks how soil moisture change is measured, which is a clear and general question."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question asks about the significance of soil moisture reduction, which can be understood without the passage."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question asks about models used to project climate changes, which is a general question."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question asks where maps can be found, which is specific but can be asked independently."
+   }
+  ]
+ },
+ "08_SROCC_Ch04_FINAL_p46_c2": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and does not require the passage to understand."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is specific and understandable without the passage."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question is clear and can be asked independently."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question is general and does not rely on the passage."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question is specific but clear on its own."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_Chapter09_p87_c3": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question asks about a specific time frame and is clear without needing the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question asks generally about models used to project sea level changes and is clear on its own."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question asks about factors considered in a specific solver and is clear without the passage."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question asks about the effect of glacial isostatic adjustment on sea level projections and is clear on its own."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question asks about an estimated overlap in contributions and is clear without the passage."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_Chapter09_p110_c3": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and specific about the impact of AMOC slowing on North American sea levels without referring to the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question clearly asks how the atmosphere responds to a slowing AMOC and does not rely on the passage."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question is specific about weather changes in Europe due to AMOC slowdown and is understandable without the passage."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question asks about the influence of Antarctic ice melting on ocean currents and is clear on its own."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question asks about regional weather patterns altered by changes in the Southern Ocean and is clear without the passage."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_Chapter09_p13_c0": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and specific about regions warming faster than the global average since 1950."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is clear and asks about the effect of upwelling on near shore warming, which can be understood without the passage."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question asks about factors contributing to SST biases in climate models, which is a general and clear question."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question asks about satellite evidence contradicting SROCC findings, which is specific but can be understood without the passage."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question is clear about which ocean regions have cooled or warmed slowly."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_Chapter09_p69_c0": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and specific about timing of glacier disequilibrium disappearance."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question asks for predicted glacier mass loss by 2100, which is a clear, standalone query."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question specifies glacier mass loss under RCP2.6, which is clear and self-contained."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question about main source of uncertainty in glacier projections is clear and does not rely on the passage."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question about glacier disappearance regardless of emissions scenarios is clear and standalone."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_SPM_p29_c0": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question asks for a specific factual value (total CO2 emitted 1850-2019) that can be understood without the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question compares AR6 and AR5 carbon budgets for 1.5\u00b0C, which is clear and specific without needing the passage."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question about factors influencing CDR effects is general and understandable without the passage."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question about the time frame of remaining carbon budgets is clear and can be asked independently."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question about what the 1.07\u00b0C warming refers to is clear and self-contained."
+   }
+  ]
+ },
+ "08_SROCC_Ch04_FINAL_p5_c2": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and can be asked independently without reference to the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is clear and self-contained, understandable without the passage."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question is clear and can be asked independently."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question is clear and does not require the passage to be understood."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question is clear and self-contained."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_Chapter09_p50_c3": {
+  "chunk_type": "table_or_figure",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and can be asked without reference to the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is clear and can be asked independently."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question asks for a definition that is general knowledge and does not depend on the passage."
+   },
+   {
+    "n": 4,
+    "standalone": false,
+    "reason": "The question refers specifically to 'historical dynamic responses' mentioned in the passage, making it dependent on the passage context."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question can be asked independently about how multi-model contributions vary between SSP scenarios."
+   }
+  ]
+ },
+ "08_SROCC_Ch04_FINAL_p68_c0": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and does not rely on the passage wording."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is clear and can be asked independently."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question is clear and does not require passage context."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question is clear and self-contained."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question is clear and does not depend on the passage."
+   }
+  ]
+ },
+ "08_SROCC_Ch04_FINAL_p22_c2": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and can be asked without reference to the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is specific and understandable without needing the passage."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question is clear and does not rely on the passage."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question is specific and can be asked independently."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question asks about methods used, which is clear without the passage."
+   }
+  ]
+ },
+ "08_SROCC_Ch04_FINAL_p20_c1": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and can be asked without reference to the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is clear and does not require the passage to be understood."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question is clear and can be asked independently."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question is specific but clear and does not rely on the passage."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question is clear and can be asked without the passage."
+   }
+  ]
+ },
+ "08_SROCC_Ch04_FINAL_p75_c0": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and does not require reference to the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is clear and self-contained."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question is clear and does not depend on the passage."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question is clear and self-contained."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question is clear and does not require the passage."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_Chapter09_p65_c1": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question asks generally about regions with extended glacier mass change time series and does not rely on the passage wording."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question about the time frame for glacier mass change estimates is clear and can be asked independently."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question about accuracy of glacier mass change estimates is clear and does not depend on the passage."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question about glacier mass loss rate from 1971 to 2019 is specific but clear and can be asked independently."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question about percentage of glacier mass lost between 2006 and 2019 is clear and standalone."
+   }
+  ]
+ },
+ "08_SROCC_Ch04_FINAL_p11_c2": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and can be asked independently without reference to the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is clear and self-contained, asking about the effect of ocean temperature on sea-level rise."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question is specific and clear, asking for a percentage related to climate system energy storage."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question is clear and can be asked independently about the relationship between thermal expansion and climate sensitivity."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question is clear and self-contained, asking about factors influencing regional sea-level changes."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_Chapter09_p28_c1": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and specific about the depth range of AMOC weakening."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question asks about AMOC changes since the 1940s, which is a clear, standalone inquiry."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question asks about possible causes of the AMOC shift between 2007 and 2011, which can be understood without the passage."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question about future projections of AMOC decline is clear and does not rely on the passage."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question about emissions scenarios and AMOC stabilization is clear and standalone."
+   }
+  ]
+ },
+ "08_SROCC_Ch04_FINAL_p40_c4": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and does not require the passage to understand."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is clear and self-contained."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question is clear and does not rely on the passage."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question is clear and understandable without the passage."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question is clear and does not depend on the passage."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_SPM_p26_c0": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question asks for a definition that can be understood without the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question asks for a number of types identified, which is clear without the passage."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question asks about the meaning of a color in a graph, which is clear and specific."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question asks about the time period for projected changes, which is clear on its own."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question asks which regions are relevant for specific phenomena, which is clear without the passage."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_SPM_p18_c0": {
+  "chunk_type": "table_or_figure",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is general and clear without needing the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question asks for a definition that can be found independently."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question is clear and specific about the reference period."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question is clear about frequency changes with temperature."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question is clear about the impact of global warming on droughts."
+   }
+  ]
+ },
+ "08_SROCC_Ch04_FINAL_p29_c1": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and can be asked independently without reference to the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is specific about PISM and its simulation approach, which can be asked independently."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question about emission scenarios used in a specific study is clear and can be asked without the passage."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question about the impact of meltwater input on GMSL estimates is clear and self-contained."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question about why the climate model is considered simplistic is clear and can be asked independently."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_Chapter09_p35_c5": {
+  "chunk_type": "table_or_figure",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question asks for an estimated range for global mean total sea level rise, which can be understood without reference to the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question asks about the model used to assess sea level rise data, which is a clear and self-contained question."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question about confidence intervals for sea level rise estimates is clear and does not require the passage to be understood."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question about the relationship between ocean heat content and sea level rise is general and can be asked independently."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question about sections of the report containing detailed methodologies is clear and can be asked without the passage."
+   }
+  ]
+ },
+ "08_SROCC_Ch04_FINAL_p56_c1": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and can be understood without the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is clear and does not rely on the passage."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question is specific but clear and understandable without the passage."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question is clear and can be asked independently."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question is general and does not depend on the passage."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_Chapter09_p49_c5": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and specific about projected sea level rise under RCP2.6, which can be answered without the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question clearly asks about sea level rise under RCP8.5 and can be understood independently."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question asks generally about factors contributing to uncertainty in sea level projections, which is clear without the passage."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question asks about the percentage of uncertainty attributed to ice-sheet modeling, which is clear and specific."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question asks what the SROCC suggests about assumptions in climate modeling; it is clear and does not rely on the passage."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_SPM_p29_c1": {
+  "chunk_type": "table_or_figure",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question asks for the definition of global warming in this context, which can be understood without the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question asks for a specific historical CO2 emission value, which can be asked independently."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question about likelihood of limiting warming to temperature levels is clear and can be asked without the passage."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question about how variations in non-CO2 emissions affect carbon budgets is clear on its own."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question about the time period covered by the data is clear and can be asked independently."
+   }
+  ]
+ },
+ "08_SROCC_Ch04_FINAL_p86_c2": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and can be asked without reference to the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is specific but does not require the passage to be understood."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question is clear and self-contained."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question is specific and can be asked independently."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question is clear and does not rely on the passage."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_Chapter09_p5_c4": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and specific about glacier mass loss from 1993 to 2019."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question clearly asks about the timing of highest glacier mass loss on record."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question is clear about glacier behavior if global temperatures stabilize."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question asks about confidence level regarding future glacier mass loss, which is clear."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question asks about consistency of glacier mass loss across regions with long-term observations, which is clear."
+   }
+  ]
+ },
+ "08_SROCC_Ch04_FINAL_p79_c2": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and can be understood without the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is clear and self-contained."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question is clear and does not rely on the passage."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question is clear and can be asked independently."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question is clear and understandable without the passage."
+   }
+  ]
+ },
+ "08_SROCC_Ch04_FINAL_p80_c4": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and does not require the passage to understand."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is general and can be asked without reference to the passage."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question is clear and self-contained."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question is specific but can be asked independently to identify cities related to planning and inequalities."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question is general and does not rely on the passage for context."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_Chapter09_p86_c1": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and can be asked independently of the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is clear and does not require reference to the passage."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question is clear and self-contained."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question is clear and can be understood without the passage."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question is clear and specific enough to be asked independently."
+   }
+  ]
+ },
+ "08_SROCC_Ch04_FINAL_p23_c3": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and specific about glacier mass loss since 1990 and human activities, and can be understood without the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question broadly asks about the impact of anthropogenic forcing on global mean sea level change, which is clear and understandable without the passage."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question asks about the confidence level regarding links between GIS mass loss and climate change, which is clear and self-contained."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question asks about factors contributing to anthropogenic sea level change, which is clear and does not rely on the passage."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question asks about evidence of sea level trends affected by natural variability, which is clear and self-contained."
+   }
+  ]
+ },
+ "08_SROCC_Ch04_FINAL_p69_c0": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and does not rely on the passage for context."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is clear and self-contained."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question is general and understandable without the passage."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question is clear and does not depend on the passage."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question is clear and self-explanatory."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_Chapter09_p65_c4": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question clearly asks about regions with increased glacier mass loss in a specific time frame, which can be answered without needing the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question specifies a region and time periods for mass loss increase, making it clear and answerable independently."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question asks for a percentage of glacier mass lost in Iceland since a certain date, which is clear and self-contained."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question asks about glacier trends in Svalbard since the 1960s, which is clear and does not rely on the passage."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question asks which glaciers in Norway have retreated since 2000, which is clear and self-contained."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_Chapter09_p22_c3": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question asks about projected sea-level rise values for different SSP scenarios, which is clear and does not require the passage to understand."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question about how ocean heat content changes between two time periods is clear and self-contained."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question asks when scenario-dependent OHC patterns begin according to CMIP6 models, which is clear without needing the passage."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question about influences on near-term ocean heat distribution patterns is clear and can be asked independently."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question about expected changes in Southern Hemisphere westerlies in future scenarios is clear and standalone."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_Chapter09_p66_c4": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question asks about a historical event contributing to cooling in Baffin Bay, which is clear and specific without needing the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question about glacier changes in southwest Greenland between 8.6 and 1.4 ka is clear and specific on its own."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question about factors influencing glaciers on the Antarctic Peninsula during the Holocene is clear and self-contained."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question about the main cause of glacier retreat since the 1990s is clear and does not rely on the passage."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question about how light-absorbing particles affect glacier mass balance is clear and understandable without the passage."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_Chapter09_p63_c1": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question asks about a temperature threshold indicating WAIS instability, which is a clear and specific scientific query understandable without the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question asks about sea-level equivalent mass loss under a warming scenario, which is a clear and specific scientific query understandable without the passage."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question asks about factors influencing ice loss rate from WAIS, which is a clear and specific scientific query understandable without the passage."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question asks whether complete disintegration is expected at 2\u00b0C warming, which is a clear and specific scientific query understandable without the passage."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question asks about confidence levels regarding multi-century losses under warming scenarios, which is a clear and specific scientific query understandable without the passage."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_Chapter09_p32_c0": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and can be asked without reference to the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is specific and clear about the Beaufort gyre changes over a time period."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question clearly asks about the trend in the Alaska Gyre over a defined period."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question compares two types of models and is clear without needing the passage."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question asks about improvements from higher resolution in climate models and is clear."
+   }
+  ]
+ },
+ "08_SROCC_Ch04_FINAL_p30_c5": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question asks generally about two types of subgrid parameterisations for sub-ice melt, which can be understood without the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question asks who challenged the more sensitive parameterisation, which is clear and does not require the passage."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question asks what is assumed about the studies by Golledge et al., which is clear and self-contained."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question asks about the type of distribution used for assessing uncertainty, which is clear on its own."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question asks what Levermann et al. (2014) provides regarding oceanic temperatures, which is clear without the passage."
+   }
+  ]
+ },
+ "IPCC_AR6_WGI_Chapter09_p44_c4": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and specific about the largest annual mass loss recorded for the Greenland Ice Sheet."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question asks about the change in mass loss rate over a defined period, which is clear without needing the passage."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question asks which factor has begun to dominate mass loss, which is clear and understandable on its own."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question about discharge rates change over a specific period is clear and does not require the passage."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question about average mass loss rate for a specific period is clear and self-contained."
+   }
+  ]
+ },
+ "08_SROCC_Ch04_FINAL_p84_c0": {
+  "chunk_type": "table_or_figure",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question asks about the significance of RCP2.6 and RCP8.5 in sea level projections, which is a general concept that can be understood without the passage."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question asks when scenario divergence occurs for extreme sea levels, which can be answered generally without needing the passage."
+   },
+   {
+    "n": 3,
+    "standalone": false,
+    "reason": "The question asks how the year of divergence is defined in the projections, which relies on specific methodology described only in the passage."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question asks which locations illustrate variability in sea level rise, which can be answered independently as these are known locations."
+   },
+   {
+    "n": 5,
+    "standalone": false,
+    "reason": "The question asks what the 5\u201395% range indicates about future sea levels, which depends on the specific context and explanation given in the passage."
+   }
+  ]
+ },
+ "08_SROCC_Ch04_FINAL_p34_c3": {
+  "chunk_type": "prose",
+  "questions": [
+   {
+    "n": 1,
+    "standalone": true,
+    "reason": "The question is clear and does not rely on the passage for context."
+   },
+   {
+    "n": 2,
+    "standalone": true,
+    "reason": "The question is clear and can be asked independently of the passage."
+   },
+   {
+    "n": 3,
+    "standalone": true,
+    "reason": "The question is clear and does not depend on the passage."
+   },
+   {
+    "n": 4,
+    "standalone": true,
+    "reason": "The question is clear and self-contained."
+   },
+   {
+    "n": 5,
+    "standalone": true,
+    "reason": "The question is general and does not require the passage for understanding."
+   }
+  ]
+ }
+}

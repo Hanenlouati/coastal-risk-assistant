@@ -1,0 +1,69 @@
+{
+  "v1_keyword_title_boost": {
+    "hit_rate": 0.586,
+    "mrr": 0.402,
+    "overlap_hit_rate": 0.666,
+    "overlap_mrr": 0.507,
+    "page_hit_rate": 0.684,
+    "n_questions": 500,
+    "k": 5
+  },
+  "v1_keyword": {
+    "hit_rate": 0.63,
+    "mrr": 0.428,
+    "overlap_hit_rate": 0.708,
+    "overlap_mrr": 0.534,
+    "page_hit_rate": 0.728,
+    "n_questions": 500,
+    "k": 5
+  },
+  "v2_vector": {
+    "hit_rate": 0.584,
+    "mrr": 0.403,
+    "overlap_hit_rate": 0.688,
+    "overlap_mrr": 0.536,
+    "page_hit_rate": 0.708,
+    "n_questions": 500,
+    "k": 5
+  },
+  "v2_vector_qdrant_hnsw": {
+    "hit_rate": 0.584,
+    "mrr": 0.403,
+    "overlap_hit_rate": 0.69,
+    "overlap_mrr": 0.537,
+    "page_hit_rate": 0.708,
+    "n_questions": 500,
+    "k": 5
+  },
+  "v3_hybrid_rrf": {
+    "hit_rate": 0.648,
+    "mrr": 0.459,
+    "overlap_hit_rate": 0.736,
+    "overlap_mrr": 0.576,
+    "page_hit_rate": 0.752,
+    "n_questions": 500,
+    "k": 5
+  },
+  "v3_hybrid_rrf_qdrant": {
+    "hit_rate": 0.648,
+    "mrr": 0.459,
+    "overlap_hit_rate": 0.736,
+    "overlap_mrr": 0.576,
+    "page_hit_rate": 0.752,
+    "n_questions": 500,
+    "k": 5
+  },
+  "v3_hybrid_rerank": {
+    "hit_rate": 0.608,
+    "mrr": 0.426,
+    "overlap_hit_rate": 0.754,
+    "overlap_mrr": 0.613,
+    "page_hit_rate": 0.768,
+    "n_questions": 500,
+    "k": 5
+  },
+  "qdrant_hnsw_check": {
+    "ms_per_query_batched": 1.15,
+    "identical_top5_vs_exact": 1.0
+  }
+}

@@ -1,0 +1,15 @@
+# secrets
+.env
+
+# environment / caches
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+
+# source PDFs: not redistributed, see data/raw/papers/SOURCES.md and the IPCC website
+data/raw/
+
+# local review notes written by scripts/build_review.py and scripts/show_questions.py
+review/
+data/eval/rerank_cache.json

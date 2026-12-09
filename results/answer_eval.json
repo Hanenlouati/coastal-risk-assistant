@@ -1,0 +1,36 @@
+{
+  "v1_keyword": {
+    "relevant": 0.94,
+    "partly_relevant": 0.04,
+    "non_relevant": 0.02,
+    "faithful": 0.9,
+    "partly_faithful": 0.07,
+    "unfaithful": 0.03,
+    "refusals": 0.05,
+    "n_questions": 100
+  },
+  "v3_hybrid": {
+    "relevant": 0.97,
+    "partly_relevant": 0.01,
+    "non_relevant": 0.02,
+    "faithful": 0.94,
+    "partly_faithful": 0.05,
+    "unfaithful": 0.01,
+    "refusals": 0.03,
+    "n_questions": 100
+  },
+  "v3_hybrid_rerank": {
+    "relevant": 0.99,
+    "partly_relevant": 0.01,
+    "non_relevant": 0.0,
+    "faithful": 0.93,
+    "partly_faithful": 0.07,
+    "unfaithful": 0.0,
+    "refusals": 0.0,
+    "n_questions": 100
+  },
+  "judge": {
+    "model": "gpt-4.1-mini",
+    "version": "judge_v2_gpt-4.1-mini"
+  }
+}

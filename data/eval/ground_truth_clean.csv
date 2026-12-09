@@ -1,0 +1,481 @@
+question,chunk_id,doc,page,source_type
+What are the main uncertainties in future sea level projections?,08_SROCC_Ch04_FINAL_p24_c2,08_SROCC_Ch04_FINAL,24,prose
+How do geodynamic models contribute to understanding sea level changes?,08_SROCC_Ch04_FINAL_p24_c2,08_SROCC_Ch04_FINAL,24,prose
+What factors are considered in hydrodynamical models for flood risk calculations?,08_SROCC_Ch04_FINAL_p24_c2,08_SROCC_Ch04_FINAL,24,prose
+Why is local information important for assessing sea level rise?,08_SROCC_Ch04_FINAL_p24_c2,08_SROCC_Ch04_FINAL,24,prose
+What role do climate models play in sea level projections?,08_SROCC_Ch04_FINAL_p24_c2,08_SROCC_Ch04_FINAL,24,prose
+What are the key advances compared to previous assessments?,IPCC_AR6_WGI_Chapter09_p8_c1,IPCC_AR6_WGI_Chapter09,8,prose
+How have observations of the ocean and cryosphere improved?,IPCC_AR6_WGI_Chapter09_p8_c1,IPCC_AR6_WGI_Chapter09,8,prose
+What is the significance of CMIP6 models in projections?,IPCC_AR6_WGI_Chapter09_p8_c1,IPCC_AR6_WGI_Chapter09,8,prose
+How has ocean stratification assessment changed since SROCC?,IPCC_AR6_WGI_Chapter09_p8_c1,IPCC_AR6_WGI_Chapter09,8,prose
+What new modelling efforts were included in CMIP6?,IPCC_AR6_WGI_Chapter09_p8_c1,IPCC_AR6_WGI_Chapter09,8,prose
+What is the best estimate of equilibrium climate sensitivity?,IPCC_AR6_WGI_SPM_p11_c2,IPCC_AR6_WGI_SPM,11,prose
+How has human-caused radiative forcing changed since 2011?,IPCC_AR6_WGI_SPM_p11_c2,IPCC_AR6_WGI_SPM,11,prose
+What regions are affected by increases in marine heatwaves?,IPCC_AR6_WGI_SPM_p11_c2,IPCC_AR6_WGI_SPM,11,prose
+How much has the radiative forcing increased relative to AR5?,IPCC_AR6_WGI_SPM_p11_c2,IPCC_AR6_WGI_SPM,11,prose
+What factors contribute to the warming of the climate system?,IPCC_AR6_WGI_SPM_p11_c2,IPCC_AR6_WGI_SPM,11,prose
+What factors influence the need for tailored management interventions in coastal areas?,08_SROCC_Ch04_FINAL_p49_c2,08_SROCC_Ch04_FINAL,49,prose
+How are social vulnerability and ecosystem vulnerability related in coastal assessments?,08_SROCC_Ch04_FINAL_p49_c2,08_SROCC_Ch04_FINAL,49,prose
+What types of assessments are being conducted for coastal hazards?,08_SROCC_Ch04_FINAL_p49_c2,08_SROCC_Ch04_FINAL,49,prose
+What classification does Liu et al. provide for hazard interactions?,08_SROCC_Ch04_FINAL_p49_c2,08_SROCC_Ch04_FINAL,49,prose
+How have vulnerability indicators evolved since the AR5 report?,08_SROCC_Ch04_FINAL_p49_c2,08_SROCC_Ch04_FINAL,49,prose
+What factors contribute to increased melt rates in the Greenland Ice Sheet?,IPCC_AR6_WGI_Chapter09_p47_c1,IPCC_AR6_WGI_Chapter09,47,prose
+How do clouds affect surface melt on the Greenland Ice Sheet?,IPCC_AR6_WGI_Chapter09_p47_c1,IPCC_AR6_WGI_Chapter09,47,prose
+What has amplified the melt of the Greenland Ice Sheet since 2000?,IPCC_AR6_WGI_Chapter09_p47_c1,IPCC_AR6_WGI_Chapter09,47,prose
+How does albedo feedback influence Greenland Ice Sheet melt?,IPCC_AR6_WGI_Chapter09_p47_c1,IPCC_AR6_WGI_Chapter09,47,prose
+What role do biologically active impurities play in runoff from the ice sheet?,IPCC_AR6_WGI_Chapter09_p47_c1,IPCC_AR6_WGI_Chapter09,47,prose
+What is the likelihood of a sea ice-free Arctic Ocean at 2°C warming?,IPCC_AR6_WGI_Chapter09_p39_c4,IPCC_AR6_WGI_Chapter09,39,prose
+How does sea ice loss correlate with global mean temperature?,IPCC_AR6_WGI_Chapter09_p39_c4,IPCC_AR6_WGI_Chapter09,39,prose
+What confidence do models have regarding sea ice loss sensitivity?,IPCC_AR6_WGI_Chapter09_p39_c4,IPCC_AR6_WGI_Chapter09,39,prose
+At what warming levels is the Arctic mostly sea ice-free?,IPCC_AR6_WGI_Chapter09_p39_c4,IPCC_AR6_WGI_Chapter09,39,prose
+What do CMIP6 simulations reveal about Arctic sea ice area?,IPCC_AR6_WGI_Chapter09_p39_c4,IPCC_AR6_WGI_Chapter09,39,prose
+What models were used for GMTSL rise projections in previous assessments?,IPCC_AR6_WGI_Chapter09_p35_c0,IPCC_AR6_WGI_Chapter09,35,prose
+How are uncertainties in GMTSL projections derived according to AR5?,IPCC_AR6_WGI_Chapter09_p35_c0,IPCC_AR6_WGI_Chapter09,35,prose
+What is the main method used in this report for GMTSL projections?,IPCC_AR6_WGI_Chapter09_p35_c0,IPCC_AR6_WGI_Chapter09,35,prose
+What is the mean expansion efficiency coefficient for the two-layer emulator?,IPCC_AR6_WGI_Chapter09_p35_c0,IPCC_AR6_WGI_Chapter09,35,prose
+What GMTSL range is projected for the SSP2-4.5 scenario?,IPCC_AR6_WGI_Chapter09_p35_c0,IPCC_AR6_WGI_Chapter09,35,prose
+What has been the rate of summer stratification change since 1970?,IPCC_AR6_WGI_Chapter09_p16_c0,IPCC_AR6_WGI_Chapter09,16,prose
+How does stratification affect mixed-layer depth?,IPCC_AR6_WGI_Chapter09_p16_c0,IPCC_AR6_WGI_Chapter09,16,prose
+Where has the largest deepening of the mixed layer been observed?,IPCC_AR6_WGI_Chapter09_p16_c0,IPCC_AR6_WGI_Chapter09,16,prose
+What is predicted for mixed-layer depth in the 21st century?,IPCC_AR6_WGI_Chapter09_p16_c0,IPCC_AR6_WGI_Chapter09,16,prose
+Is there reliable data on winter mixed-layer trends?,IPCC_AR6_WGI_Chapter09_p16_c0,IPCC_AR6_WGI_Chapter09,16,prose
+What methodologies are used for mapping population distribution in coastal assessments?,08_SROCC_Ch04_FINAL_p48_c1,08_SROCC_Ch04_FINAL,48,prose
+How does population distribution impact risk assessments for coastal areas?,08_SROCC_Ch04_FINAL_p48_c1,08_SROCC_Ch04_FINAL,48,prose
+What factors are considered in future exposure assessments related to sea-level rise?,08_SROCC_Ch04_FINAL_p48_c1,08_SROCC_Ch04_FINAL,48,prose
+How do migration patterns influence future population distribution in coastal regions?,08_SROCC_Ch04_FINAL_p48_c1,08_SROCC_Ch04_FINAL,48,prose
+What is the significance of social heterogeneity in future exposure scenarios?,08_SROCC_Ch04_FINAL_p48_c1,08_SROCC_Ch04_FINAL,48,prose
+What is the predicted range of permafrost volume loss by 2100?,IPCC_AR6_WGI_Chapter09_p6_c0,IPCC_AR6_WGI_Chapter09,6,prose
+How much has permafrost warmed globally since 2007?,IPCC_AR6_WGI_Chapter09_p6_c0,IPCC_AR6_WGI_Chapter09,6,prose
+What trend has been observed in Northern Hemisphere snow cover since 1978?,IPCC_AR6_WGI_Chapter09_p6_c0,IPCC_AR6_WGI_Chapter09,6,prose
+What is the expected decrease in snow cover extent per 1°C increase in temperature?,IPCC_AR6_WGI_Chapter09_p6_c0,IPCC_AR6_WGI_Chapter09,6,prose
+How does permafrost temperature change relate to global warming?,IPCC_AR6_WGI_Chapter09_p6_c0,IPCC_AR6_WGI_Chapter09,6,prose
+What are the projected sea level rises for 2046-2065 and 2100?,08_SROCC_Ch04_FINAL_p32_c1,08_SROCC_Ch04_FINAL,32,table_or_figure
+How does thermal expansion contribute to sea level rise under different scenarios?,08_SROCC_Ch04_FINAL_p32_c1,08_SROCC_Ch04_FINAL,32,table_or_figure
+What is the anticipated contribution of Antarctica to sea level rise by 2100?,08_SROCC_Ch04_FINAL_p32_c1,08_SROCC_Ch04_FINAL,32,table_or_figure
+What is the range of GMSL rise for RCP8.5 by 2100?,08_SROCC_Ch04_FINAL_p32_c1,08_SROCC_Ch04_FINAL,32,table_or_figure
+What rate of sea level rise is expected under RCP4.5 by 2100?,08_SROCC_Ch04_FINAL_p32_c1,08_SROCC_Ch04_FINAL,32,table_or_figure
+How is climate change affecting coastal ecosystems?,08_SROCC_Ch04_FINAL_p49_c1,08_SROCC_Ch04_FINAL,49,prose
+What recent innovations have been made in flood risk assessment?,08_SROCC_Ch04_FINAL_p49_c1,08_SROCC_Ch04_FINAL,49,prose
+How do ecosystem vulnerabilities impact local populations?,08_SROCC_Ch04_FINAL_p49_c1,08_SROCC_Ch04_FINAL,49,prose
+What methods have been developed for social-ecological vulnerability assessment?,08_SROCC_Ch04_FINAL_p49_c1,08_SROCC_Ch04_FINAL,49,prose
+Why is it important to adapt management interventions locally?,08_SROCC_Ch04_FINAL_p49_c1,08_SROCC_Ch04_FINAL,49,prose
+What is the role of public engagement in adaptation processes?,08_SROCC_Ch04_FINAL_p81_c1,08_SROCC_Ch04_FINAL,81,prose
+How does citizen participation affect government roles?,08_SROCC_Ch04_FINAL_p81_c1,08_SROCC_Ch04_FINAL,81,prose
+What benefits does community deliberation provide for understanding SLR?,08_SROCC_Ch04_FINAL_p81_c1,08_SROCC_Ch04_FINAL,81,prose
+Why is meaningful public participation challenging to achieve?,08_SROCC_Ch04_FINAL_p81_c1,08_SROCC_Ch04_FINAL,81,prose
+What factors influence the success of public participation in environmental outcomes?,08_SROCC_Ch04_FINAL_p81_c1,08_SROCC_Ch04_FINAL,81,prose
+What is the projected sea-level rise by 2100 under different RCP scenarios?,08_SROCC_Ch04_FINAL_p4_c0,08_SROCC_Ch04_FINAL,4,prose
+How does the RCP emission scenario affect sea-level rise?,08_SROCC_Ch04_FINAL_p4_c0,08_SROCC_Ch04_FINAL,4,prose
+What could Antarctica's contribution to sea-level rise be by 2100?,08_SROCC_Ch04_FINAL_p4_c0,08_SROCC_Ch04_FINAL,4,prose
+How fast could sea levels rise under RCP8.5?,08_SROCC_Ch04_FINAL_p4_c0,08_SROCC_Ch04_FINAL,4,prose
+What challenges do high rates of sea-level rise pose for adaptation measures?,08_SROCC_Ch04_FINAL_p4_c0,08_SROCC_Ch04_FINAL,4,prose
+How do low GHG emissions affect extreme sea level events?,IPCC_AR6_WGI_SPM_p31_c1,IPCC_AR6_WGI_SPM,31,prose
+What is the impact of high GHG emissions on coastal flooding?,IPCC_AR6_WGI_SPM_p31_c1,IPCC_AR6_WGI_SPM,31,prose
+Which GHG scenario leads to fewer regions exceeding dangerous heat thresholds?,IPCC_AR6_WGI_SPM_p31_c1,IPCC_AR6_WGI_SPM,31,prose
+What are the consequences of intermediate GHG emissions compared to high emissions?,IPCC_AR6_WGI_SPM_p31_c1,IPCC_AR6_WGI_SPM,31,prose
+How does the timing of changes in CIDs differ under various emissions scenarios?,IPCC_AR6_WGI_SPM_p31_c1,IPCC_AR6_WGI_SPM,31,prose
+How has satellite altimetry contributed to understanding sea level changes?,08_SROCC_Ch04_FINAL_p14_c1,08_SROCC_Ch04_FINAL,14,prose
+What has GRACE measured since 2002?,08_SROCC_Ch04_FINAL_p14_c1,08_SROCC_Ch04_FINAL,14,prose
+What advancements have been made in monitoring land ice loss?,08_SROCC_Ch04_FINAL_p14_c1,08_SROCC_Ch04_FINAL,14,prose
+What role do tide gauges play in measuring sea level?,08_SROCC_Ch04_FINAL_p14_c1,08_SROCC_Ch04_FINAL,14,prose
+What limitations exist with tide gauge records?,08_SROCC_Ch04_FINAL_p14_c1,08_SROCC_Ch04_FINAL,14,prose
+What is the observed change in global mean sea level (GMSL)?,IPCC_AR6_WGI_Chapter09_p79_c2,IPCC_AR6_WGI_Chapter09,79,table_or_figure
+How much does the Greenland Ice Sheet contribute to sea-level rise?,IPCC_AR6_WGI_Chapter09_p79_c2,IPCC_AR6_WGI_Chapter09,79,table_or_figure
+What is the rate of sea-level rise from Antarctic Ice Sheet?,IPCC_AR6_WGI_Chapter09_p79_c2,IPCC_AR6_WGI_Chapter09,79,table_or_figure
+What is the trend in land-water storage affecting sea levels?,IPCC_AR6_WGI_Chapter09_p79_c2,IPCC_AR6_WGI_Chapter09,79,table_or_figure
+What are the total observed contributions to sea-level rise?,IPCC_AR6_WGI_Chapter09_p79_c2,IPCC_AR6_WGI_Chapter09,79,table_or_figure
+Which gas emissions are primarily responsible for future warming?,IPCC_AR6_WGI_SPM_p13_c0,IPCC_AR6_WGI_SPM,13,table_or_figure
+What role do non-CO₂ greenhouse gases play in warming?,IPCC_AR6_WGI_SPM_p13_c0,IPCC_AR6_WGI_SPM,13,table_or_figure
+How are CO₂ emissions projected to change from 2015 to 2100?,IPCC_AR6_WGI_SPM_p13_c0,IPCC_AR6_WGI_SPM,13,table_or_figure
+What factors contribute to the cooling effect in climate change?,IPCC_AR6_WGI_SPM_p13_c0,IPCC_AR6_WGI_SPM,13,table_or_figure
+What is the focus of the climate models in the IPCC report?,IPCC_AR6_WGI_SPM_p12_c2,IPCC_AR6_WGI_SPM,12,prose
+How do CMIP6 models improve upon previous models?,IPCC_AR6_WGI_SPM_p12_c2,IPCC_AR6_WGI_SPM,12,prose
+What is the observed accuracy of CMIP6 historical simulations?,IPCC_AR6_WGI_SPM_p12_c2,IPCC_AR6_WGI_SPM,12,prose
+What distinguishes CMIP6 climate sensitivity from CMIP5?,IPCC_AR6_WGI_SPM_p12_c2,IPCC_AR6_WGI_SPM,12,prose
+What new aspects are assessed for the first time in this report?,IPCC_AR6_WGI_SPM_p12_c2,IPCC_AR6_WGI_SPM,12,prose
+What is the projected increase in ocean surface temperature by 2100 under SSP5-8.5?,IPCC_AR6_WGI_Chapter09_p4_c1,IPCC_AR6_WGI_Chapter09,4,prose
+Since when has the ocean heat content been increasing?,IPCC_AR6_WGI_Chapter09_p4_c1,IPCC_AR6_WGI_Chapter09,4,prose
+How much has ocean heat content increased from 1971 to 2018?,IPCC_AR6_WGI_Chapter09_p4_c1,IPCC_AR6_WGI_Chapter09,4,prose
+What is the likelihood of 83% of ocean surface warming over the 21st century?,IPCC_AR6_WGI_Chapter09_p4_c1,IPCC_AR6_WGI_Chapter09,4,prose
+When will deep-ocean warming become scenario-dependent?,IPCC_AR6_WGI_Chapter09_p4_c1,IPCC_AR6_WGI_Chapter09,4,prose
+What factors influence changes in sea level pressure and wind fields in EBUS?,IPCC_AR6_WGI_Chapter09_p34_c0,IPCC_AR6_WGI_Chapter09,34,prose
+How does climate change affect upwelling ecosystems?,IPCC_AR6_WGI_Chapter09_p34_c0,IPCC_AR6_WGI_Chapter09,34,prose
+What is the projected change in upwelling winds for the 21st century?,IPCC_AR6_WGI_Chapter09_p34_c0,IPCC_AR6_WGI_Chapter09,34,prose
+How do coarse-resolution models compare to high-resolution models in upwelling regions?,IPCC_AR6_WGI_Chapter09_p34_c0,IPCC_AR6_WGI_Chapter09,34,prose
+What processes are integrated in estimating oceanic upward transport?,IPCC_AR6_WGI_Chapter09_p34_c0,IPCC_AR6_WGI_Chapter09,34,prose
+What drives changes in sea level in the Southern Ocean?,IPCC_AR6_WGI_Chapter09_p37_c1,IPCC_AR6_WGI_Chapter09,37,prose
+How does the Arctic experience dynamic sea level changes?,IPCC_AR6_WGI_Chapter09_p37_c1,IPCC_AR6_WGI_Chapter09,37,prose
+What causes the Northwest Pacific Dipole's sea level changes?,IPCC_AR6_WGI_Chapter09_p37_c1,IPCC_AR6_WGI_Chapter09,37,prose
+What factors influence the North Atlantic sea level change dipole?,IPCC_AR6_WGI_Chapter09_p37_c1,IPCC_AR6_WGI_Chapter09,37,prose
+How does ocean heat content relate to sea level rise?,IPCC_AR6_WGI_Chapter09_p37_c1,IPCC_AR6_WGI_Chapter09,37,prose
+What are the main factors contributing to observed tidal changes?,IPCC_AR6_WGI_Chapter09_p100_c0,IPCC_AR6_WGI_Chapter09,100,prose
+How much have principal tidal components varied over the century?,IPCC_AR6_WGI_Chapter09_p100_c0,IPCC_AR6_WGI_Chapter09,100,prose
+What is the primary driver of observed tidal changes at tide gauge stations?,IPCC_AR6_WGI_Chapter09_p100_c0,IPCC_AR6_WGI_Chapter09,100,prose
+How have tropical cyclones affected the frequency of extreme sea-level events?,IPCC_AR6_WGI_Chapter09_p100_c0,IPCC_AR6_WGI_Chapter09,100,prose
+What is projected to happen with extreme sea-level events by 2030?,IPCC_AR6_WGI_Chapter09_p100_c0,IPCC_AR6_WGI_Chapter09,100,prose
+How is the uncertainty in sea level estimates derived?,08_SROCC_Ch04_FINAL_p16_c3,08_SROCC_Ch04_FINAL,16,prose
+Which studies contribute to the estimates of land water storage?,08_SROCC_Ch04_FINAL_p16_c3,08_SROCC_Ch04_FINAL,16,prose
+When is the ice discharge contribution considered to be zero?,08_SROCC_Ch04_FINAL_p16_c3,08_SROCC_Ch04_FINAL,16,prose
+How are the uncertainties from different climate models treated in the calculations?,08_SROCC_Ch04_FINAL_p16_c3,08_SROCC_Ch04_FINAL,16,prose
+What were the main causes of sea level rise from 2006 to 2018?,IPCC_AR6_WGI_SPM_p11_c4,IPCC_AR6_WGI_SPM,11,prose
+What is the estimated range of equilibrium climate sensitivity?,IPCC_AR6_WGI_SPM_p11_c4,IPCC_AR6_WGI_SPM,11,prose
+How does the equilibrium climate sensitivity range compare to AR5?,IPCC_AR6_WGI_SPM_p11_c4,IPCC_AR6_WGI_SPM,11,prose
+What does a high confidence level indicate in climate assessments?,IPCC_AR6_WGI_SPM_p11_c4,IPCC_AR6_WGI_SPM,11,prose
+What time periods are highlighted for sea level rise contributions?,IPCC_AR6_WGI_SPM_p11_c4,IPCC_AR6_WGI_SPM,11,prose
+How long will sea levels remain elevated after 2100?,08_SROCC_Ch04_FINAL_p8_c0,08_SROCC_Ch04_FINAL,8,prose
+What is the potential sea level rise by 2300 under RCP8.5?,08_SROCC_Ch04_FINAL_p8_c0,08_SROCC_Ch04_FINAL,8,prose
+What factors contribute to increased risks of sea level rise?,08_SROCC_Ch04_FINAL_p8_c0,08_SROCC_Ch04_FINAL,8,prose
+What coastal hazards are associated with rising sea levels?,08_SROCC_Ch04_FINAL_p8_c0,08_SROCC_Ch04_FINAL,8,prose
+What is needed to reduce risks from coastal flooding and erosion?,08_SROCC_Ch04_FINAL_p8_c0,08_SROCC_Ch04_FINAL,8,prose
+How have CMIP6 models improved compared to CMIP5 models?,IPCC_AR6_WGI_Chapter09_p30_c0,IPCC_AR6_WGI_Chapter09,30,prose
+What does the SROCC say about ACC transport sensitivity to wind changes?,IPCC_AR6_WGI_Chapter09_p30_c0,IPCC_AR6_WGI_Chapter09,30,prose
+Is there evidence of a southward migration of the ACC position recently?,IPCC_AR6_WGI_Chapter09_p30_c0,IPCC_AR6_WGI_Chapter09,30,prose
+What is the impact of increased wind stress on ACC transport?,IPCC_AR6_WGI_Chapter09_p30_c0,IPCC_AR6_WGI_Chapter09,30,prose
+What factors influence the strength of the Southern Hemisphere westerly wind jet?,IPCC_AR6_WGI_Chapter09_p30_c0,IPCC_AR6_WGI_Chapter09,30,prose
+What is the projected sea level rise from Greenland and Antarctica under various emission scenarios?,08_SROCC_Ch04_FINAL_p42_c5,08_SROCC_Ch04_FINAL,42,prose
+How does 2ºC warming affect the likelihood of crossing critical thresholds?,08_SROCC_Ch04_FINAL_p42_c5,08_SROCC_Ch04_FINAL,42,prose
+What is the maximum rate of global mean sea level rise projected?,08_SROCC_Ch04_FINAL_p42_c5,08_SROCC_Ch04_FINAL,42,prose
+What scenario leads to the complete loss of the Antarctic Ice Sheet?,08_SROCC_Ch04_FINAL_p42_c5,08_SROCC_Ch04_FINAL,42,prose
+What is contributing to ice loss in polar regions?,08_SROCC_Ch04_FINAL_p26_c3,08_SROCC_Ch04_FINAL,26,prose
+How does sub-ice oceanic melt affect ice shelves?,08_SROCC_Ch04_FINAL_p26_c3,08_SROCC_Ch04_FINAL,26,prose
+What is the significance of bedrock topography under ice sheets?,08_SROCC_Ch04_FINAL_p26_c3,08_SROCC_Ch04_FINAL,26,prose
+How much sea level rise is equivalent to ice above flotation?,08_SROCC_Ch04_FINAL_p26_c3,08_SROCC_Ch04_FINAL,26,prose
+Which regions are highlighted for their subglacial basins?,08_SROCC_Ch04_FINAL_p26_c3,08_SROCC_Ch04_FINAL,26,prose
+How will climate change affect wind patterns and storm characteristics?,08_SROCC_Ch04_FINAL_p40_c1,08_SROCC_Ch04_FINAL,40,prose
+What models are used for wind-wave projections?,08_SROCC_Ch04_FINAL_p40_c1,08_SROCC_Ch04_FINAL,40,prose
+What regions are highlighted for their vulnerability to wave action?,08_SROCC_Ch04_FINAL_p40_c1,08_SROCC_Ch04_FINAL,40,prose
+What trends are projected for significant wave heights in various oceans?,08_SROCC_Ch04_FINAL_p40_c1,08_SROCC_Ch04_FINAL,40,prose
+How does sea ice retreat influence wave action in the Arctic Ocean?,08_SROCC_Ch04_FINAL_p40_c1,08_SROCC_Ch04_FINAL,40,prose
+What is the importance of addressing vulnerability in adaptation planning?,08_SROCC_Ch04_FINAL_p88_c2,08_SROCC_Ch04_FINAL,88,prose
+How can race-aware adaptation planning help communities?,08_SROCC_Ch04_FINAL_p88_c2,08_SROCC_Ch04_FINAL,88,prose
+What role do social workers play in adaptation efforts?,08_SROCC_Ch04_FINAL_p88_c2,08_SROCC_Ch04_FINAL,88,prose
+Why is community capability important for responding to sea-level rise?,08_SROCC_Ch04_FINAL_p88_c2,08_SROCC_Ch04_FINAL,88,prose
+How can adaptation planning promote equity and social justice?,08_SROCC_Ch04_FINAL_p88_c2,08_SROCC_Ch04_FINAL,88,prose
+What periods are covered by the satellite era data?,IPCC_AR6_WGI_Chapter09_p78_c4,IPCC_AR6_WGI_Chapter09,78,prose
+What has improved the data quality since 2006?,IPCC_AR6_WGI_Chapter09_p78_c4,IPCC_AR6_WGI_Chapter09,78,prose
+What primarily drives the acceleration of sea level rise?,IPCC_AR6_WGI_Chapter09_p78_c4,IPCC_AR6_WGI_Chapter09,78,prose
+What percentage of GMSL change is due to ice sheets from 2006 to 2018?,IPCC_AR6_WGI_Chapter09_p78_c4,IPCC_AR6_WGI_Chapter09,78,prose
+Which contributor was the largest to GMSL rise during 2006–2018?,IPCC_AR6_WGI_Chapter09_p78_c4,IPCC_AR6_WGI_Chapter09,78,prose
+How do coastal processes affect climate metrics?,IPCC_AR6_WGI_Chapter09_p34_c2,IPCC_AR6_WGI_Chapter09,34,prose
+What is the confidence level of upwelling wind changes?,IPCC_AR6_WGI_Chapter09_p34_c2,IPCC_AR6_WGI_Chapter09,34,prose
+Why are high-resolution observations important?,IPCC_AR6_WGI_Chapter09_p34_c2,IPCC_AR6_WGI_Chapter09,34,prose
+What introduces uncertainty in large-scale projections?,IPCC_AR6_WGI_Chapter09_p34_c2,IPCC_AR6_WGI_Chapter09,34,prose
+What was the rate of global mean sea level rise in the 20th century?,IPCC_AR6_WGI_Chapter09_p85_c2,IPCC_AR6_WGI_Chapter09,85,prose
+Which regions showed significant changes in relative sea level trends?,IPCC_AR6_WGI_Chapter09_p85_c2,IPCC_AR6_WGI_Chapter09,85,prose
+How does the 20th-century sea level rise compare to the past 3000 years?,IPCC_AR6_WGI_Chapter09_p85_c2,IPCC_AR6_WGI_Chapter09,85,prose
+What is the confidence level of the 19th-century sea level rise in the North Atlantic?,IPCC_AR6_WGI_Chapter09_p85_c2,IPCC_AR6_WGI_Chapter09,85,prose
+What is the range of global mean sea level variation over the last 2400 years?,08_SROCC_Ch04_FINAL_p14_c0,08_SROCC_Ch04_FINAL,14,prose
+How has the rate of global mean sea level changed in the last two centuries?,08_SROCC_Ch04_FINAL_p14_c0,08_SROCC_Ch04_FINAL,14,prose
+What methods have improved our understanding of sea level changes since 1992?,08_SROCC_Ch04_FINAL_p14_c0,08_SROCC_Ch04_FINAL,14,prose
+What technological advancements have aided in monitoring land ice loss?,08_SROCC_Ch04_FINAL_p14_c0,08_SROCC_Ch04_FINAL,14,prose
+How do the recent sea level measurements compare to earlier assessments from AR5?,08_SROCC_Ch04_FINAL_p14_c0,08_SROCC_Ch04_FINAL,14,prose
+What factors contribute to the thinning of floating ice tongues in Greenland?,IPCC_AR6_WGI_Chapter09_p47_c4,IPCC_AR6_WGI_Chapter09,47,prose
+How do warmer ocean waters affect submarine melting of glaciers?,IPCC_AR6_WGI_Chapter09_p47_c4,IPCC_AR6_WGI_Chapter09,47,prose
+What is the relationship between tidewater glacier positions and submarine melting?,IPCC_AR6_WGI_Chapter09_p47_c4,IPCC_AR6_WGI_Chapter09,47,prose
+What role does ice mélange play in glacier calving?,IPCC_AR6_WGI_Chapter09_p47_c4,IPCC_AR6_WGI_Chapter09,47,prose
+Why is accurate bedrock topography important for understanding glacier responses?,IPCC_AR6_WGI_Chapter09_p47_c4,IPCC_AR6_WGI_Chapter09,47,prose
+What is the elevation threshold for low-lying areas in South Tarawa?,08_SROCC_Ch04_FINAL_p63_c2,08_SROCC_Ch04_FINAL,63,prose
+How do human activities impact coastal ecosystems?,08_SROCC_Ch04_FINAL_p63_c2,08_SROCC_Ch04_FINAL,63,prose
+What factors affect the habitability of urban atoll islands?,08_SROCC_Ch04_FINAL_p63_c2,08_SROCC_Ch04_FINAL,63,prose
+Where is coastal erosion a major concern?,08_SROCC_Ch04_FINAL_p63_c2,08_SROCC_Ch04_FINAL,63,prose
+How does salinisation affect groundwater in different locations?,08_SROCC_Ch04_FINAL_p63_c2,08_SROCC_Ch04_FINAL,63,prose
+What actions have been taken in the Solomon Islands regarding relocation?,08_SROCC_Ch04_FINAL_p76_c3,08_SROCC_Ch04_FINAL,76,prose
+Why did Kiribati purchase land in Fiji?,08_SROCC_Ch04_FINAL_p76_c3,08_SROCC_Ch04_FINAL,76,prose
+How does Vietnam manage rural relocation in the Mekong Delta?,08_SROCC_Ch04_FINAL_p76_c3,08_SROCC_Ch04_FINAL,76,prose
+What is the purpose of managed realignment projects in Europe?,08_SROCC_Ch04_FINAL_p76_c3,08_SROCC_Ch04_FINAL,76,prose
+Is there confidence in predicting migration due to sea-level rise?,08_SROCC_Ch04_FINAL_p76_c3,08_SROCC_Ch04_FINAL,76,prose
+What human activities have contributed to greenhouse gas increases?,IPCC_AR6_WGI_SPM_p4_c3,IPCC_AR6_WGI_SPM,4,prose
+How have greenhouse gas concentrations changed since 1750?,IPCC_AR6_WGI_SPM_p4_c3,IPCC_AR6_WGI_SPM,4,prose
+What is the current level of carbon dioxide in the atmosphere?,IPCC_AR6_WGI_SPM_p4_c3,IPCC_AR6_WGI_SPM,4,prose
+What proportion of CO2 emissions do land and oceans absorb?,IPCC_AR6_WGI_SPM_p4_c3,IPCC_AR6_WGI_SPM,4,prose
+How do catchment-scale changes affect coastlines?,08_SROCC_Ch04_FINAL_p53_c0,08_SROCC_Ch04_FINAL,53,prose
+What contributes to increased coastal vulnerability?,08_SROCC_Ch04_FINAL_p53_c0,08_SROCC_Ch04_FINAL,53,prose
+What is coastal squeeze and its impact?,08_SROCC_Ch04_FINAL_p53_c0,08_SROCC_Ch04_FINAL,53,prose
+How does salinisation of freshwater resources affect communities?,08_SROCC_Ch04_FINAL_p53_c0,08_SROCC_Ch04_FINAL,53,prose
+What role do coastal ecosystems play in hazard regulation?,08_SROCC_Ch04_FINAL_p53_c0,08_SROCC_Ch04_FINAL,53,prose
+What types of areas are most at risk from sea-level rise?,08_SROCC_Ch04_FINAL_p62_c4,08_SROCC_Ch04_FINAL,62,prose
+How does sea-level rise risk vary across different geographies?,08_SROCC_Ch04_FINAL_p62_c4,08_SROCC_Ch04_FINAL,62,prose
+What will happen to urban atoll islands under high sea-level rise scenarios?,08_SROCC_Ch04_FINAL_p62_c4,08_SROCC_Ch04_FINAL,62,prose
+What is the expected risk level by the end of this century?,08_SROCC_Ch04_FINAL_p62_c4,08_SROCC_Ch04_FINAL,62,prose
+Are resource-rich coastal cities more vulnerable to sea-level rise?,08_SROCC_Ch04_FINAL_p62_c4,08_SROCC_Ch04_FINAL,62,prose
+How do volcanic eruptions impact ocean heat content over time?,IPCC_AR6_WGI_Chapter09_p22_c0,IPCC_AR6_WGI_Chapter09,22,prose
+What is thermosteric sea level and how is it affected?,IPCC_AR6_WGI_Chapter09_p22_c0,IPCC_AR6_WGI_Chapter09,22,prose
+How do climate models simulate ocean heat changes?,IPCC_AR6_WGI_Chapter09_p22_c0,IPCC_AR6_WGI_Chapter09,22,prose
+What limitations do climate models have regarding ocean heat transport?,IPCC_AR6_WGI_Chapter09_p22_c0,IPCC_AR6_WGI_Chapter09,22,prose
+What factors influence future changes in ocean heat content?,IPCC_AR6_WGI_Chapter09_p22_c0,IPCC_AR6_WGI_Chapter09,22,prose
+What locations are used in the extreme sea level analysis?,08_SROCC_Ch04_FINAL_p38_c0,08_SROCC_Ch04_FINAL,38,table_or_figure
+How does the return period of extreme sea level events change over time?,08_SROCC_Ch04_FINAL_p38_c0,08_SROCC_Ch04_FINAL,38,table_or_figure
+What does the amplification factor indicate about extreme sea level events?,08_SROCC_Ch04_FINAL_p38_c0,08_SROCC_Ch04_FINAL,38,table_or_figure
+What are the projected conditions for extreme sea levels by 2100?,08_SROCC_Ch04_FINAL_p38_c0,08_SROCC_Ch04_FINAL,38,table_or_figure
+How does the RCP scenario affect expected extreme sea level events?,08_SROCC_Ch04_FINAL_p38_c0,08_SROCC_Ch04_FINAL,38,table_or_figure
+What areas are currently implementing spatial planning for sea-level rise?,08_SROCC_Ch04_FINAL_p87_c3,08_SROCC_Ch04_FINAL,87,prose
+Why is limiting future development in high-risk areas preferred?,08_SROCC_Ch04_FINAL_p87_c3,08_SROCC_Ch04_FINAL,87,prose
+What is proactive managed retreat?,08_SROCC_Ch04_FINAL_p87_c3,08_SROCC_Ch04_FINAL,87,prose
+How did Hurricane Sandy influence managed retreat in Staten Island?,08_SROCC_Ch04_FINAL_p87_c3,08_SROCC_Ch04_FINAL,87,prose
+What lessons can be learned from coastal disaster responses?,08_SROCC_Ch04_FINAL_p87_c3,08_SROCC_Ch04_FINAL,87,prose
+What is the likely sea-level rise by 2100 under RCP2.6?,IPCC_AR6_WGI_Chapter09_p60_c2,IPCC_AR6_WGI_Chapter09,60,prose
+How do dynamic losses relate to ice-sheet modeling?,IPCC_AR6_WGI_Chapter09_p60_c2,IPCC_AR6_WGI_Chapter09,60,prose
+What improvements were made in the new ice-sheet modeling studies?,IPCC_AR6_WGI_Chapter09_p60_c2,IPCC_AR6_WGI_Chapter09,60,prose
+How do SMB changes affect dynamic losses in projections?,IPCC_AR6_WGI_Chapter09_p60_c2,IPCC_AR6_WGI_Chapter09,60,prose
+What are the contributions of ISMIP6 and LARMIP-2 to sea-level rise estimates?,IPCC_AR6_WGI_Chapter09_p60_c2,IPCC_AR6_WGI_Chapter09,60,prose
+How does scenario divergence relate to sea level rise projections?,08_SROCC_Ch04_FINAL_p82_c4,08_SROCC_Ch04_FINAL,82,prose
+What influences the time of scenario divergence?,08_SROCC_Ch04_FINAL_p82_c4,08_SROCC_Ch04_FINAL,82,prose
+When does scenario divergence typically occur for most coastal sites?,08_SROCC_Ch04_FINAL_p82_c4,08_SROCC_Ch04_FINAL,82,prose
+How does internal sea level variability affect scenario divergence timing?,08_SROCC_Ch04_FINAL_p82_c4,08_SROCC_Ch04_FINAL,82,prose
+What percentage of locations experience divergence after 2070?,08_SROCC_Ch04_FINAL_p82_c4,08_SROCC_Ch04_FINAL,82,prose
+How has ocean heat content changed since 2005?,IPCC_AR6_WGI_Chapter09_p20_c2,IPCC_AR6_WGI_Chapter09,20,prose
+What is the regional difference in ocean warming rates?,IPCC_AR6_WGI_Chapter09_p20_c2,IPCC_AR6_WGI_Chapter09,20,prose
+What factors influence patterns of ocean heat and carbon storage?,IPCC_AR6_WGI_Chapter09_p20_c2,IPCC_AR6_WGI_Chapter09,20,prose
+What does medium confidence indicate regarding ocean circulation effects?,IPCC_AR6_WGI_Chapter09_p20_c2,IPCC_AR6_WGI_Chapter09,20,prose
+What do the temperature profiles in the ocean reveal?,IPCC_AR6_WGI_Chapter09_p20_c2,IPCC_AR6_WGI_Chapter09,20,prose
+What is the expected trend in Agulhas leakage this century?,IPCC_AR6_WGI_Chapter09_p33_c2,IPCC_AR6_WGI_Chapter09,33,prose
+How has the Bering Strait volume transport changed since 2001?,IPCC_AR6_WGI_Chapter09_p33_c2,IPCC_AR6_WGI_Chapter09,33,prose
+What challenge do climate models face regarding Bering Strait transport?,IPCC_AR6_WGI_Chapter09_p33_c2,IPCC_AR6_WGI_Chapter09,33,prose
+Have Atlantic Water inflows across the Greenland–Scotland Ridge changed significantly?,IPCC_AR6_WGI_Chapter09_p33_c2,IPCC_AR6_WGI_Chapter09,33,prose
+What role does coastal upwelling play in Eastern Boundary Upwelling Systems?,IPCC_AR6_WGI_Chapter09_p33_c2,IPCC_AR6_WGI_Chapter09,33,prose
+What leadership systems help manage resources in Pacific communities?,08_SROCC_Ch04_FINAL_p53_c4,08_SROCC_Ch04_FINAL,53,prose
+How do traditional practices aid food and water security?,08_SROCC_Ch04_FINAL_p53_c4,08_SROCC_Ch04_FINAL,53,prose
+What role does traditional food preservation play in resource management?,08_SROCC_Ch04_FINAL_p53_c4,08_SROCC_Ch04_FINAL,53,prose
+How has indigenous knowledge supported community survival in challenging environments?,08_SROCC_Ch04_FINAL_p53_c4,08_SROCC_Ch04_FINAL,53,prose
+What challenges does climate change pose to traditional knowledge systems?,08_SROCC_Ch04_FINAL_p53_c4,08_SROCC_Ch04_FINAL,53,prose
+What is the confidence level in simulating marine ice-sheet instability?,IPCC_AR6_WGI_Chapter09_p59_c3,IPCC_AR6_WGI_Chapter09,59,prose
+What evidence suggests past rapid retreat of Antarctic ice sheets?,IPCC_AR6_WGI_Chapter09_p59_c3,IPCC_AR6_WGI_Chapter09,59,prose
+How fast were retreat rates on the Larsen continental shelf during deglaciation?,IPCC_AR6_WGI_Chapter09_p59_c3,IPCC_AR6_WGI_Chapter09,59,prose
+What is the expected impact of ice-sheet interactions with the solid Earth on sea level rise?,IPCC_AR6_WGI_Chapter09_p59_c3,IPCC_AR6_WGI_Chapter09,59,prose
+What does recent modeling indicate about the Ross Embayment's deglaciation?,IPCC_AR6_WGI_Chapter09_p59_c3,IPCC_AR6_WGI_Chapter09,59,prose
+How can local knowledge enhance adaptation strategies for coastal communities?,08_SROCC_Ch04_FINAL_p89_c2,08_SROCC_Ch04_FINAL,89,prose
+What is the role of external facilitation in community development?,08_SROCC_Ch04_FINAL_p89_c2,08_SROCC_Ch04_FINAL,89,prose
+What methods can improve public dialogue on coastal risks?,08_SROCC_Ch04_FINAL_p89_c2,08_SROCC_Ch04_FINAL,89,prose
+Why is combining different knowledge systems beneficial for sea-level rise responses?,08_SROCC_Ch04_FINAL_p89_c2,08_SROCC_Ch04_FINAL,89,prose
+How does storytelling contribute to shared understanding in coastal management?,08_SROCC_Ch04_FINAL_p89_c2,08_SROCC_Ch04_FINAL,89,prose
+How much has the ocean surface temperature increased since 1980?,IPCC_AR6_WGI_Chapter09_p4_c0,IPCC_AR6_WGI_Chapter09,4,prose
+What are the projected temperature increases for the ocean by 2100?,IPCC_AR6_WGI_Chapter09_p4_c0,IPCC_AR6_WGI_Chapter09,4,prose
+Which regions have experienced the fastest surface warming since the 1950s?,IPCC_AR6_WGI_Chapter09_p4_c0,IPCC_AR6_WGI_Chapter09,4,prose
+What is the estimated sea level rise contribution from glaciers by 2100?,IPCC_AR6_WGI_Chapter09_p69_c2,IPCC_AR6_WGI_Chapter09,69,prose
+Which regions will lose the most glacier mass by 2100?,IPCC_AR6_WGI_Chapter09_p69_c2,IPCC_AR6_WGI_Chapter09,69,prose
+How does glacier mass loss vary between different scenarios?,IPCC_AR6_WGI_Chapter09_p69_c2,IPCC_AR6_WGI_Chapter09,69,prose
+What is the significant source of sea level rise among glaciers?,IPCC_AR6_WGI_Chapter09_p69_c2,IPCC_AR6_WGI_Chapter09,69,prose
+What changes are expected in the East Australian Current Extension?,IPCC_AR6_WGI_Chapter09_p5_c0,IPCC_AR6_WGI_Chapter09,5,prose
+When is the Arctic Ocean projected to become nearly ice-free?,IPCC_AR6_WGI_Chapter09_p5_c0,IPCC_AR6_WGI_Chapter09,5,prose
+How does Arctic sea ice loss relate to global temperature increases?,IPCC_AR6_WGI_Chapter09_p5_c0,IPCC_AR6_WGI_Chapter09,5,prose
+What factors contribute to the variability in Antarctic sea ice trends?,IPCC_AR6_WGI_Chapter09_p5_c0,IPCC_AR6_WGI_Chapter09,5,prose
+What confidence level exists regarding future Antarctic sea ice predictions?,IPCC_AR6_WGI_Chapter09_p5_c0,IPCC_AR6_WGI_Chapter09,5,prose
+What time period does the mass change data cover?,IPCC_AR6_WGI_Chapter09_p64_c0,IPCC_AR6_WGI_Chapter09,64,table_or_figure
+Which regions are included in the mass change estimates?,IPCC_AR6_WGI_Chapter09_p64_c0,IPCC_AR6_WGI_Chapter09,64,table_or_figure
+What methods were used to calculate mass change rates?,IPCC_AR6_WGI_Chapter09_p64_c0,IPCC_AR6_WGI_Chapter09,64,table_or_figure
+How do environmental parameters affect the effectiveness of ecosystem-based adaptation measures?,08_SROCC_Ch04_FINAL_p72_c0,08_SROCC_Ch04_FINAL,72,prose
+What is the range of surge attenuation rates observed?,08_SROCC_Ch04_FINAL_p72_c0,08_SROCC_Ch04_FINAL,72,prose
+What factors contribute to the failure of mangrove restoration projects?,08_SROCC_Ch04_FINAL_p72_c0,08_SROCC_Ch04_FINAL,72,prose
+How does seasonal variation affect the protective capacity of wetlands?,08_SROCC_Ch04_FINAL_p72_c0,08_SROCC_Ch04_FINAL,72,prose
+What uncertainties exist regarding the long-term health of coastal ecosystems?,08_SROCC_Ch04_FINAL_p72_c0,08_SROCC_Ch04_FINAL,72,prose
+What is the projected sea level contribution from the Antarctic Ice Sheet by 2100?,IPCC_AR6_WGI_Chapter09_p61_c1,IPCC_AR6_WGI_Chapter09,61,table_or_figure
+How does sub-shelf melt sensitivity impact sea level rise estimates?,IPCC_AR6_WGI_Chapter09_p61_c1,IPCC_AR6_WGI_Chapter09,61,table_or_figure
+What are the median contributions under different Representative Concentration Pathways?,IPCC_AR6_WGI_Chapter09_p61_c1,IPCC_AR6_WGI_Chapter09,61,table_or_figure
+What is the estimated historical dynamic response omitted from ISMIP6 simulations?,IPCC_AR6_WGI_Chapter09_p61_c1,IPCC_AR6_WGI_Chapter09,61,table_or_figure
+What is the estimated global ocean mass increase from 2003 to 2015?,08_SROCC_Ch04_FINAL_p17_c1,08_SROCC_Ch04_FINAL,17,prose
+How long have GRACE missions been observing sea-level changes?,08_SROCC_Ch04_FINAL_p17_c1,08_SROCC_Ch04_FINAL,17,prose
+What factors contribute to uncertainty in ocean mass estimates?,08_SROCC_Ch04_FINAL_p17_c1,08_SROCC_Ch04_FINAL,17,prose
+What recent findings confirm glacier mass loss on a global scale?,08_SROCC_Ch04_FINAL_p17_c1,08_SROCC_Ch04_FINAL,17,prose
+Which methods have been used to update glacier mass loss estimates?,08_SROCC_Ch04_FINAL_p17_c1,08_SROCC_Ch04_FINAL,17,prose
+What has been observed regarding the Greenland Ice Sheet's mass change?,IPCC_AR6_WGI_Chapter09_p44_c1,IPCC_AR6_WGI_Chapter09,44,prose
+How has the rate of mass change for Greenland varied over the decades?,IPCC_AR6_WGI_Chapter09_p44_c1,IPCC_AR6_WGI_Chapter09,44,prose
+What platforms have contributed to the observations of the Greenland Ice Sheet?,IPCC_AR6_WGI_Chapter09_p44_c1,IPCC_AR6_WGI_Chapter09,44,prose
+When did the Greenland Ice Sheet start to lose mass significantly?,IPCC_AR6_WGI_Chapter09_p44_c1,IPCC_AR6_WGI_Chapter09,44,prose
+What is the general trend in the extent of the Greenland Ice Sheet?,IPCC_AR6_WGI_Chapter09_p44_c1,IPCC_AR6_WGI_Chapter09,44,prose
+What characterizes coastal megacities in relation to sea-level rise?,08_SROCC_Ch04_FINAL_p63_c0,08_SROCC_Ch04_FINAL,63,prose
+What historical events have impacted coastal megacities?,08_SROCC_Ch04_FINAL_p63_c0,08_SROCC_Ch04_FINAL,63,prose
+How does high density affect coastal vulnerability?,08_SROCC_Ch04_FINAL_p63_c0,08_SROCC_Ch04_FINAL,63,prose
+What role do natural ecosystems play in coastal protection?,08_SROCC_Ch04_FINAL_p63_c0,08_SROCC_Ch04_FINAL,63,prose
+What barriers exist for implementing adaptation measures in coastal cities?,08_SROCC_Ch04_FINAL_p63_c0,08_SROCC_Ch04_FINAL,63,prose
+What does a reduction in soil moisture signify?,IPCC_AR6_WGI_SPM_p17_c1,IPCC_AR6_WGI_SPM,17,prose
+What models are used to project changes in climate variables?,IPCC_AR6_WGI_SPM_p17_c1,IPCC_AR6_WGI_SPM,17,prose
+Where can maps of temperature and precipitation changes be found?,IPCC_AR6_WGI_SPM_p17_c1,IPCC_AR6_WGI_SPM,17,prose
+What are the current coastal flood risks in New York City and Shanghai?,08_SROCC_Ch04_FINAL_p46_c2,08_SROCC_Ch04_FINAL,46,prose
+How do design storm tide levels differ between Shanghai and NYC?,08_SROCC_Ch04_FINAL_p46_c2,08_SROCC_Ch04_FINAL,46,prose
+What factors influence current exposure and vulnerability assessments?,08_SROCC_Ch04_FINAL_p46_c2,08_SROCC_Ch04_FINAL,46,prose
+What response options are available for coastal flood management?,08_SROCC_Ch04_FINAL_p46_c2,08_SROCC_Ch04_FINAL,46,prose
+How does subsidence affect flood risk projections in Shanghai?,08_SROCC_Ch04_FINAL_p46_c2,08_SROCC_Ch04_FINAL,46,prose
+What is the time frame for the population and dam impoundment relationship study?,IPCC_AR6_WGI_Chapter09_p87_c3,IPCC_AR6_WGI_Chapter09,87,prose
+Which models are used to project sea level changes?,IPCC_AR6_WGI_Chapter09_p87_c3,IPCC_AR6_WGI_Chapter09,87,prose
+What factors are considered in the sea level equation solver?,IPCC_AR6_WGI_Chapter09_p87_c3,IPCC_AR6_WGI_Chapter09,87,prose
+How does glacial isostatic adjustment affect sea level projections?,IPCC_AR6_WGI_Chapter09_p87_c3,IPCC_AR6_WGI_Chapter09,87,prose
+What is the estimated overlap in glacier and Antarctic contributions to sea level rise?,IPCC_AR6_WGI_Chapter09_p87_c3,IPCC_AR6_WGI_Chapter09,87,prose
+What impact does AMOC slowing have on North American sea levels?,IPCC_AR6_WGI_Chapter09_p110_c3,IPCC_AR6_WGI_Chapter09,110,prose
+How does the atmosphere respond to a slowing AMOC?,IPCC_AR6_WGI_Chapter09_p110_c3,IPCC_AR6_WGI_Chapter09,110,prose
+What weather changes might occur in Europe due to AMOC slowdown?,IPCC_AR6_WGI_Chapter09_p110_c3,IPCC_AR6_WGI_Chapter09,110,prose
+How does Antarctic ice melting influence ocean currents?,IPCC_AR6_WGI_Chapter09_p110_c3,IPCC_AR6_WGI_Chapter09,110,prose
+What regional weather patterns are altered by changes in the Southern Ocean?,IPCC_AR6_WGI_Chapter09_p110_c3,IPCC_AR6_WGI_Chapter09,110,prose
+What regions have warmed faster than the global average since 1950?,IPCC_AR6_WGI_Chapter09_p13_c0,IPCC_AR6_WGI_Chapter09,13,prose
+How does upwelling affect near shore warming?,IPCC_AR6_WGI_Chapter09_p13_c0,IPCC_AR6_WGI_Chapter09,13,prose
+What factors contribute to SST biases in climate models?,IPCC_AR6_WGI_Chapter09_p13_c0,IPCC_AR6_WGI_Chapter09,13,prose
+What evidence from satellites contradicts SROCC findings?,IPCC_AR6_WGI_Chapter09_p13_c0,IPCC_AR6_WGI_Chapter09,13,prose
+Which ocean regions have cooled or warmed slowly?,IPCC_AR6_WGI_Chapter09_p13_c0,IPCC_AR6_WGI_Chapter09,13,prose
+When will the disequilibrium of glaciers disappear?,IPCC_AR6_WGI_Chapter09_p69_c0,IPCC_AR6_WGI_Chapter09,69,prose
+What is the predicted glacier mass loss by 2100?,IPCC_AR6_WGI_Chapter09_p69_c0,IPCC_AR6_WGI_Chapter09,69,prose
+How much glacier mass loss is expected under RCP2.6?,IPCC_AR6_WGI_Chapter09_p69_c0,IPCC_AR6_WGI_Chapter09,69,prose
+What is the main source of uncertainty in glacier projections?,IPCC_AR6_WGI_Chapter09_p69_c0,IPCC_AR6_WGI_Chapter09,69,prose
+Will many glaciers disappear regardless of emissions scenarios?,IPCC_AR6_WGI_Chapter09_p69_c0,IPCC_AR6_WGI_Chapter09,69,prose
+What is the total amount of CO2 emitted from 1850 to 2019?,IPCC_AR6_WGI_SPM_p29_c0,IPCC_AR6_WGI_SPM,29,prose
+How much larger is the remaining carbon budget for 1.5°C in AR6 compared to AR5?,IPCC_AR6_WGI_SPM_p29_c0,IPCC_AR6_WGI_SPM,29,prose
+What factors influence the effects of carbon dioxide removal (CDR) methods?,IPCC_AR6_WGI_SPM_p29_c0,IPCC_AR6_WGI_SPM,29,prose
+What time frame do the remaining carbon budgets extend until?,IPCC_AR6_WGI_SPM_p29_c0,IPCC_AR6_WGI_SPM,29,prose
+What does the estimated global warming of 1.07°C refer to?,IPCC_AR6_WGI_SPM_p29_c0,IPCC_AR6_WGI_SPM,29,prose
+What are the governance challenges related to sea-level rise?,08_SROCC_Ch04_FINAL_p5_c2,08_SROCC_Ch04_FINAL,5,prose
+How does sea-level rise affect vulnerable populations?,08_SROCC_Ch04_FINAL_p5_c2,08_SROCC_Ch04_FINAL,5,prose
+What methods can help with adaptation decisions now?,08_SROCC_Ch04_FINAL_p5_c2,08_SROCC_Ch04_FINAL,5,prose
+What is adaptation pathway analysis?,08_SROCC_Ch04_FINAL_p5_c2,08_SROCC_Ch04_FINAL,5,prose
+How does risk tolerance influence sea-level rise decisions?,08_SROCC_Ch04_FINAL_p5_c2,08_SROCC_Ch04_FINAL,5,prose
+What is the contribution range for sea-level rise by 2100 relative to 2015?,IPCC_AR6_WGI_Chapter09_p50_c3,IPCC_AR6_WGI_Chapter09,50,table_or_figure
+Which models were used for the projections?,IPCC_AR6_WGI_Chapter09_p50_c3,IPCC_AR6_WGI_Chapter09,50,table_or_figure
+What does RCP stand for in climate projections?,IPCC_AR6_WGI_Chapter09_p50_c3,IPCC_AR6_WGI_Chapter09,50,table_or_figure
+What time period do the historical dynamic responses cover?,IPCC_AR6_WGI_Chapter09_p50_c3,IPCC_AR6_WGI_Chapter09,50,table_or_figure
+How do multi-model contributions vary between SSP scenarios?,IPCC_AR6_WGI_Chapter09_p50_c3,IPCC_AR6_WGI_Chapter09,50,table_or_figure
+What factors influence the costs of hard coastal protection?,08_SROCC_Ch04_FINAL_p68_c0,08_SROCC_Ch04_FINAL,68,prose
+How much do global annual protection costs range for coastal defenses?,08_SROCC_Ch04_FINAL_p68_c0,08_SROCC_Ch04_FINAL,68,prose
+Why is maintenance important for hard protection infrastructure?,08_SROCC_Ch04_FINAL_p68_c0,08_SROCC_Ch04_FINAL,68,prose
+What is the cost range for sediment-based protection measures?,08_SROCC_Ch04_FINAL_p68_c0,08_SROCC_Ch04_FINAL,68,prose
+How do costs vary based on location and material used?,08_SROCC_Ch04_FINAL_p68_c0,08_SROCC_Ch04_FINAL,68,prose
+What are the observed patterns of storm surge variations?,08_SROCC_Ch04_FINAL_p22_c2,08_SROCC_Ch04_FINAL,22,prose
+How have wave height and period affected coastal flooding since the 1980s?,08_SROCC_Ch04_FINAL_p22_c2,08_SROCC_Ch04_FINAL,22,prose
+What regional differences exist in the effects of sea level rise and storminess?,08_SROCC_Ch04_FINAL_p22_c2,08_SROCC_Ch04_FINAL,22,prose
+How much has the risk of flooding increased since 1990?,08_SROCC_Ch04_FINAL_p22_c2,08_SROCC_Ch04_FINAL,22,prose
+What methods were used to detect local inundation hazards?,08_SROCC_Ch04_FINAL_p22_c2,08_SROCC_Ch04_FINAL,22,prose
+What factors contribute to regional sea level changes?,08_SROCC_Ch04_FINAL_p20_c1,08_SROCC_Ch04_FINAL,20,prose
+How does sea level rise vary across different ocean basins?,08_SROCC_Ch04_FINAL_p20_c1,08_SROCC_Ch04_FINAL,20,prose
+What is the primary cause of global sea level rise?,08_SROCC_Ch04_FINAL_p20_c1,08_SROCC_Ch04_FINAL,20,prose
+How does melting ice influence ocean circulation?,08_SROCC_Ch04_FINAL_p20_c1,08_SROCC_Ch04_FINAL,20,prose
+What role does internal climate variability play in sea level rise?,08_SROCC_Ch04_FINAL_p20_c1,08_SROCC_Ch04_FINAL,20,prose
+How does flood proofing cost vary with flood height?,08_SROCC_Ch04_FINAL_p75_c0,08_SROCC_Ch04_FINAL,75,prose
+What are the benefits of elevating new buildings?,08_SROCC_Ch04_FINAL_p75_c0,08_SROCC_Ch04_FINAL,75,prose
+Can small flood proofing efforts reduce damage?,08_SROCC_Ch04_FINAL_p75_c0,08_SROCC_Ch04_FINAL,75,prose
+How does insurance impact flood risk investments?,08_SROCC_Ch04_FINAL_p75_c0,08_SROCC_Ch04_FINAL,75,prose
+What factors limit the effectiveness of accommodation measures?,08_SROCC_Ch04_FINAL_p75_c0,08_SROCC_Ch04_FINAL,75,prose
+What regions have extended glacier mass change time series?,IPCC_AR6_WGI_Chapter09_p65_c1,IPCC_AR6_WGI_Chapter09,65,prose
+What is the time frame for the glacier mass change estimates?,IPCC_AR6_WGI_Chapter09_p65_c1,IPCC_AR6_WGI_Chapter09,65,prose
+How accurate are the estimates of glacier mass change?,IPCC_AR6_WGI_Chapter09_p65_c1,IPCC_AR6_WGI_Chapter09,65,prose
+What was the glacier mass loss rate from 1971 to 2019?,IPCC_AR6_WGI_Chapter09_p65_c1,IPCC_AR6_WGI_Chapter09,65,prose
+What percentage of glacier mass was lost between 2006 and 2019?,IPCC_AR6_WGI_Chapter09_p65_c1,IPCC_AR6_WGI_Chapter09,65,prose
+What is the contribution of glaciers to sea-level rise?,08_SROCC_Ch04_FINAL_p11_c2,08_SROCC_Ch04_FINAL,11,prose
+How does ocean temperature affect sea-level rise?,08_SROCC_Ch04_FINAL_p11_c2,08_SROCC_Ch04_FINAL,11,prose
+What percentage of climate system energy is stored in the ocean?,08_SROCC_Ch04_FINAL_p11_c2,08_SROCC_Ch04_FINAL,11,prose
+How does thermal expansion relate to climate sensitivity?,08_SROCC_Ch04_FINAL_p11_c2,08_SROCC_Ch04_FINAL,11,prose
+What factors influence regional sea-level changes?,08_SROCC_Ch04_FINAL_p11_c2,08_SROCC_Ch04_FINAL,11,prose
+What depth range shows a weakening of the AMOC?,IPCC_AR6_WGI_Chapter09_p28_c1,IPCC_AR6_WGI_Chapter09,28,prose
+How has the AMOC changed since the 1940s?,IPCC_AR6_WGI_Chapter09_p28_c1,IPCC_AR6_WGI_Chapter09,28,prose
+What may cause the observed AMOC shift between 2007 and 2011?,IPCC_AR6_WGI_Chapter09_p28_c1,IPCC_AR6_WGI_Chapter09,28,prose
+What do future projections suggest about AMOC decline?,IPCC_AR6_WGI_Chapter09_p28_c1,IPCC_AR6_WGI_Chapter09,28,prose
+How do different emissions scenarios affect AMOC stabilization?,IPCC_AR6_WGI_Chapter09_p28_c1,IPCC_AR6_WGI_Chapter09,28,prose
+What factors influence wave contributions to coastal sea level changes?,08_SROCC_Ch04_FINAL_p40_c4,08_SROCC_Ch04_FINAL,40,prose
+How significant are wave setup and swash changes compared to other sea level changes?,08_SROCC_Ch04_FINAL_p40_c4,08_SROCC_Ch04_FINAL,40,prose
+What projections for coastal sea level changes are still needed?,08_SROCC_Ch04_FINAL_p40_c4,08_SROCC_Ch04_FINAL,40,prose
+How do tropical and extratropical cyclones affect coastal flooding events?,08_SROCC_Ch04_FINAL_p40_c4,08_SROCC_Ch04_FINAL,40,prose
+What limitations exist in current models for predicting tropical cyclone behavior?,08_SROCC_Ch04_FINAL_p40_c4,08_SROCC_Ch04_FINAL,40,prose
+What are climatic impact-drivers (CIDs)?,IPCC_AR6_WGI_SPM_p26_c0,IPCC_AR6_WGI_SPM,26,prose
+What does a purple color indicate in the graph?,IPCC_AR6_WGI_SPM_p26_c0,IPCC_AR6_WGI_SPM,26,prose
+What time period do the projected changes refer to?,IPCC_AR6_WGI_SPM_p26_c0,IPCC_AR6_WGI_SPM,26,prose
+Which regions are relevant for marine heatwaves and ocean acidity?,IPCC_AR6_WGI_SPM_p26_c0,IPCC_AR6_WGI_SPM,26,prose
+How are extreme temperature and precipitation events expected to change with global warming?,IPCC_AR6_WGI_SPM_p18_c0,IPCC_AR6_WGI_SPM,18,table_or_figure
+How does the frequency of heavy precipitation events change with rising temperatures?,IPCC_AR6_WGI_SPM_p18_c0,IPCC_AR6_WGI_SPM,18,table_or_figure
+What impact does global warming have on agricultural and ecological droughts?,IPCC_AR6_WGI_SPM_p18_c0,IPCC_AR6_WGI_SPM,18,table_or_figure
+What is the primary source of uncertainty in ice sheet models?,08_SROCC_Ch04_FINAL_p29_c1,08_SROCC_Ch04_FINAL,29,prose
+How does PISM simulate the Antarctic Ice Sheet's future response?,08_SROCC_Ch04_FINAL_p29_c1,08_SROCC_Ch04_FINAL,29,prose
+Which emission scenarios were used in Golledge et al.'s 2019 study?,08_SROCC_Ch04_FINAL_p29_c1,08_SROCC_Ch04_FINAL,29,prose
+What was the impact of meltwater input on GMSL estimates by 2100?,08_SROCC_Ch04_FINAL_p29_c1,08_SROCC_Ch04_FINAL,29,prose
+Why is the climate model used in the study considered simplistic?,08_SROCC_Ch04_FINAL_p29_c1,08_SROCC_Ch04_FINAL,29,prose
+What is the estimated range for global mean total sea level rise?,IPCC_AR6_WGI_Chapter09_p35_c5,IPCC_AR6_WGI_Chapter09,35,table_or_figure
+What model was used to assess the sea level rise data?,IPCC_AR6_WGI_Chapter09_p35_c5,IPCC_AR6_WGI_Chapter09,35,table_or_figure
+What are the confidence intervals provided for the sea level rise estimates?,IPCC_AR6_WGI_Chapter09_p35_c5,IPCC_AR6_WGI_Chapter09,35,table_or_figure
+How does ocean heat content relate to sea level rise?,IPCC_AR6_WGI_Chapter09_p35_c5,IPCC_AR6_WGI_Chapter09,35,table_or_figure
+What is the current role of sea-level rise in coastal morphological changes?,08_SROCC_Ch04_FINAL_p56_c1,08_SROCC_Ch04_FINAL,56,prose
+How does sea-level rise interact with coastal flooding?,08_SROCC_Ch04_FINAL_p56_c1,08_SROCC_Ch04_FINAL,56,prose
+Are there observable effects of sea-level rise on estuaries?,08_SROCC_Ch04_FINAL_p56_c1,08_SROCC_Ch04_FINAL,56,prose
+When are detectable impacts of sea-level rise expected to occur?,08_SROCC_Ch04_FINAL_p56_c1,08_SROCC_Ch04_FINAL,56,prose
+"What factors, aside from sea-level rise, contribute to coastal changes?",08_SROCC_Ch04_FINAL_p56_c1,08_SROCC_Ch04_FINAL,56,prose
+What is the projected sea level rise from Greenland mass losses under RCP2.6?,IPCC_AR6_WGI_Chapter09_p49_c5,IPCC_AR6_WGI_Chapter09,49,prose
+How much sea level rise is projected under RCP8.5?,IPCC_AR6_WGI_Chapter09_p49_c5,IPCC_AR6_WGI_Chapter09,49,prose
+What factors contribute to uncertainty in sea level projections?,IPCC_AR6_WGI_Chapter09_p49_c5,IPCC_AR6_WGI_Chapter09,49,prose
+What percentage of uncertainty is attributed to ice-sheet modeling?,IPCC_AR6_WGI_Chapter09_p49_c5,IPCC_AR6_WGI_Chapter09,49,prose
+What does the SROCC suggest about assumptions in climate modeling?,IPCC_AR6_WGI_Chapter09_p49_c5,IPCC_AR6_WGI_Chapter09,49,prose
+What does global warming refer to in this context?,IPCC_AR6_WGI_SPM_p29_c1,IPCC_AR6_WGI_SPM,29,table_or_figure
+What are the historical cumulative CO2 emissions from 1850 to 2019?,IPCC_AR6_WGI_SPM_p29_c1,IPCC_AR6_WGI_SPM,29,table_or_figure
+What is the likelihood of limiting global warming to certain temperature levels?,IPCC_AR6_WGI_SPM_p29_c1,IPCC_AR6_WGI_SPM,29,table_or_figure
+How can variations in non-CO2 emissions affect carbon budget values?,IPCC_AR6_WGI_SPM_p29_c1,IPCC_AR6_WGI_SPM,29,table_or_figure
+What is the focus of the Clifton to Tangoio Coastal Hazards Strategy?,08_SROCC_Ch04_FINAL_p86_c2,08_SROCC_Ch04_FINAL,86,prose
+How is decision-making approached under uncertainty in this strategy?,08_SROCC_Ch04_FINAL_p86_c2,08_SROCC_Ch04_FINAL,86,prose
+Who is involved in the decision-making process for the strategy?,08_SROCC_Ch04_FINAL_p86_c2,08_SROCC_Ch04_FINAL,86,prose
+What planning timeframe is mandated by New Zealand's Coastal Policy Statement?,08_SROCC_Ch04_FINAL_p86_c2,08_SROCC_Ch04_FINAL,86,prose
+What tools are integrated to assess adaptation options in the strategy?,08_SROCC_Ch04_FINAL_p86_c2,08_SROCC_Ch04_FINAL,86,prose
+What was the total mass loss of glaciers from 1993 to 2019?,IPCC_AR6_WGI_Chapter09_p5_c4,IPCC_AR6_WGI_Chapter09,5,prose
+When did glaciers experience the highest mass loss on record?,IPCC_AR6_WGI_Chapter09_p5_c4,IPCC_AR6_WGI_Chapter09,5,prose
+How will glaciers behave if global temperatures stabilize?,IPCC_AR6_WGI_Chapter09_p5_c4,IPCC_AR6_WGI_Chapter09,5,prose
+What is the confidence level regarding future glacier mass loss?,IPCC_AR6_WGI_Chapter09_p5_c4,IPCC_AR6_WGI_Chapter09,5,prose
+Is glacier mass loss consistent across all regions with long-term observations?,IPCC_AR6_WGI_Chapter09_p5_c4,IPCC_AR6_WGI_Chapter09,5,prose
+What challenges do planning practices face regarding sea-level rise?,08_SROCC_Ch04_FINAL_p79_c2,08_SROCC_Ch04_FINAL,79,prose
+How does the time frame of sea-level rise impact decision-making?,08_SROCC_Ch04_FINAL_p79_c2,08_SROCC_Ch04_FINAL,79,prose
+What tensions exist between risk-based planning and adaptation responses?,08_SROCC_Ch04_FINAL_p79_c2,08_SROCC_Ch04_FINAL,79,prose
+What issues arise from existing laws in relation to sea-level rise?,08_SROCC_Ch04_FINAL_p79_c2,08_SROCC_Ch04_FINAL,79,prose
+Why is it difficult to mobilize political will for sea-level rise action?,08_SROCC_Ch04_FINAL_p79_c2,08_SROCC_Ch04_FINAL,79,prose
+What is the purpose of regulatory planning in coastal areas?,08_SROCC_Ch04_FINAL_p80_c4,08_SROCC_Ch04_FINAL,80,prose
+How effective is planning in reducing coastal risk?,08_SROCC_Ch04_FINAL_p80_c4,08_SROCC_Ch04_FINAL,80,prose
+Can planning sometimes lead to increased development in at-risk areas?,08_SROCC_Ch04_FINAL_p80_c4,08_SROCC_Ch04_FINAL,80,prose
+Which cities have experienced exacerbated inequalities due to planning?,08_SROCC_Ch04_FINAL_p80_c4,08_SROCC_Ch04_FINAL,80,prose
+What variables affect the effectiveness of coastal planning efforts?,08_SROCC_Ch04_FINAL_p80_c4,08_SROCC_Ch04_FINAL,80,prose
+What is the range of GMSL projections for 2050?,IPCC_AR6_WGI_Chapter09_p86_c1,IPCC_AR6_WGI_Chapter09,86,prose
+How confident are projections incorporating MICI?,IPCC_AR6_WGI_Chapter09_p86_c1,IPCC_AR6_WGI_Chapter09,86,prose
+Do projections based on SEJ have high confidence?,IPCC_AR6_WGI_Chapter09_p86_c1,IPCC_AR6_WGI_Chapter09,86,prose
+What is the impact of emissions scenarios on GMSL projections?,IPCC_AR6_WGI_Chapter09_p86_c1,IPCC_AR6_WGI_Chapter09,86,prose
+What is the expected GMSL rise under high-emissions scenarios by 2050?,IPCC_AR6_WGI_Chapter09_p86_c1,IPCC_AR6_WGI_Chapter09,86,prose
+What percentage of glacier mass loss since 1990 is linked to human activities?,08_SROCC_Ch04_FINAL_p23_c3,08_SROCC_Ch04_FINAL,23,prose
+How does anthropogenic forcing impact global mean sea level change?,08_SROCC_Ch04_FINAL_p23_c3,08_SROCC_Ch04_FINAL,23,prose
+What is the confidence level regarding links between GIS mass loss and climate change?,08_SROCC_Ch04_FINAL_p23_c3,08_SROCC_Ch04_FINAL,23,prose
+What factors contribute to anthropogenic sea level change?,08_SROCC_Ch04_FINAL_p23_c3,08_SROCC_Ch04_FINAL,23,prose
+Is there evidence that sea level trends are affected by natural variability?,08_SROCC_Ch04_FINAL_p23_c3,08_SROCC_Ch04_FINAL,23,prose
+What are the co-benefits of multi-functional hard flood defences?,08_SROCC_Ch04_FINAL_p69_c0,08_SROCC_Ch04_FINAL,69,prose
+How does sediment-based protection benefit tourism and coastal environments?,08_SROCC_Ch04_FINAL_p69_c0,08_SROCC_Ch04_FINAL,69,prose
+What are the drawbacks of hard flood protection methods?,08_SROCC_Ch04_FINAL_p69_c0,08_SROCC_Ch04_FINAL,69,prose
+How does hard protection affect coastal ecosystems and habitats?,08_SROCC_Ch04_FINAL_p69_c0,08_SROCC_Ch04_FINAL,69,prose
+What is the risk associated with raising hard flood defences?,08_SROCC_Ch04_FINAL_p69_c0,08_SROCC_Ch04_FINAL,69,prose
+What regions showed an increase in glacier mass loss from 2000–2009 to 2010–2018?,IPCC_AR6_WGI_Chapter09_p65_c4,IPCC_AR6_WGI_Chapter09,65,prose
+How much did mass loss increase in western North America from 2000–2009 to 2009–2018?,IPCC_AR6_WGI_Chapter09_p65_c4,IPCC_AR6_WGI_Chapter09,65,prose
+What percentage of glacier mass has Iceland lost since around 1890?,IPCC_AR6_WGI_Chapter09_p65_c4,IPCC_AR6_WGI_Chapter09,65,prose
+What trend has been observed in Svalbard glaciers since the 1960s?,IPCC_AR6_WGI_Chapter09_p65_c4,IPCC_AR6_WGI_Chapter09,65,prose
+Which glaciers in Norway have all retreated since 2000?,IPCC_AR6_WGI_Chapter09_p65_c4,IPCC_AR6_WGI_Chapter09,65,prose
+What are the projected sea-level rise values for different SSP scenarios?,IPCC_AR6_WGI_Chapter09_p22_c3,IPCC_AR6_WGI_Chapter09,22,prose
+How does ocean heat content (OHC) change between 1995-2014 and 2081-2100?,IPCC_AR6_WGI_Chapter09_p22_c3,IPCC_AR6_WGI_Chapter09,22,prose
+When do scenario-dependent OHC patterns begin according to CMIP6 models?,IPCC_AR6_WGI_Chapter09_p22_c3,IPCC_AR6_WGI_Chapter09,22,prose
+What influences the near-term patterns in ocean heat distribution?,IPCC_AR6_WGI_Chapter09_p22_c3,IPCC_AR6_WGI_Chapter09,22,prose
+How are Southern Hemisphere westerlies expected to change in future scenarios?,IPCC_AR6_WGI_Chapter09_p22_c3,IPCC_AR6_WGI_Chapter09,22,prose
+What historical event contributed to cooling in Baffin Bay?,IPCC_AR6_WGI_Chapter09_p66_c4,IPCC_AR6_WGI_Chapter09,66,prose
+How did glaciers in southwest Greenland change between 8.6 and 1.4 ka?,IPCC_AR6_WGI_Chapter09_p66_c4,IPCC_AR6_WGI_Chapter09,66,prose
+What factors influenced glaciers on the Antarctic Peninsula during the Holocene?,IPCC_AR6_WGI_Chapter09_p66_c4,IPCC_AR6_WGI_Chapter09,66,prose
+What has been identified as the main cause of glacier retreat since the 1990s?,IPCC_AR6_WGI_Chapter09_p66_c4,IPCC_AR6_WGI_Chapter09,66,prose
+How do light-absorbing particles affect glacier mass balance?,IPCC_AR6_WGI_Chapter09_p66_c4,IPCC_AR6_WGI_Chapter09,66,prose
+What temperature threshold may indicate instability for the West Antarctic Ice Sheet?,IPCC_AR6_WGI_Chapter09_p63_c1,IPCC_AR6_WGI_Chapter09,63,prose
+How much sea-level equivalent mass loss could occur with 2°C to 3°C warming?,IPCC_AR6_WGI_Chapter09_p63_c1,IPCC_AR6_WGI_Chapter09,63,prose
+What factors influence the rate of ice loss from the WAIS?,IPCC_AR6_WGI_Chapter09_p63_c1,IPCC_AR6_WGI_Chapter09,63,prose
+Is complete disintegration of the WAIS expected at 2°C warming?,IPCC_AR6_WGI_Chapter09_p63_c1,IPCC_AR6_WGI_Chapter09,63,prose
+What is the confidence level regarding multi-century losses under various warming scenarios?,IPCC_AR6_WGI_Chapter09_p63_c1,IPCC_AR6_WGI_Chapter09,63,prose
+What factors can lead to abrupt changes in subpolar gyre systems?,IPCC_AR6_WGI_Chapter09_p32_c0,IPCC_AR6_WGI_Chapter09,32,prose
+How did the Beaufort gyre change between 2003 and 2014?,IPCC_AR6_WGI_Chapter09_p32_c0,IPCC_AR6_WGI_Chapter09,32,prose
+What is the trend in the Alaska Gyre from 1993 to 2017?,IPCC_AR6_WGI_Chapter09_p32_c0,IPCC_AR6_WGI_Chapter09,32,prose
+How do eddy-present models compare to eddy-parameterized models?,IPCC_AR6_WGI_Chapter09_p32_c0,IPCC_AR6_WGI_Chapter09,32,prose
+What improvements do higher resolutions provide in climate models?,IPCC_AR6_WGI_Chapter09_p32_c0,IPCC_AR6_WGI_Chapter09,32,prose
+Who challenged the more sensitive parameterisation for ice loss?,08_SROCC_Ch04_FINAL_p30_c5,08_SROCC_Ch04_FINAL,30,prose
+What is assumed about the studies by Golledge et al.?,08_SROCC_Ch04_FINAL_p30_c5,08_SROCC_Ch04_FINAL,30,prose
+What type of distribution is used for assessing uncertainty?,08_SROCC_Ch04_FINAL_p30_c5,08_SROCC_Ch04_FINAL,30,prose
+What does Levermann et al. (2014) provide regarding oceanic temperatures?,08_SROCC_Ch04_FINAL_p30_c5,08_SROCC_Ch04_FINAL,30,prose
+What was the largest annual mass loss recorded for the Greenland Ice Sheet?,IPCC_AR6_WGI_Chapter09_p44_c4,IPCC_AR6_WGI_Chapter09,44,prose
+How has the mass loss rate changed from 1992 to 2019?,IPCC_AR6_WGI_Chapter09_p44_c4,IPCC_AR6_WGI_Chapter09,44,prose
+What factor has begun to dominate mass loss for the Greenland Ice Sheet?,IPCC_AR6_WGI_Chapter09_p44_c4,IPCC_AR6_WGI_Chapter09,44,prose
+How did discharge rates change from 1972 to 1999?,IPCC_AR6_WGI_Chapter09_p44_c4,IPCC_AR6_WGI_Chapter09,44,prose
+What was the average mass loss rate for the period 2010-2019?,IPCC_AR6_WGI_Chapter09_p44_c4,IPCC_AR6_WGI_Chapter09,44,prose
+What is the significance of RCP2.6 and RCP8.5 in sea level projections?,08_SROCC_Ch04_FINAL_p84_c0,08_SROCC_Ch04_FINAL,84,table_or_figure
+When does scenario divergence occur for extreme sea levels?,08_SROCC_Ch04_FINAL_p84_c0,08_SROCC_Ch04_FINAL,84,table_or_figure
+How is the year of divergence defined in the projections?,08_SROCC_Ch04_FINAL_p84_c0,08_SROCC_Ch04_FINAL,84,table_or_figure
+Which locations are used to illustrate variability in sea level rise?,08_SROCC_Ch04_FINAL_p84_c0,08_SROCC_Ch04_FINAL,84,table_or_figure
+What does the 5–95% range indicate about future sea levels?,08_SROCC_Ch04_FINAL_p84_c0,08_SROCC_Ch04_FINAL,84,table_or_figure
+What factors drive differences between global and regional sea level changes?,08_SROCC_Ch04_FINAL_p34_c3,08_SROCC_Ch04_FINAL,34,prose
+How does ocean thermal expansion affect sea level rise?,08_SROCC_Ch04_FINAL_p34_c3,08_SROCC_Ch04_FINAL,34,prose
+What is the significance of ice sheet contributions to sea level projections?,08_SROCC_Ch04_FINAL_p34_c3,08_SROCC_Ch04_FINAL,34,prose
+How does atmospheric pressure influence sea level measurements?,08_SROCC_Ch04_FINAL_p34_c3,08_SROCC_Ch04_FINAL,34,prose
+What are the limitations of the current models for predicting sea level rise?,08_SROCC_Ch04_FINAL_p34_c3,08_SROCC_Ch04_FINAL,34,prose

@@ -1,0 +1,22 @@
+{
+  "original": 500,
+  "kept": 480,
+  "kept_from_table_or_figure_chunks": 47,
+  "removed": {
+    "points_at_passage": 20
+  },
+  "examples": {
+    "points_at_passage": [
+      "What are the five illustrative scenarios mentioned in the report?",
+      "What is the starting year for the sea level reconstructions mentioned?",
+      "How long is the time frame discussed for ice sheet evolution?",
+      "What influences coastal processes according to the passage?",
+      "What time frames are used for future sea level projections in the passage?",
+      "What time periods are used for observations in this section?",
+      "What time periods does the report analyze for ocean temperature changes?",
+      "How does the report express uncertainty in its findings?",
+      "What are the RCP scenarios mentioned in the passage?",
+      "Who authored the studies referenced in the passage?"
+    ]
+  }
+}

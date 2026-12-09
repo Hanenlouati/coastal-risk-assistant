@@ -1,0 +1,194 @@
+{
+  "judge_model": "gpt-4.1-mini",
+  "n": {
+    "test": 194,
+    "all": 480,
+    "table_source": 47
+  },
+  "test": {
+    "v1_keyword": {
+      "hit_rate": 0.67,
+      "mrr": 0.491,
+      "overlap_hit_rate": 0.758,
+      "overlap_mrr": 0.591,
+      "page_hit_rate": 0.778,
+      "n_questions": 194,
+      "k": 5,
+      "judged_hit_rate": 0.974,
+      "judged_mrr": 0.875,
+      "judged_precision": 0.408
+    },
+    "v2_vector_qdrant": {
+      "hit_rate": 0.634,
+      "mrr": 0.44,
+      "overlap_hit_rate": 0.706,
+      "overlap_mrr": 0.553,
+      "page_hit_rate": 0.716,
+      "n_questions": 194,
+      "k": 5,
+      "judged_hit_rate": 0.918,
+      "judged_mrr": 0.786,
+      "judged_precision": 0.448
+    },
+    "v3_hybrid_default": {
+      "hit_rate": 0.665,
+      "mrr": 0.487,
+      "overlap_hit_rate": 0.758,
+      "overlap_mrr": 0.6,
+      "page_hit_rate": 0.773,
+      "n_questions": 194,
+      "k": 5,
+      "judged_hit_rate": 0.969,
+      "judged_mrr": 0.873,
+      "judged_precision": 0.463
+    },
+    "v3_hybrid_tuned": {
+      "hit_rate": 0.706,
+      "mrr": 0.507,
+      "overlap_hit_rate": 0.799,
+      "overlap_mrr": 0.618,
+      "page_hit_rate": 0.809,
+      "n_questions": 194,
+      "k": 5,
+      "judged_hit_rate": 0.985,
+      "judged_mrr": 0.901,
+      "judged_precision": 0.471
+    },
+    "v3_hybrid_default_rerank": {
+      "hit_rate": 0.67,
+      "mrr": 0.499,
+      "overlap_hit_rate": 0.789,
+      "overlap_mrr": 0.673,
+      "page_hit_rate": 0.809,
+      "n_questions": 194,
+      "k": 5,
+      "judged_hit_rate": 0.985,
+      "judged_mrr": 0.923,
+      "judged_precision": 0.564
+    }
+  },
+  "all": {
+    "v1_keyword": {
+      "hit_rate": 0.644,
+      "mrr": 0.437,
+      "overlap_hit_rate": 0.721,
+      "overlap_mrr": 0.545,
+      "page_hit_rate": 0.742,
+      "n_questions": 480,
+      "k": 5,
+      "judged_hit_rate": 0.965,
+      "judged_mrr": 0.854,
+      "judged_precision": 0.425
+    },
+    "v2_vector_qdrant": {
+      "hit_rate": 0.594,
+      "mrr": 0.408,
+      "overlap_hit_rate": 0.702,
+      "overlap_mrr": 0.547,
+      "page_hit_rate": 0.721,
+      "n_questions": 480,
+      "k": 5,
+      "judged_hit_rate": 0.95,
+      "judged_mrr": 0.824,
+      "judged_precision": 0.477
+    },
+    "v3_hybrid_default": {
+      "hit_rate": 0.662,
+      "mrr": 0.47,
+      "overlap_hit_rate": 0.75,
+      "overlap_mrr": 0.59,
+      "page_hit_rate": 0.765,
+      "n_questions": 480,
+      "k": 5,
+      "judged_hit_rate": 0.973,
+      "judged_mrr": 0.881,
+      "judged_precision": 0.494
+    },
+    "v3_hybrid_tuned": {
+      "hit_rate": 0.69,
+      "mrr": 0.486,
+      "overlap_hit_rate": 0.779,
+      "overlap_mrr": 0.603,
+      "page_hit_rate": 0.798,
+      "n_questions": 480,
+      "k": 5,
+      "judged_hit_rate": 0.988,
+      "judged_mrr": 0.898,
+      "judged_precision": 0.498
+    },
+    "v3_hybrid_default_rerank": {
+      "hit_rate": 0.623,
+      "mrr": 0.435,
+      "overlap_hit_rate": 0.767,
+      "overlap_mrr": 0.626,
+      "page_hit_rate": 0.779,
+      "n_questions": 480,
+      "k": 5,
+      "judged_hit_rate": 0.99,
+      "judged_mrr": 0.938,
+      "judged_precision": 0.589
+    }
+  },
+  "table_source": {
+    "v1_keyword": {
+      "hit_rate": 0.277,
+      "mrr": 0.181,
+      "overlap_hit_rate": 0.362,
+      "overlap_mrr": 0.228,
+      "page_hit_rate": 0.362,
+      "n_questions": 47,
+      "k": 5,
+      "judged_hit_rate": 0.936,
+      "judged_mrr": 0.754,
+      "judged_precision": 0.413
+    },
+    "v2_vector_qdrant": {
+      "hit_rate": 0.319,
+      "mrr": 0.184,
+      "overlap_hit_rate": 0.426,
+      "overlap_mrr": 0.239,
+      "page_hit_rate": 0.426,
+      "n_questions": 47,
+      "k": 5,
+      "judged_hit_rate": 0.894,
+      "judged_mrr": 0.704,
+      "judged_precision": 0.46
+    },
+    "v3_hybrid_default": {
+      "hit_rate": 0.298,
+      "mrr": 0.164,
+      "overlap_hit_rate": 0.404,
+      "overlap_mrr": 0.235,
+      "page_hit_rate": 0.404,
+      "n_questions": 47,
+      "k": 5,
+      "judged_hit_rate": 0.936,
+      "judged_mrr": 0.72,
+      "judged_precision": 0.477
+    },
+    "v3_hybrid_tuned": {
+      "hit_rate": 0.319,
+      "mrr": 0.182,
+      "overlap_hit_rate": 0.447,
+      "overlap_mrr": 0.245,
+      "page_hit_rate": 0.447,
+      "n_questions": 47,
+      "k": 5,
+      "judged_hit_rate": 0.957,
+      "judged_mrr": 0.75,
+      "judged_precision": 0.498
+    },
+    "v3_hybrid_default_rerank": {
+      "hit_rate": 0.383,
+      "mrr": 0.235,
+      "overlap_hit_rate": 0.426,
+      "overlap_mrr": 0.293,
+      "page_hit_rate": 0.426,
+      "n_questions": 47,
+      "k": 5,
+      "judged_hit_rate": 1.0,
+      "judged_mrr": 0.904,
+      "judged_precision": 0.647
+    }
+  }
+}
