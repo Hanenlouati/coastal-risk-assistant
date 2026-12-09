@@ -1,0 +1,38 @@
+# The MCP server (flood table as a tool), same image, streamable HTTP on port 8001 inside the cluster.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mcp
+  namespace: coastal
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: mcp }
+  template:
+    metadata:
+      labels: { app: mcp }
+    spec:
+      containers:
+        - name: mcp
+          image: coastal-risk-assistant:latest
+          imagePullPolicy: IfNotPresent
+          command: ["python", "-m", "coastal.mcp_server", "--http"]
+          ports:
+            - containerPort: 8001
+          readinessProbe:
+            tcpSocket: { port: 8001 }
+            periodSeconds: 10
+          resources:
+            requests: { cpu: 50m, memory: 128Mi }
+            limits: { memory: 512Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mcp
+  namespace: coastal
+spec:
+  selector: { app: mcp }
+  ports:
+    - port: 8001
+      targetPort: 8001

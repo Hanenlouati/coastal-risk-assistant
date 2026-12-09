@@ -1,0 +1,56 @@
+# The API (FastAPI + agent + chat page): 2 replicas behind a Service, health-checked, keys from a Secret.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+  namespace: coastal
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: api }
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: { maxUnavailable: 0, maxSurge: 1 }   # zero-downtime updates
+  template:
+    metadata:
+      labels: { app: api }
+    spec:
+      containers:
+        - name: api
+          image: coastal-risk-assistant:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef: { name: api-config }
+            - secretRef: { name: api-keys }      # ANTHROPIC_API_KEY, TAVILY_API_KEY, LANGFUSE_* (created from .env)
+          readinessProbe:                        # only receives traffic once the indexes are loaded
+            httpGet: { path: /health, port: 8000 }
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /health, port: 8000 }
+            initialDelaySeconds: 60
+            periodSeconds: 30
+          resources:
+            requests: { cpu: 250m, memory: 512Mi }
+            limits: { memory: 1536Mi }
+          volumeMounts:
+            - name: logs
+              mountPath: /app/logs
+      volumes:
+        - name: logs
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api
+  namespace: coastal
+spec:
+  type: NodePort
+  selector: { app: api }
+  ports:
+    - port: 8000
+      targetPort: 8000
+      nodePort: 30080

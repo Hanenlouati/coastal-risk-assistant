@@ -52,7 +52,7 @@ Every run is logged to MLflow (`scripts/log_to_mlflow.py`); every request is tra
 
 **Stack:** Python · Claude API (tool use, structured output) · LangChain (comparison) · Qdrant hybrid search
 (keyword + vector, RRF) · local embeddings (bge-small, ONNX) · Hyperopt · FastAPI + Pydantic · MCP server ·
-Langfuse (tracing, feedback scores) · MLflow · Docker Compose · Terraform (AWS) · pytest + GitHub Actions
+Langfuse (tracing, feedback scores) · MLflow · Docker Compose · Kubernetes (kind) · Terraform (AWS) · pytest + GitHub Actions
 (lint, 60 tests, Docker build, evaluation gate).
 
 ## Data
@@ -230,6 +230,11 @@ neighbouring section, and one paper question answered from the IPCC reports inst
   answer's trace. Off without `LANGFUSE_*` keys (tests, CI).
 - **CI evaluation gate:** `scripts/eval_gate.py` runs the real agent on 12 known-answer questions (~$0.01) and
   fails the build below 90%; it needs the `ANTHROPIC_API_KEY` repository secret and is skipped without it.
+- **Kubernetes** (`k8s/`, tested on a local **kind** cluster: `./k8s/up.sh`, chat page on http://localhost:8080):
+  Qdrant as a StatefulSet with a persistent volume, a Job that loads the vectors, the API as a 2-replica
+  Deployment (readiness/liveness probes on `/health`, rolling updates with zero downtime, resource limits),
+  the MCP server, keys in a Secret created from `.env` (never in a manifest). Checked: a deleted API pod is
+  replaced automatically and `/ask` answers through the cluster.
 - **AWS with Terraform** (`infra/terraform/`): ECR + one EC2 instance running the Compose stack, keys in SSM
   Parameter Store, no SSH, IMDSv2, encrypted disk, budget alert. About $15–20/month; not deployed by default.
 

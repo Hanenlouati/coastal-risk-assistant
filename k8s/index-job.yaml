@@ -1,0 +1,23 @@
+# One-off Job: load the saved chunks and vectors into Qdrant (no PDFs, no API key). Re-run after a re-index.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: index-qdrant
+  namespace: coastal
+spec:
+  backoffLimit: 4
+  ttlSecondsAfterFinished: 3600
+  template:
+    spec:
+      restartPolicy: OnFailure
+      initContainers:
+        - name: wait-for-qdrant
+          image: busybox:1.37
+          command: ["sh", "-c", "until wget -qO- http://qdrant:6333/readyz; do sleep 2; done"]
+      containers:
+        - name: index
+          image: coastal-risk-assistant:latest
+          imagePullPolicy: IfNotPresent
+          command: ["python", "-m", "coastal.index"]
+          envFrom:
+            - configMapRef: { name: api-config }
