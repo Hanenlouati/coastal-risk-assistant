@@ -105,13 +105,14 @@ def feedback(fb: FeedbackRequest) -> FeedbackResponse:
 
 
 @app.get("/flood", response_model=FloodResponse)
-def flood_table(sea_level: flood.SeaLevel | None = None, scenario: flood.Scenario | None = None,
-                vertical_land_movement: flood.LandMovement | None = None,
-                year: int | None = None) -> FloodResponse:
-    """My Lecce flood results, filtered; no LLM involved. Years: 2020, 2040, 2060, 2080."""
-    if year is not None and year not in get_args(flood.Year):
-        raise HTTPException(422, f"year must be one of {get_args(flood.Year)}")
-    return FloodResponse(source=flood.NOTE, rows=flood.query(sea_level, scenario, vertical_land_movement, year))
+def flood_table(area: flood.Area | None = None, return_period_years: int | None = None,
+                scenario: flood.Scenario | None = None, year: int | None = None) -> FloodResponse:
+    """My Lecce storm-flood results (v2), filtered; no LLM involved."""
+    for name, value, allowed in (("return_period_years", return_period_years, get_args(flood.ReturnPeriod)),
+                                 ("year", year, get_args(flood.Year))):
+        if value is not None and value not in allowed:
+            raise HTTPException(422, f"{name} must be one of {allowed}")
+    return FloodResponse(source=flood.NOTE, rows=flood.query(area, return_period_years, scenario, year))
 
 
 @app.get("/health", response_model=Health)

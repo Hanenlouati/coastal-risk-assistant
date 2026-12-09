@@ -20,9 +20,14 @@ Plus, for the agent:
 | Source | What | Where |
 |---|---|---|
 | 6 open-access papers (CC BY) on Italian / Lecce coastal flooding, extreme sea levels, past European floods | 256 chunks, own Qdrant collection | `data/raw/papers/SOURCES.md` |
-| My Lecce coastal-flooding results ([coastal-flooding](https://github.com/Hanenlouati/coastal-flooding), v1): flooded area, depth, volume by sea level, scenario, land subsidence and year | 32-row table | `data/public/lecce_flood_results.csv` |
+| My Lecce coastal-flooding results ([coastal-flooding](https://github.com/Hanenlouati/coastal-flooding), v2 model, k = 0.005): storm flooding (10-, 50-, 100-year extreme sea level), SSP2-4.5 / SSP5-8.5, 2020–2080, for the whole coast and 8 areas (Torre Rinalda … Frigole) | 216-row table | `data/public/lecce_flood_by_area.csv` |
 
 The PDFs are not stored in the repo (`data/raw/` is git-ignored); `data/raw/papers/SOURCES.md` lists where to get them.
+
+The flood table is computed by `scripts/build_flood_by_area.py` from my v2 depth rasters and the 8 area
+polygons (neither is published; only the aggregated numbers are). Check: the whole-coast rows match the v2 results
+of the coastal-flooding repo in all 24 runs (largest difference 0.0007 km²). The areas overlap slightly, so their
+sum is about 1% above the whole-coast value; the tool tells the agent never to add areas up.
 
 ## Evaluation
 - **Ground truth:** gpt-4o-mini wrote 5 questions for each of 100 randomly sampled chunks (500 questions).
@@ -151,7 +156,7 @@ calling (`src/coastal/agent.py`), no framework, so every step is visible.
 |---|---|
 | `search_ipcc` | 5 IPCC passages (the v3 hybrid search) |
 | `search_papers` | 5 passages from the 6 papers (same hybrid search, own Qdrant collection) |
-| `flood_metrics` | rows of my Lecce flood-results table, filtered by sea level, scenario, land subsidence and year |
+| `flood_metrics` | rows of my Lecce flood table, filtered by area, storm return period, scenario and year |
 | `web_search` | Tavily results for recent or local news (needs `TAVILY_API_KEY`) |
 
 First tests on an earlier corpus showed why numbers belong in a structured tool: read from PDF text, the
@@ -200,7 +205,7 @@ Claude Haiku 5.5 (fast) and Claude Sonnet 5.5 (judge, strong model).
 ```bash
 uv sync
 docker compose up -d                                            # Qdrant on localhost:6333 (dashboard: /dashboard)
-PYTHONPATH=src uv run python scripts/build_flood_table.py      # my flood stats -> data/public/lecce_flood_results.csv
+uv run python scripts/build_flood_by_area.py <v2_rasters> <area_polygons>   # -> data/public/lecce_flood_by_area.csv
 PYTHONPATH=src uv run python -m coastal.ingest                  # IPCC PDFs -> data/processed/chunks.json
 PYTHONPATH=src uv run python scripts/generate_ground_truth.py   # original experiment: needs OPENAI_API_KEY
 PYTHONPATH=src uv run python -m coastal.search_v2               # chunk embeddings (local bge-small; EMBEDDER=openai for the original)

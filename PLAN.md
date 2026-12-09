@@ -10,7 +10,7 @@ Principle: simplest approach that works, every choice backed by a measurement.
 |---|---|---|
 | 3 IPCC reports (AR6 WGI SPM, AR6 WGI Ch.9, SROCC Ch.4) | Text, RAG (957 chunks) | data/raw/ipcc/ (not committed) |
 | 6 open-access papers (Mannarini 2025, Cappucci 2024, Perini 2016, Vafeidis 2019, Kirezci 2020, Le Gal 2023) | Text, RAG (256 chunks) | data/raw/papers/ (SOURCES.md) |
-| My Lecce flood results (coastal-flooding repo, v1) | Structured table, 32 rows | data/public/lecce_flood_results.csv |
+| My Lecce flood results (coastal-flooding repo, v2, extreme sea level only) | Structured table, 216 rows: whole coast + 8 areas × 24 storm runs | data/public/lecce_flood_by_area.csv |
 | Web (Tavily) | Live search | – |
 
 Only my own flood version is used. Unused, paywalled and unpublished material lives outside the repo

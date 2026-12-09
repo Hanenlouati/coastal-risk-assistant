@@ -49,5 +49,5 @@ jobs:
         run: |
           docker run -d --name api -p 8000:8000 -e WARM_UP=0 coastal-risk-assistant:ci
           curl -sf --retry 30 --retry-all-errors --retry-delay 2 http://localhost:8000/health || (docker logs api; exit 1)
-          curl -sf "http://localhost:8000/flood?sea_level=extreme&scenario=SSP5-8.5&vertical_land_movement=with&year=2080" | grep -q 4.392
+          curl -sf "http://localhost:8000/flood?area=Idume&return_period_years=100&scenario=SSP5-8.5&year=2080" | grep -q 0.8462
           docker rm -f api

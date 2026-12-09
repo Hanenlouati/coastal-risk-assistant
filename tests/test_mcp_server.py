@@ -17,18 +17,19 @@ def test_tool_is_listed_read_only_with_typed_inputs():
     assert [t.name for t in tools] == ["flood_metrics"]
     tool = tools[0]
     assert tool.annotations.read_only_hint is True and tool.output_schema
-    assert set(tool.input_schema["properties"]) == {"sea_level", "scenario", "vertical_land_movement", "year"}
+    assert set(tool.input_schema["properties"]) == {"area", "return_period_years", "scenario", "year"}
 
 
 def test_tool_returns_structured_rows():
-    result = call(lambda c: c.call_tool("flood_metrics", {"sea_level": "extreme", "scenario": "SSP5-8.5",
-                                                         "vertical_land_movement": "with", "year": 2080}))
+    result = call(lambda c: c.call_tool("flood_metrics", {"area": "Idume", "return_period_years": 100,
+                                                         "scenario": "SSP5-8.5", "year": 2080}))
     assert not result.is_error
-    assert result.structured_content["result"][0]["flooded_area_km2"] == 4.392
+    assert result.structured_content["result"][0]["flooded_area_km2"] == 0.8462
 
 
-def test_invalid_year_is_an_error_result():
+def test_invalid_inputs_are_error_results():
     assert call(lambda c: c.call_tool("flood_metrics", {"year": 2100})).is_error
+    assert call(lambda c: c.call_tool("flood_metrics", {"area": "Rome"})).is_error
 
 
 def test_method_resource():

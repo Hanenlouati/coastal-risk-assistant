@@ -7,13 +7,13 @@ from coastal import agent
 def test_tool_call_then_answer(fake_claude):
     fake_claude.replies = [
         reply([block("thinking", thinking="", signature="sig"),
-               tool_use("t1", "flood_metrics", {"sea_level": "extreme", "scenario": "SSP5-8.5",
-                                                "vertical_land_movement": "with", "year": 2080})],
+               tool_use("t1", "flood_metrics", {"area": "Idume", "return_period_years": 100,
+                                                "scenario": "SSP5-8.5", "year": 2080})],
               stop_reason="tool_use"),
-        reply([text("About 4.39 km2 [Lecce flood model].")]),
+        reply([text("About 0.85 km2 at Idume [Lecce flood model].")]),
     ]
     out = agent.run("How much floods in 2080?")
-    assert out["answer"] == "About 4.39 km2 [Lecce flood model]."
+    assert out["answer"] == "About 0.85 km2 at Idume [Lecce flood model]."
     assert out["llm_calls"] == 2 and [s["tool"] for s in out["steps"]] == ["flood_metrics"]
     assert out["usage"] == {"input_tokens": 200, "output_tokens": 40}
 
@@ -21,7 +21,7 @@ def test_tool_call_then_answer(fake_claude):
     assert second[1]["content"][0].type == "thinking"         # assistant turn sent back unchanged
     result = second[2]["content"][0]
     assert result["type"] == "tool_result" and result["tool_use_id"] == "t1"
-    assert "4.392" in result["content"] and "is_error" not in result
+    assert "0.8462" in result["content"] and "is_error" not in result
 
 
 def test_first_request_has_tools_system_prompt_and_auto_choice(fake_claude):

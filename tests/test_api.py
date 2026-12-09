@@ -21,11 +21,11 @@ def client(monkeypatch, tmp_path):
 
 
 def test_agent_mode_returns_answer_steps_and_cost(client, fake_claude, tmp_path):
-    fake_claude.replies = [reply([text("About 4.39 km2 [Lecce flood model].")], input_tokens=1000, output_tokens=100)]
+    fake_claude.replies = [reply([text("About 0.85 km2 [Lecce flood model].")], input_tokens=1000, output_tokens=100)]
     r = client.post("/ask", json={"question": "How much of Lecce floods in 2080?"})
     assert r.status_code == 200
     body = r.json()
-    assert body["answer"] == "About 4.39 km2 [Lecce flood model]." and body["mode"] == "agent"
+    assert body["answer"] == "About 0.85 km2 [Lecce flood model]." and body["mode"] == "agent"
     assert body["model"] == agent.MODEL and body["usage"] == {"input_tokens": 1000, "output_tokens": 100}
     assert body["cost_usd"] == pytest.approx((1000 * 0.10 + 100 * 0.50) / 1e6)
     logged = [json.loads(line) for line in (tmp_path / "requests.jsonl").read_text().splitlines()]
@@ -77,10 +77,12 @@ def test_feedback_is_logged(client, tmp_path):
 
 
 def test_flood_endpoint_filters_and_validates(client):
-    body = client.get("/flood", params={"sea_level": "extreme", "scenario": "SSP5-8.5",
-                                        "vertical_land_movement": "with", "year": 2080}).json()
-    assert [r["flooded_area_km2"] for r in body["rows"]] == [4.392] and "Lecce" in body["source"]
+    body = client.get("/flood", params={"area": "Idume", "return_period_years": 100,
+                                        "scenario": "SSP5-8.5", "year": 2080}).json()
+    assert [r["flooded_area_km2"] for r in body["rows"]] == [0.8462] and "Lecce" in body["source"]
     assert client.get("/flood", params={"year": 2100}).status_code == 422
+    assert client.get("/flood", params={"return_period_years": 20}).status_code == 422
+    assert client.get("/flood", params={"area": "Rome"}).status_code == 422
 
 
 def test_openapi_documents_the_endpoints(client):

@@ -15,20 +15,19 @@ from coastal import flood
 
 server = MCPServer(
     name="lecce-flood",
-    instructions=("Coastal-flood results for Lecce (Italy) from an enhanced-bathtub model: flooded area, depth and "
-                  "volume by sea level, SSP scenario, land subsidence and year (2020-2080). "
+    instructions=("Storm-flood results for Lecce (Italy) from an attenuated-bathtub model: flooded area, depth and "
+                  "volume for the whole coast and 8 areas, by storm return period, SSP scenario and year (2020-2080). "
                   "Cite results as [Lecce flood model]."),
 )
 
 
 @server.tool(annotations=ToolAnnotations(title="Lecce flood results", readOnlyHint=True, openWorldHint=False))
-def flood_metrics(sea_level: flood.SeaLevel | None = None, scenario: flood.Scenario | None = None,
-                  vertical_land_movement: flood.LandMovement | None = None,
-                  year: flood.Year | None = None) -> list[flood.FloodRow]:
-    """Flood results for the Lecce coast: flooded area (km2), mean and max depth (m), volume (million m3).
-    extreme = 100-year storm event, mean = permanent sea-level rise; vertical_land_movement 'with' includes
-    land subsidence. Leave a filter empty to get all matching rows."""
-    return flood.query(sea_level, scenario, vertical_land_movement, year)
+def flood_metrics(area: flood.Area | None = None, return_period_years: flood.ReturnPeriod | None = None,
+                  scenario: flood.Scenario | None = None, year: flood.Year | None = None) -> list[flood.FloodRow]:
+    """Storm-flood results for the Lecce coast (Italy): flooded area (km2), mean and max depth (m), volume
+    (million m3), for the whole coast or one of 8 areas, by storm return period (10/50/100-year), SSP scenario and
+    year. Areas overlap slightly: do not add them up. Leave a filter empty to get all matching rows."""
+    return flood.query(area, return_period_years, scenario, year)
 
 
 @server.resource("flood://lecce/method", name="method", mime_type="text/plain")

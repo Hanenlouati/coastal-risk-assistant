@@ -3,7 +3,7 @@
 Tools:
 - search_ipcc: hybrid search over the IPCC reports (v3)
 - search_papers: hybrid search over research papers on Italian coastal flooding (coastal/papers.py)
-- flood_metrics: my Lecce coastal-flooding results (area, depth, volume; data/public/lecce_flood_results.csv)
+- flood_metrics: my Lecce coastal-flooding results, v2, per coastal area (data/public/lecce_flood_by_area.csv)
 - web_search:  Tavily web search, for recent events and local places the reports don't cover
                (needs TAVILY_API_KEY in .env; without it the tool says so and the agent must cope)
 
@@ -13,6 +13,7 @@ import json
 import os
 import sys
 from datetime import date
+from typing import get_args
 from urllib.parse import urlparse
 
 import httpx
@@ -34,10 +35,12 @@ SYSTEM = """You are a coastal climate-risk assistant. Today is {today}. You have
   a European database of past coastal floods, extreme sea levels, flood-model methods (bathtub,
   roughness). Use it for Italian places, local flood maps and modelling questions.
 - flood_metrics: numbers from my Lecce coastal-flooding model: flooded area (km2), mean and
-  maximum flood depth (m) and flood volume, for the 100-year extreme sea level (storms) and for mean
-  sea level (permanent flooding), SSP2-4.5 and SSP5-8.5, 2020/2040/2060/2080, with or without
-  vertical land movement (land subsidence). Use it for any "how much / how deep / how large" question
-  about flooding on the Lecce coast. You can call it once and compare rows yourself.
+  maximum flood depth (m) and flood volume during storms (extreme sea level: 10-, 50- and 100-year
+  events), SSP2-4.5 and SSP5-8.5, 2020/2040/2060/2080, for the whole Lecce coast and for 8 areas
+  (Torre Rinalda, Spiaggiabella, Idume, Torre Chianca, Zona Montegrappa, Acquatina N, Acquatina S,
+  Frigole). Use it for any "how much / how deep / how large" question about flooding on the Lecce
+  coast or one of these places. Areas overlap slightly: never add them up; use the whole-coast row.
+  It has no permanent (mean sea level) flooding.
 - web_search: the web. Use it for recent events, news, specific places (towns, regions), and
   anything after 2021.
 - You may call tools several times, with different queries, and combine both sources.
@@ -78,15 +81,15 @@ _TOOL_SPECS = [  # name, description, JSON-schema parameters
             "required": ["query"]}}},
     {"type": "function", "function": {
         "name": "flood_metrics",
-        "description": ("Flood results for the Lecce coast (Italy) from my coastal-flooding model: flooded area (km2), "
-                        "mean depth (m), max depth (m) and volume (million m3), by sea level, scenario, land subsidence "
-                        "and year. Leave a filter empty to get all matching rows."),
+        "description": ("Storm-flood results for the Lecce coast (Italy) from my coastal-flooding model (v2): flooded "
+                        "area (km2), mean and max depth (m), volume (million m3), by area, storm return period, "
+                        "scenario and year. Leave a filter empty to get all matching rows."),
         "parameters": {"type": "object", "properties": {
-            "sea_level": {"type": "string", "enum": ["extreme", "mean"],
-                          "description": "extreme = 100-year storm event; mean = permanent sea-level rise"},
+            "area": {"type": "string", "enum": list(get_args(flood.Area)),
+                     "description": "a coastal area, or the whole coast"},
+            "return_period_years": {"type": "integer", "enum": [10, 50, 100],
+                                    "description": "storm return period: 10-, 50- or 100-year event"},
             "scenario": {"type": "string", "enum": ["SSP2-4.5", "SSP5-8.5"]},
-            "vertical_land_movement": {"type": "string", "enum": ["with", "without"],
-                                       "description": "with = includes land subsidence (default in the study maps)"},
             "year": {"type": "integer", "enum": [2020, 2040, 2060, 2080]}},
             "required": []}}},
     {"type": "function", "function": {
@@ -124,9 +127,9 @@ def search_papers(query: str) -> tuple[str, list[str]]:
     return "\n\n".join(f"[{cite_paper(c)}]\n{c['text']}" for c in chunks), [c["id"] for c in chunks]
 
 
-def flood_metrics(sea_level: str | None = None, scenario: str | None = None,
-                  vertical_land_movement: str | None = None, year: int | None = None) -> str:
-    return flood.as_text(flood.query(sea_level, scenario, vertical_land_movement, year))
+def flood_metrics(area: str | None = None, return_period_years: int | None = None,
+                  scenario: str | None = None, year: int | None = None) -> str:
+    return flood.as_text(flood.query(area, return_period_years, scenario, year))
 
 
 def web_search(query: str) -> str:
