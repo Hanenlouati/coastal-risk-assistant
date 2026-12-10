@@ -2,6 +2,11 @@
 # role, which may only push to the ECR repository and tell the instance (via SSM) to pull and restart the API.
 # Only workflows running on the main branch of var.github_repo can assume it.
 
+locals {
+  gh_owner = split("/", var.github_repo)[0]
+  gh_name  = split("/", var.github_repo)[1]
+}
+
 resource "aws_iam_openid_connect_provider" "github" {
   url             = "https://token.actions.githubusercontent.com"
   client_id_list  = ["sts.amazonaws.com"]
@@ -19,7 +24,11 @@ resource "aws_iam_role" "github_deploy" {
       Condition = {
         StringEquals = {
           "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
-          "token.actions.githubusercontent.com:sub" = "repo:${var.github_repo}:ref:refs/heads/main"
+          # GitHub's immutable subject (owner@id/repo@id); the older name-only form is kept for compatibility
+          "token.actions.githubusercontent.com:sub" = [
+            "repo:${local.gh_owner}@${var.github_ids.owner_id}/${local.gh_name}@${var.github_ids.repo_id}:ref:refs/heads/main",
+            "repo:${var.github_repo}:ref:refs/heads/main",
+          ]
         }
       }
     }]

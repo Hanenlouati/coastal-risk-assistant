@@ -38,3 +38,9 @@ variable "github_repo" {
   type        = string
   default     = "Hanenlouati/coastal-risk-assistant"
 }
+
+variable "github_ids" {
+  description = "Numeric owner and repository ids: GitHub's OIDC subject now includes them (immutable, so a re-created repo with the same name cannot deploy)"
+  type        = object({ owner_id = string, repo_id = string })
+  default     = { owner_id = "94170592", repo_id = "1490093708" }
+}
