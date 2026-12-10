@@ -1,7 +1,7 @@
 # AWS deployment (Terraform)
 
 One `t3.small` EC2 instance runs the same Compose stack as locally (Qdrant + API), pulling the API image from ECR.
-Estimated cost: about **$15–20 per month** in eu-south-1 while it runs (instance + 20 GB disk + public IP), plus
+Estimated cost: about **$15–20 per month** in eu-north-1 while it runs (instance + 20 GB disk + public IP), plus
 Claude API usage. `terraform destroy` removes everything. Not deployed by default.
 
 | Resource | Why |
@@ -38,7 +38,7 @@ push to the ECR repository and send the restart command to this instance (SSM). 
 ```bash
 gh variable set AWS_DEPLOY_ROLE_ARN --body "$(terraform -chdir=infra/terraform output -raw github_deploy_role_arn)"
 gh variable set AWS_INSTANCE_ID     --body "$(terraform -chdir=infra/terraform output -raw instance_id)"
-gh variable set AWS_REGION          --body eu-south-1
+gh variable set AWS_REGION          --body eu-north-1
 ```
 
 From then on every push to `main` that passes lint, tests, the Docker check, the evaluation gate and the Terraform

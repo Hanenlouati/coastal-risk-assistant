@@ -4,6 +4,9 @@ An LLM **agent** that answers sea-level-rise and coastal-flooding questions abou
 it decides which tool to call (IPCC reports, research papers, my own flood-model results, the web), reads the
 results and answers only from them. Built in measured versions: each step is kept only if the evaluation shows it helps.
 
+**▶ Live demo (AWS, Stockholm): [http://16.16.216.157:8000](http://16.16.216.157:8000)** · API docs: [/docs](http://16.16.216.157:8000/docs).
+Rate-limited (10 questions/min) with a daily spend cap; running for a limited period.
+
 ## Results
 
 End-to-end evaluation of the agent on **150 questions with known answers** (`scripts/evaluate_agent.py`),
@@ -245,8 +248,8 @@ neighbouring section, and one paper question answered from the IPCC reports inst
 - **Continuous deployment:** after tests, Docker check, evaluation gate and Terraform check pass on `main`, GitHub
   Actions assumes an AWS role through **OIDC** (no stored AWS keys), pushes the image to ECR and restarts the API
   on the instance through SSM. Off until the AWS variables are set.
-- **AWS with Terraform** (`infra/terraform/`): ECR + one EC2 instance running the Compose stack, keys in SSM
-  Parameter Store, no SSH, IMDSv2, encrypted disk, budget alert. About $15–20/month; not deployed by default.
+- **AWS with Terraform** (`infra/terraform/`), **deployed** in eu-north-1: ECR + one EC2 instance running the Compose
+  stack, keys in SSM Parameter Store, no SSH, IMDSv2, encrypted disk, budget alert. About $20/month; `terraform destroy` removes it.
 
 ## API, MCP server and Docker
 The assistant runs as three containers (`docker-compose.yml`):

@@ -1,7 +1,7 @@
 variable "region" {
-  description = "AWS region (eu-south-1 = Milan)"
+  description = "AWS region (eu-north-1 = Stockholm: the home region of a new Free-plan account)"
   type        = string
-  default     = "eu-south-1"
+  default     = "eu-north-1"
 }
 
 variable "instance_type" {
