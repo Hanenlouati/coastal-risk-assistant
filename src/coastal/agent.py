@@ -4,6 +4,7 @@ Tools:
 - search_ipcc: hybrid search over the IPCC reports (v3)
 - search_papers: hybrid search over research papers on Italian coastal flooding (coastal/papers.py)
 - flood_metrics: my Lecce coastal-flooding results, v2, per coastal area (data/public/lecce_flood_by_area.csv)
+- explain_method: the flood model's equations and parameters, word for word (data/public/flood_method.json)
 - web_search:  Tavily web search, for recent events and local places the reports don't cover
                (needs TAVILY_API_KEY in .env; without it the tool says so and the agent must cope)
 
@@ -18,7 +19,7 @@ from urllib.parse import urlparse
 
 import httpx
 
-from coastal import flood, llm, tracing
+from coastal import flood, llm, method, tracing
 from coastal.rag import cite
 
 MODEL = os.getenv("AGENT_MODEL", llm.FAST_MODEL)
@@ -34,7 +35,8 @@ SYSTEM = """You are a coastal climate-risk assistant. Today is {today}. You have
 - search_papers: research papers on coastal flooding in Italy: Lecce / Puglia (Adriatic) flood hazard
   and dune breaches, inundation scenarios for Italian coasts, coastal vulnerability of Italian coasts,
   a European database of past coastal floods, extreme sea levels, flood-model methods (bathtub,
-  roughness). Use it for Italian places, local flood maps and modelling questions.
+  roughness). Use it for Italian places, local flood maps and modelling questions in the literature
+  (for how my own Lecce model computes flooding, use explain_method).
 - flood_metrics: numbers from my Lecce coastal-flooding model: flooded area (km2), mean and
   maximum flood depth (m) and flood volume during storms (extreme sea level: 10-, 50- and 100-year
   events), SSP2-4.5 and SSP5-8.5, 2020/2040/2060/2080, for the whole Lecce coast and for 8 areas
@@ -42,6 +44,11 @@ SYSTEM = """You are a coastal climate-risk assistant. Today is {today}. You have
   Frigole). Use it for any "how much / how deep / how large" question about flooding on the Lecce
   coast or one of these places. Areas overlap slightly: never add them up; use the whole-coast row.
   It has no permanent (mean sea level) flooding.
+- explain_method: the equations and parameters of my Lecce flood model, exactly as written in its
+  repository (topics: {topics}). Use it for any question on how the flooding was computed: which
+  formula, connectivity, friction, attenuation, the value of k or alpha, the sensitivity test,
+  scenarios, terrain. Quote its equations and values exactly; never rewrite or "fix" an equation.
+  If a detail is not in its result, say it is not documented (search_papers may add context).
 - web_search: the web. Use it for recent events, news, specific places (towns, regions), and
   anything after 2021.
 - You may call tools several times, with different queries, and combine both sources.
@@ -59,7 +66,7 @@ SYSTEM = """You are a coastal climate-risk assistant. Today is {today}. You have
 Answer rules:
 - Use only facts from tool results. Do not answer from your own memory.
 - Cite after each fact: IPCC as [SROCC Ch.4, p.12], papers as [Mannarini et al. 2025 (Lecce), p.4],
-  flood numbers as [Lecce flood model],
+  flood numbers as [Lecce flood model], equations and parameters as [Lecce flood model, method],
   web as [web: example.com].
 - Numbers keep their year, scenario (e.g. SSP5-8.5) and baseline. IPCC passages often give several
   years side by side (2050, 2100, 2150): before using a number, check which year it belongs to.
@@ -93,6 +100,15 @@ _TOOL_SPECS = [  # name, description, JSON-schema parameters
             "scenario": {"type": "string", "enum": ["SSP2-4.5", "SSP5-8.5"]},
             "year": {"type": "integer", "enum": [2020, 2040, 2060, 2080]}},
             "required": []}}},
+    {"type": "function", "function": {
+        "name": "explain_method",
+        "description": ("Equations and parameters of my Lecce coastal-flooding model, word for word from its repository, "
+                        "with meaning, unit and value of each parameter and the file/section to cite. One topic per "
+                        "call; an unknown topic returns the list of topics."),
+        "parameters": {"type": "object", "properties": {
+            "topic": {"type": "string", "enum": method.topic_ids(),
+                      "description": "; ".join(f"{t.id}: {t.title}" for t in method.method().topics)}},
+            "required": ["topic"]}}},
     {"type": "function", "function": {
         "name": "web_search",
         "description": "Search the web for recent news, events and information about specific places. Returns 5 results.",
@@ -133,6 +149,10 @@ def flood_metrics(area: str | None = None, return_period_years: int | None = Non
     return flood.as_text(flood.query(area, return_period_years, scenario, year))
 
 
+def explain_method(topic: str) -> str:
+    return method.as_text(topic)
+
+
 def web_search(query: str) -> str:
     key = os.getenv("TAVILY_API_KEY")
     if not key:
@@ -149,13 +169,17 @@ def web_search(query: str) -> str:
 
 
 FUNCTIONS = {"search_ipcc": search_ipcc, "search_papers": search_papers,
-             "flood_metrics": flood_metrics, "web_search": web_search}
+             "flood_metrics": flood_metrics, "explain_method": explain_method, "web_search": web_search}
 
 
 def warm_up():
     """Load both search indexes once (call before running the agent from several threads)."""
     search_ipcc("sea level")
     search_papers("Lecce")
+
+
+def system_prompt() -> str:
+    return SYSTEM.format(today=date.today().isoformat(), topics=", ".join(method.topic_ids()))
 
 
 @tracing.traced("tool", as_type="tool")
@@ -166,7 +190,7 @@ def call_tool(name: str, args: dict):
 @tracing.traced("agent", as_type="agent")
 def run(question: str, model: str = MODEL, verbose: bool = False) -> dict:
     """Returns {"answer", "steps": [{"tool", "query", "result", "ids"}], "llm_calls", "usage"}."""
-    system = SYSTEM.format(today=date.today().isoformat())
+    system = system_prompt()
     messages = [{"role": "user", "content": question}]
     steps, usage = [], {"input_tokens": 0, "output_tokens": 0}
 

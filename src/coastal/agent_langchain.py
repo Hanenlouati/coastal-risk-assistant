@@ -7,7 +7,6 @@ evaluation can check which sources were retrieved, exactly as for the hand-writt
     PYTHONPATH=src uv run python -m coastal.agent_langchain "How deep does Idume flood in 2080?"
 """
 import sys
-from datetime import date
 
 from langchain.agents import create_agent
 from langchain_anthropic import ChatAnthropic
@@ -33,7 +32,7 @@ def _tool(name: str) -> StructuredTool:
 def build(model: str = agent.MODEL):
     llm = ChatAnthropic(model=model, max_tokens=agent.MAX_TOKENS)
     return create_agent(llm, tools=[_tool(t["name"]) for t in agent.TOOLS],
-                        system_prompt=agent.SYSTEM.format(today=date.today().isoformat()))
+                        system_prompt=agent.system_prompt())
 
 
 def run(question: str, model: str = agent.MODEL) -> dict:
