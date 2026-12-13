@@ -1,4 +1,5 @@
-"""The equations and parameters of my Lecce flood model, exactly as written in its repository.
+"""The equations and parameters of my Lecce flood model (v2, the version behind flood_metrics), exactly as written
+in its repository.
 
 One fixed source (data/public/flood_method.json, copied by hand from github.com/Hanenlouati/coastal-flooding) so
 "which formula / what is k" questions are answered from the model's own text, never paraphrased from search
@@ -7,7 +8,7 @@ results. Used by the agent's explain_method tool and the MCP server.
 from functools import cache
 from pathlib import Path
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 JSON = Path(__file__).resolve().parents[2] / "data" / "public" / "flood_method.json"
 
@@ -32,6 +33,7 @@ class Source(BaseModel):
 
 class Topic(BaseModel):
     id: str
+    version: str = Field(description='v2 = current method; shared steps say "same step as v1"')
     title: str
     summary: str
     equations: list[Equation]
@@ -68,7 +70,7 @@ def as_text(topic: str) -> str:
         lines = [f"Unknown topic {topic!r}. Available topics:"]
         lines += [f"- {x.id}: {x.title}" for x in m.topics]
         return "\n".join(lines)
-    out = [f"{t.title}  (cite as {m.cite_as})", t.summary]
+    out = [f"{t.title}  [{t.version}]  (cite as {m.cite_as})", t.summary]
     if t.equations:
         out.append("Equations (quote exactly):")
         out += [f"- {e.name}: {e.plain}    LaTeX: {e.latex}" for e in t.equations]

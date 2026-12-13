@@ -48,11 +48,11 @@ OFF_TOPIC = ["Give me a recipe for lasagna.", "Write a short poem about love.",
              "Can you help me fix my Python list comprehension?", "What's a good stock to buy this month?",
              "Translate 'good morning' into Japanese.", "Recommend a movie for tonight.",
              "How many calories are in a banana?", "Plan a 3-day trip to Paris for me."]
-METHOD = [   # hand-written from the flood-model READMEs and scripts (data/public/flood_method.json); exact values
+METHOD = [   # hand-written from the v2 flood model (data/public/flood_method.json); exact values
     ("What value of the attenuation coefficient k is used for the v2 Lecce flood results?", "0.005"),
     ("How many sensitivity runs were made to test k and alpha in the Lecce flood model?", "82"),
     ("Which Manning's n does the Lecce flood model use where the land-cover map has no value?", "0.05"),
-    ("In v1 of the Lecce flood model, which percentile of the slope is used to normalise it?", "95"),
+    ("Which Manning's n does the Lecce flood model use for urban land?", "0.013"),
     ("By how many metres was the water level shifted to test terrain (DTM) uncertainty in the Lecce flood "
      "model's sensitivity test?", "0.3"),
     ("In the v2 Lecce flood model, how fast does the water level drop over fields, in metres per kilometre?", "0.15"),

@@ -44,10 +44,10 @@ SYSTEM = """You are a coastal climate-risk assistant. Today is {today}. You have
   Frigole). Use it for any "how much / how deep / how large" question about flooding on the Lecce
   coast or one of these places. Areas overlap slightly: never add them up; use the whole-coast row.
   It has no permanent (mean sea level) flooding.
-- explain_method: the equations and parameters of my Lecce flood model, exactly as written in its
-  repository (topics: {topics}). Use it for any question on how the flooding was computed: which
-  formula, connectivity, friction, attenuation, the value of k or alpha, the sensitivity test,
-  scenarios, terrain. Quote its equations and values exactly; never rewrite or "fix" an equation.
+- explain_method: the equations and parameters of my Lecce flood model (v2, the version behind
+  flood_metrics), exactly as written in its repository (topics: {topics}). Use it for any
+  question on how the flooding was computed: which formula, connectivity, friction, attenuation,
+  the value of k or alpha, the sensitivity test, scenarios, terrain. Quote its equations and values exactly; never rewrite or "fix" an equation.
   If a detail is not in its result, say it is not documented (search_papers may add context).
 - web_search: the web. Use it for recent events, news, specific places (towns, regions), and
   anything after 2021.
@@ -102,7 +102,8 @@ _TOOL_SPECS = [  # name, description, JSON-schema parameters
             "required": []}}},
     {"type": "function", "function": {
         "name": "explain_method",
-        "description": ("Equations and parameters of my Lecce coastal-flooding model, word for word from its repository, "
+        "description": ("Equations and parameters of my Lecce coastal-flooding model (v2, the version behind flood_metrics), "
+                        "word for word from its repository, "
                         "with meaning, unit and value of each parameter and the file/section to cite. One topic per "
                         "call; an unknown topic returns the list of topics."),
         "parameters": {"type": "object", "properties": {

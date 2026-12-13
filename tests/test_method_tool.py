@@ -6,8 +6,8 @@ from langchain_core.messages import ToolMessage
 
 from coastal import agent, agent_langchain, method
 
-TOPICS = ["overview", "sea_level", "candidate_cells", "connectivity", "friction_v1", "depth_v1", "friction_v2",
-          "attenuation_v2", "k_coefficient", "sensitivity", "scenarios", "terrain"]
+TOPICS = ["overview", "sea_level", "candidate_cells", "connectivity", "friction", "attenuation", "k_coefficient",
+          "sensitivity", "scenarios", "terrain"]
 
 
 def test_file_is_valid_and_every_topic_cites_a_source():
@@ -16,6 +16,14 @@ def test_file_is_valid_and_every_topic_cites_a_source():
     for t in method.method().topics:
         assert t.sources and all(s.file and s.section for s in t.sources), t.id
         assert all(e.plain and e.latex for e in t.equations), t.id
+
+
+def test_v2_is_the_method_and_v1_only_formulas_are_left_out():
+    for t in method.method().topics:
+        assert t.version.startswith("v2"), t.id
+    everything = "\n".join(agent.explain_method(t) for t in TOPICS)
+    assert "slope_norm" not in everything and "P95(cost)" not in everything     # v1 friction and damping
+    assert "[v2, same step as v1]" in agent.explain_method("candidate_cells")
 
 
 def test_key_values_match_the_flood_model_repository():
@@ -28,12 +36,11 @@ def test_key_values_match_the_flood_model_repository():
     plain = {e.name: e.plain for t in method.method().topics for e in t.equations}
     assert plain["attenuated water level"] == "WL = WL0 - k x D_f"
     assert plain["cost per cell"] == "cost = n x (1 + alpha x S)"
-    assert plain["friction"] == "friction = slope_norm x rough_norm"
     assert plain["run count"].endswith("= 82")
 
 
 def test_tool_quotes_equations_values_and_source():
-    out = agent.explain_method("attenuation_v2")
+    out = agent.explain_method("attenuation")
     assert "WL = WL0 - k x D_f" in out and "WL = WL_0 - k\\,D_f" in out
     assert "depth = WL - max(z, 0) where WL > z" in out
     assert "= 0.005" in out and "[Lecce flood model, method]" in out
@@ -73,7 +80,7 @@ def test_agent_uses_the_tool_for_a_method_question(fake_claude):
 
 def test_same_tool_through_langchain():
     msg = agent_langchain._tool("explain_method").invoke(
-        {"type": "tool_call", "id": "t3", "name": "explain_method", "args": {"topic": "friction_v2"}})
+        {"type": "tool_call", "id": "t3", "name": "explain_method", "args": {"topic": "friction"}})
     assert isinstance(msg, ToolMessage)
     assert "cost = n x (1 + alpha x S)" in msg.content and msg.artifact == []
 

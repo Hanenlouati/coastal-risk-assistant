@@ -38,7 +38,7 @@ def test_method_resource():
 
 
 def test_method_tool_returns_the_exact_equations():
-    result = call(lambda c: c.call_tool("explain_method", {"topic": "attenuation_v2"}))
+    result = call(lambda c: c.call_tool("explain_method", {"topic": "attenuation"}))
     assert not result.is_error
     eqs = {e["name"]: e["plain"] for e in result.structured_content["equations"]}
     assert eqs["attenuated water level"] == "WL = WL0 - k x D_f"

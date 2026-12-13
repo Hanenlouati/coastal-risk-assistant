@@ -222,9 +222,9 @@ calling (`src/coastal/agent.py`), no framework, so every step is visible.
 answered by `explain_method`, not from search results, so the agent quotes the model's formulas instead of
 paraphrasing them. The tool reads `data/public/flood_method.json`, copied by hand from the
 [flood-model repository](https://github.com/Hanenlouati/coastal-flooding) (its READMEs and GRASS GIS scripts):
-12 topics, from the water-level surface and the least-cost connectivity rule to the v1 friction
-(normalised slope × normalised roughness), the v2 attenuation WL = WL0 − k·D_f, the choice of k = 0.005 and the
-82-run sensitivity test. Each topic gives the equation as plain text and LaTeX, every parameter with meaning,
+10 topics on v2, the version behind the flood table: the water-level surface, the least-cost connectivity
+rule, the cost per cell n·(1 + α·S), the attenuation WL = WL0 − k·D_f, the choice of k = 0.005 and the 82-run
+sensitivity test. Steps v2 shares with v1 are labelled as such; v1-only formulas are left out. Each topic gives the equation as plain text and LaTeX, every parameter with meaning,
 unit and value, and the source file and section. The MCP server offers the same tool. Six method questions with
 exact answers were added to the evaluation set (2 validation, 4 test); they are not yet in the results above.
 

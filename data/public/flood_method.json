@@ -2,31 +2,33 @@
   "source_repo": "github.com/Hanenlouati/coastal-flooding",
   "source_commit": "50f8d78",
   "cite_as": "[Lecce flood model, method]",
-  "note": "Copied by hand from the flood-model repository (READMEs and GRASS GIS scripts). Nothing here is derived or corrected: if a detail is not in the source, it is not here. The flood_metrics numbers come from v2.",
+  "note": "Copied by hand from the flood-model repository (READMEs and GRASS GIS scripts). Nothing here is derived or corrected: if a detail is not in the source, it is not here. The current method is v2 (absolute water-level attenuation), the version behind the flood_metrics numbers. Steps v2 shares with v1 are labelled as such; v1-only formulas are not included.",
   "topics": [
     {
       "id": "overview",
-      "title": "Overview: connected bathtub with friction (v1 and v2)",
-      "summary": "A plain bathtub model floods every cell lower than the sea, even inland hollows the water cannot reach. This model adds hydraulic connectivity (only cells reachable from the sea flood) and friction (water loses height as it travels over rough or steep land). v1 reduces the depth with a relative, P95-normalised cost; v2 lowers the water level by an absolute amount, k x friction distance. The flood_metrics results are v2.",
+      "version": "v2",
+      "title": "Overview: connected bathtub with absolute water-level attenuation (v2)",
+      "summary": "A plain bathtub model floods every cell lower than the sea, even inland hollows the water cannot reach. This model (v2, the current version) adds hydraulic connectivity (only cells reachable from the sea flood) and absolute attenuation: the water level drops by k x friction distance from the shore, so the attenuation does not depend on the size of the flooded area and can be compared with published attenuation rates. Same inputs, sea-level scenarios and outputs as v1; only the friction and attenuation step changes. The flood_metrics results are v2.",
       "equations": [],
       "parameters": [],
       "sources": [
         {
-          "file": "README.md",
-          "section": "Method"
-        },
-        {
-          "file": "README.md",
-          "section": "Versions"
+          "file": "v2_attenuation/README.md",
+          "section": "What changes from v1"
         },
         {
           "file": "v2_attenuation/README.md",
-          "section": "What changes from v1"
+          "section": "Equations"
+        },
+        {
+          "file": "README.md",
+          "section": "Method"
         }
       ]
     },
     {
       "id": "sea_level",
+      "version": "v2, same step as v1",
       "title": "Water level surface (mean and extreme sea level)",
       "summary": "Projected sea-level points along the coast (.gpkg) are rasterised and spread inland: every cell takes the value of the nearest coastal point, so the water level varies along the coast. Extreme sea level is the 10-, 50- or 100-year return level of extreme total sea level (AdriaClimPlus, combining the NEMO ocean model and the WW3 wave model); mean sea level is the mean total sea level from NEMO. The input points include a +36.7 cm datum correction, and runs exist with and without vertical land movement (VLM).",
       "equations": [
@@ -72,13 +74,14 @@
           "section": "Data sources"
         },
         {
-          "file": "ESL/main.sh",
+          "file": "v2_attenuation/ESL_main.sh",
           "section": "import and r.grow.distance loop"
         }
       ]
     },
     {
       "id": "candidate_cells",
+      "version": "v2, same step as v1",
       "title": "Candidate cells",
       "summary": "A cell can flood only if it is on land (inside the land mask) and its terrain elevation is below the water level.",
       "equations": [
@@ -115,6 +118,7 @@
     },
     {
       "id": "connectivity",
+      "version": "v2, same least-cost step as v1 (v2 grows the shoreline start cells by one cell)",
       "title": "Connectivity: least-cost distance from the shoreline",
       "summary": "GRASS r.cost (with the -k knight's-move option) computes the least-cost distance from the shoreline through the friction (cost) surface of the candidate cells. Only cells reached from the sea can flood. In v2 the start cells are the shoreline cells, grown by one cell (radius 1.5), that are also candidates.",
       "equations": [
@@ -144,106 +148,10 @@
       ]
     },
     {
-      "id": "friction_v1",
-      "title": "v1 friction: normalised slope x normalised roughness",
-      "summary": "In v1 the cost of crossing a cell is the product of a slope factor and a roughness factor. Slope (degrees, from r.slope.aspect on the candidate cells) is divided by its 95th percentile and capped at 1. Roughness (Manning-type coefficients from Copernicus Coastal Zones 2018 land cover) is rescaled to 0-1 with min-max.",
-      "equations": [
-        {
-          "name": "slope factor",
-          "plain": "slope_norm = min(slope / P95(slope), 1)",
-          "latex": "s_{\\mathrm{norm}} = \\min\\!\\left(\\frac{\\mathrm{slope}}{P_{95}(\\mathrm{slope})},\\,1\\right)"
-        },
-        {
-          "name": "roughness factor",
-          "plain": "rough_norm = (n - n_min) / (n_max - n_min)",
-          "latex": "r_{\\mathrm{norm}} = \\frac{n - n_{\\min}}{n_{\\max} - n_{\\min}}"
-        },
-        {
-          "name": "friction",
-          "plain": "friction = slope_norm x rough_norm",
-          "latex": "f = s_{\\mathrm{norm}} \\cdot r_{\\mathrm{norm}}"
-        }
-      ],
-      "parameters": [
-        {
-          "symbol": "slope",
-          "meaning": "terrain slope on the candidate cells",
-          "unit": "degrees",
-          "value": ""
-        },
-        {
-          "symbol": "P95(slope)",
-          "meaning": "95th percentile of the slope",
-          "unit": "degrees",
-          "value": "computed per run (r.quantile)"
-        },
-        {
-          "symbol": "n",
-          "meaning": "land-cover roughness (Manning-type coefficient, Copernicus Coastal Zones 2018)",
-          "unit": "",
-          "value": ""
-        }
-      ],
-      "sources": [
-        {
-          "file": "README.md",
-          "section": "Method, step 3"
-        },
-        {
-          "file": "ESL/main.sh",
-          "section": "steps 7-8 (roughness and slope factors)"
-        },
-        {
-          "file": "v2_attenuation/README.md",
-          "section": "What changes from v1"
-        }
-      ]
-    },
-    {
-      "id": "depth_v1",
-      "title": "v1 depth: raw depth and cost-damped depth",
-      "summary": "Raw depth is water level minus terrain. v1 then reduces it with the least-cost value normalised by its 95th percentile over the flooded zone: a cell at or beyond P95 loses all its depth. This cost-damped depth is the v1 result in maps and tables. The attenuation is relative, so it depends on the size of the flooded area (the reason for v2).",
-      "equations": [
-        {
-          "name": "raw depth",
-          "plain": "depth_raw = WL0 - z (where > 0)",
-          "latex": "d_{\\mathrm{raw}} = WL_0 - z \\quad (d_{\\mathrm{raw}} > 0)"
-        },
-        {
-          "name": "cost-damped depth",
-          "plain": "depth = depth_raw x (1 - min(cost / P95(cost), 1))",
-          "latex": "d = d_{\\mathrm{raw}} \\left(1 - \\min\\!\\left(\\frac{\\mathrm{cost}}{P_{95}(\\mathrm{cost})},\\,1\\right)\\right)"
-        }
-      ],
-      "parameters": [
-        {
-          "symbol": "cost",
-          "meaning": "least-cost distance from the shoreline (r.cost on the v1 friction)",
-          "unit": "",
-          "value": ""
-        },
-        {
-          "symbol": "P95(cost)",
-          "meaning": "95th percentile of the cost over the flooded zone",
-          "unit": "",
-          "value": "computed per run (r.stats.quantile)"
-        }
-      ],
-      "sources": [
-        {
-          "file": "README.md",
-          "section": "Method, step 5"
-        },
-        {
-          "file": "ESL/main.sh",
-          "section": "step 14 (weighted depth reduction)"
-        }
-      ]
-    },
-    {
-      "id": "friction_v2",
-      "title": "v2 cost per cell: n x (1 + alpha x S)",
-      "summary": "v2 uses Manning's n directly (no rescaling) and the slope as a grade, tan(slope), so flat or smooth cells never have zero cost.",
+      "id": "friction",
+      "version": "v2",
+      "title": "Cost per cell: n x (1 + alpha x S)",
+      "summary": "v2 uses Manning's n directly (no rescaling) and the slope as a grade, tan(slope), so flat or smooth cells never have zero cost. The roughness layer is the same land-cover map as in v1 (Copernicus Coastal Zones 2018).",
       "equations": [
         {
           "name": "cost per cell",
@@ -294,12 +202,17 @@
         {
           "file": "v2_attenuation/ESL_main.sh",
           "section": "v2 attenuation parameters"
+        },
+        {
+          "file": "README.md",
+          "section": "Data sources"
         }
       ]
     },
     {
-      "id": "attenuation_v2",
-      "title": "v2 absolute water-level attenuation",
+      "id": "attenuation",
+      "version": "v2",
+      "title": "Absolute water-level attenuation",
       "summary": "The water surface drops by k x friction distance from the shore. The friction distance D_f is the r.cost result times the cell size (in metres). Depth is the attenuated water level minus terrain, where terrain below 0 (lagoon bottoms) counts as 0. Because nothing is normalised, the attenuation does not depend on the size of the flooded area.",
       "equations": [
         {
@@ -351,6 +264,7 @@
     },
     {
       "id": "k_coefficient",
+      "version": "v2",
       "title": "The attenuation coefficient k",
       "summary": "k is not calibrated (there is no observed flood for this coast). k = 0.005 was chosen after the sensitivity test: it is the largest value that keeps every land-use class within the maximum attenuation rates of Vafeidis et al. (2019, Table 2), and it gives 0.15 m/km over fields, close to the 0.2 m/km that Kasmalkar et al. (2024) found best against a hydrodynamic model. k = 0.01 exceeds the Vafeidis maxima for olive groves and forest. The published range used is k = 0.001-0.01, i.e. 0.03-0.3 m/km over fields (n about 0.03).",
       "equations": [
@@ -409,6 +323,7 @@
     },
     {
       "id": "sensitivity",
+      "version": "v2",
       "title": "Sensitivity test (82 runs, logged to MLflow)",
       "summary": "Because k and alpha are not calibrated, the attenuation is rerun for 8 values of k x 5 values of alpha, for the 100-year extreme sea level, SSP5-8.5, 2020 and 2080 (80 runs), plus 2 runs with the water level shifted by -0.3 / +0.3 m (the DTM vertical accuracy) at k = 0.01, alpha = 1: 82 results, each logged to MLflow (parameters k, alpha, scenario, water-level shift; metrics area, mean depth, share deeper than 0.5 m). r.cost does not depend on k, so it runs once per scenario and alpha (10 r.cost runs). Findings: over k = 0.001-0.01 attenuation removes 2-21% of the flooded area; alpha from 0 to 10 changes the area by about 0.2 km2 (k = 0.01); a +/-0.3 m water-level shift moves the 2080 area from 1.74 to 5.18 km2 (k = 0.01), far more than any plausible change of k.",
       "equations": [
@@ -461,6 +376,7 @@
     },
     {
       "id": "scenarios",
+      "version": "v2, same as v1",
       "title": "Scenarios, years and water levels",
       "summary": "Two climate scenarios, four time horizons, mean sea level and three extreme-sea-level return levels, each with and without vertical land movement. The flood_metrics table holds only extreme sea levels, with VLM.",
       "equations": [],
@@ -499,6 +415,7 @@
     },
     {
       "id": "terrain",
+      "version": "v2, same as v1",
       "title": "Terrain, area and data sources",
       "summary": "1 m digital terrain model of the Lecce coast (Municipality of Lecce), roughness from Copernicus Land Monitoring Service Coastal Zones 2018, sea levels from AdriaClimPlus. The DTM vertical accuracy (LiDAR) used in the sensitivity test is 0.3 m.",
       "equations": [],

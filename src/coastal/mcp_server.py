@@ -35,9 +35,9 @@ def flood_metrics(area: flood.Area | None = None, return_period_years: flood.Ret
                                          openWorldHint=False))
 def explain_method(topic: str) -> method.Topic:
     """Equations and parameters of the Lecce flood model, word for word from its repository, with meaning, unit
-    and value of each parameter and the file/section to cite. Topics: overview, sea_level, candidate_cells,
-    connectivity, friction_v1, depth_v1, friction_v2, attenuation_v2, k_coefficient, sensitivity, scenarios,
-    terrain."""
+    and value of each parameter and the file/section to cite. Current method: v2 (absolute water-level
+    attenuation). Topics: overview, sea_level, candidate_cells, connectivity, friction, attenuation, k_coefficient,
+    sensitivity, scenarios, terrain."""
     found = method.get(topic)
     if found is None:
         raise ValueError(f"unknown topic {topic!r}; available: {', '.join(method.topic_ids())}")
