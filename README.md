@@ -226,7 +226,9 @@ paraphrasing them. The tool reads `data/public/flood_method.json`, copied by han
 rule, the cost per cell n·(1 + α·S), the attenuation WL = WL0 − k·D_f, the choice of k = 0.005 and the 82-run
 sensitivity test. Steps v2 shares with v1 are labelled as such; v1-only formulas are left out. Each topic gives the equation as plain text and LaTeX, every parameter with meaning,
 unit and value, and the source file and section. The MCP server offers the same tool. Six method questions with
-exact answers were added to the evaluation set (2 validation, 4 test); they are not yet in the results above.
+exact answers were added to the evaluation set (2 validation, 4 test; `scripts/evaluate_method.py`): **6/6 passed**
+(4/4 on test), the agent called `explain_method` every time and quoted the exact value, for $0.005 in total
+(about 2.6 s per answer). They are not yet in the 150-question table above.
 
 First tests on an earlier corpus showed why numbers belong in a structured tool: read from PDF text, the
 agent misread values and mixed units, while the table tool answered every number question correctly.
