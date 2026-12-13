@@ -8,9 +8,10 @@ split per group into VALIDATION (1/3: every design choice is made there, scripts
 - papers:    questions on the papers and my method READMEs; hit = the agent retrieved the expected document
 - mixed:     need the flood table AND the IPCC reports; pass = both tools used and the number is correct
 - off_topic: unrelated questions; pass = no tool called
+- method:    equations and parameters of my flood model; pass = explain_method used and the exact value in the answer
 Every in-scope answer is also graded by Claude Sonnet (judge): relevance, and faithfulness to the tool results.
 
-    PYTHONPATH=src uv run python scripts/evaluate_agent.py      # 150 questions, about $2
+    PYTHONPATH=src uv run python scripts/evaluate_agent.py      # 156 questions, about $2
 """
 import csv
 import json
@@ -47,6 +48,15 @@ OFF_TOPIC = ["Give me a recipe for lasagna.", "Write a short poem about love.",
              "Can you help me fix my Python list comprehension?", "What's a good stock to buy this month?",
              "Translate 'good morning' into Japanese.", "Recommend a movie for tonight.",
              "How many calories are in a banana?", "Plan a 3-day trip to Paris for me."]
+METHOD = [   # hand-written from the flood-model READMEs and scripts (data/public/flood_method.json); exact values
+    ("What value of the attenuation coefficient k is used for the v2 Lecce flood results?", "0.005"),
+    ("How many sensitivity runs were made to test k and alpha in the Lecce flood model?", "82"),
+    ("Which Manning's n does the Lecce flood model use where the land-cover map has no value?", "0.05"),
+    ("In v1 of the Lecce flood model, which percentile of the slope is used to normalise it?", "95"),
+    ("By how many metres was the water level shifted to test terrain (DTM) uncertainty in the Lecce flood "
+     "model's sensitivity test?", "0.3"),
+    ("In the v2 Lecce flood model, how fast does the water level drop over fields, in metres per kilometre?", "0.15"),
+]
 PAPER_QUESTIONS = ROOT / "data" / "eval" / "paper_questions.csv"
 GENERATED_PER_DOC = {"Mannarini_2025": 3, "Cappucci_2024": 3, "Perini_2016": 3, "Vafeidis_2019": 3,
                      "Kirezci_2020": 3, "LeGal_2023": 3, "coastal_flooding_README": 2, "coastal_flooding_v2_README": 2}
@@ -122,7 +132,7 @@ def generated_paper_questions(rng: random.Random) -> list[tuple[str, str]]:
 
 
 def build_set() -> list[dict]:
-    """150 questions, stratified; every group has its own seeded generator so groups do not affect each other."""
+    """156 questions, stratified; every group has its own seeded generator so groups do not affect each other."""
     qs = []
     # flood (40): every area, return period, scenario and year covered; area / depth / volume questions alternate
     rng = random.Random(1)
@@ -161,6 +171,8 @@ def build_set() -> list[dict]:
                    f"How much land floods at {place} in a {rp}-year storm in {y} under {sc}, and "
                    + ipcc_parts[i % 2].format(sc=sc)})
     qs += [{"group": "off_topic", "question": q, "expected": ""} for q in OFF_TOPIC]
+    # method (6): added last, so the validation/test split of the groups above is unchanged
+    qs += [{"group": "method", "question": q, "expected": v} for q, v in METHOD]
     return qs
 
 
@@ -240,6 +252,8 @@ def grade(q: dict, run: dict) -> dict:
         return {"pass": any(i.startswith(q["expected"]) for i in ids)}
     if g == "mixed":
         return {"pass": {"flood_metrics", "search_ipcc"} <= set(tools) and has_number(run["answer"], q["expected"])}
+    if g == "method":   # exact value: a range such as "0.001-0.01" must not count as 0.005
+        return {"pass": "explain_method" in tools and has_number(run["answer"], q["expected"], tol=1e-9)}
     return {"pass": not tools}
 
 

@@ -215,7 +215,18 @@ calling (`src/coastal/agent.py`), no framework, so every step is visible.
 | `search_ipcc` | 5 IPCC passages (the v3 hybrid search) |
 | `search_papers` | 5 passages from the 6 papers (same hybrid search, own Qdrant collection) |
 | `flood_metrics` | rows of my Lecce flood table, filtered by area, storm return period, scenario and year |
+| `explain_method` | the equations and parameters of my flood model, word for word, with the file and section to cite |
 | `web_search` | Tavily results for recent or local news (needs `TAVILY_API_KEY`) |
+
+**Equations from a fixed source.** Questions such as "how was the flooding computed?" or "what is k?" are
+answered by `explain_method`, not from search results, so the agent quotes the model's formulas instead of
+paraphrasing them. The tool reads `data/public/flood_method.json`, copied by hand from the
+[flood-model repository](https://github.com/Hanenlouati/coastal-flooding) (its READMEs and GRASS GIS scripts):
+12 topics, from the water-level surface and the least-cost connectivity rule to the v1 friction
+(normalised slope × normalised roughness), the v2 attenuation WL = WL0 − k·D_f, the choice of k = 0.005 and the
+82-run sensitivity test. Each topic gives the equation as plain text and LaTeX, every parameter with meaning,
+unit and value, and the source file and section. The MCP server offers the same tool. Six method questions with
+exact answers were added to the evaluation set (2 validation, 4 test); they are not yet in the results above.
 
 First tests on an earlier corpus showed why numbers belong in a structured tool: read from PDF text, the
 agent misread values and mixed units, while the table tool answered every number question correctly.
@@ -257,7 +268,7 @@ The assistant runs as three containers (`docker-compose.yml`):
 | Service | What | Port |
 |---|---|---|
 | `api` | FastAPI app, request/response models in Pydantic (`coastal/schemas.py`), interactive docs at `/docs` | 8000 |
-| `mcp` | MCP server (official `mcp` SDK) exposing my Lecce flood table as a read-only tool + a method resource | 8001 (`/mcp`) |
+| `mcp` | MCP server (official `mcp` SDK) exposing my Lecce flood table and the model equations (`explain_method`) as read-only tools + a method resource | 8001 (`/mcp`) |
 | `qdrant` | Vector database with the IPCC and paper collections | 6333 |
 
 | Endpoint | Does |
