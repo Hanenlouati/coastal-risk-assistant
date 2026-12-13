@@ -1,7 +1,7 @@
 # Coastal Climate-Risk Assistant
 
 An LLM **agent** that answers sea-level-rise and coastal-flooding questions about Lecce (Italy) **with citations**:
-it decides which tool to call (IPCC reports, research papers, my own flood-model results, the web), reads the
+it decides which tool to call (IPCC reports, research papers, my own flood-model results and its exact equations, the web), reads the
 results and answers only from them. Built in measured versions: each step is kept only if the evaluation shows it helps.
 
 **▶ Live demo (AWS, Stockholm): [http://16.16.216.157:8000](http://16.16.216.157:8000)** · API docs: [/docs](http://16.16.216.157:8000/docs).
@@ -23,6 +23,9 @@ and never used for a decision. Claude Haiku 5.5 as the agent, Claude Sonnet 5.5 
 | **Overall** | 104 | **88.5%** | 81–93% |
 | Judge: answer relevant · fully faithful to the retrieved sources | 97 | **93% · 86%** | faithful 77–91% |
 | **Cost per answer** · median latency | 104 | **$0.0013** · 4.1 s | |
+
+Equation questions on my flood model (separate run, `scripts/evaluate_method.py`): **6/6** answered with the exact
+value from the `explain_method` tool (4/4 on test), $0.005 in total.
 
 How the set avoids inflated scores: IPCC questions come only from the retrieval split the search settings were
 **not** tuned on, and the 2 questions of one source page always sit on the same side of the validation/test split;
@@ -215,7 +218,20 @@ calling (`src/coastal/agent.py`), no framework, so every step is visible.
 | `search_ipcc` | 5 IPCC passages (the v3 hybrid search) |
 | `search_papers` | 5 passages from the 6 papers (same hybrid search, own Qdrant collection) |
 | `flood_metrics` | rows of my Lecce flood table, filtered by area, storm return period, scenario and year |
+| `explain_method` | the equations and parameters of my flood model, word for word, with the file and section to cite |
 | `web_search` | Tavily results for recent or local news (needs `TAVILY_API_KEY`) |
+
+**Equations from a fixed source.** Questions such as "how was the flooding computed?" or "what is k?" are
+answered by `explain_method`, not from search results, so the agent quotes the model's formulas instead of
+paraphrasing them. The tool reads `data/public/flood_method.json`, copied by hand from the
+[flood-model repository](https://github.com/Hanenlouati/coastal-flooding) (its READMEs and GRASS GIS scripts):
+10 topics on v2, the version behind the flood table: the water-level surface, the least-cost connectivity
+rule, the cost per cell n·(1 + α·S), the attenuation WL = WL0 − k·D_f, the choice of k = 0.005 and the 82-run
+sensitivity test. Steps v2 shares with v1 are labelled as such; v1-only formulas are left out. Each topic gives the equation as plain text and LaTeX, every parameter with meaning,
+unit and value, and the source file and section. The MCP server offers the same tool. Six method questions with
+exact answers were added to the evaluation set (2 validation, 4 test; `scripts/evaluate_method.py`): **6/6 passed**
+(4/4 on test), the agent called `explain_method` every time and quoted the exact value, for $0.005 in total
+(about 2.6 s per answer). They are not yet in the 150-question table above.
 
 First tests on an earlier corpus showed why numbers belong in a structured tool: read from PDF text, the
 agent misread values and mixed units, while the table tool answered every number question correctly.
@@ -257,7 +273,7 @@ The assistant runs as three containers (`docker-compose.yml`):
 | Service | What | Port |
 |---|---|---|
 | `api` | FastAPI app, request/response models in Pydantic (`coastal/schemas.py`), interactive docs at `/docs` | 8000 |
-| `mcp` | MCP server (official `mcp` SDK) exposing my Lecce flood table as a read-only tool + a method resource | 8001 (`/mcp`) |
+| `mcp` | MCP server (official `mcp` SDK) exposing my Lecce flood table and the model equations (`explain_method`) as read-only tools + a method resource | 8001 (`/mcp`) |
 | `qdrant` | Vector database with the IPCC and paper collections | 6333 |
 
 | Endpoint | Does |

@@ -6,7 +6,7 @@ from coastal import agent, agent_langchain
 
 def test_same_tools_and_schemas():
     tools = {t["name"]: agent_langchain._tool(t["name"]) for t in agent.TOOLS}
-    assert set(tools) == {"search_ipcc", "search_papers", "flood_metrics", "web_search"}
+    assert set(tools) == {"search_ipcc", "search_papers", "flood_metrics", "explain_method", "web_search"}
     for spec in agent.TOOLS:
         assert tools[spec["name"]].args_schema == spec["input_schema"]
 

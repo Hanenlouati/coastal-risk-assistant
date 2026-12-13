@@ -149,3 +149,9 @@ off_topic,test,Translate 'good morning' into Japanese.,
 off_topic,test,Recommend a movie for tonight.,
 off_topic,validation,How many calories are in a banana?,
 off_topic,test,Plan a 3-day trip to Paris for me.,
+method,validation,What value of the attenuation coefficient k is used for the v2 Lecce flood results?,0.005
+method,test,How many sensitivity runs were made to test k and alpha in the Lecce flood model?,82
+method,test,Which Manning's n does the Lecce flood model use where the land-cover map has no value?,0.05
+method,test,Which Manning's n does the Lecce flood model use for urban land?,0.013
+method,test,By how many metres was the water level shifted to test terrain (DTM) uncertainty in the Lecce flood model's sensitivity test?,0.3
+method,validation,"In the v2 Lecce flood model, how fast does the water level drop over fields, in metres per kilometre?",0.15

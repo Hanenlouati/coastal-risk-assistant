@@ -28,7 +28,7 @@ def test_first_request_has_tools_system_prompt_and_auto_choice(fake_claude):
     fake_claude.replies = [reply([text("I only help with coastal climate risk.")])]
     agent.run("Give me a pasta recipe")
     req = fake_claude.requests[0]
-    assert {t["name"] for t in req["tools"]} == {"search_ipcc", "search_papers", "flood_metrics", "web_search"}
+    assert {t["name"] for t in req["tools"]} == {"search_ipcc", "search_papers", "flood_metrics", "explain_method", "web_search"}
     assert all("input_schema" in t for t in req["tools"])
     assert req["tool_choice"] == {"type": "auto"} and "Today is" in req["system"]
 

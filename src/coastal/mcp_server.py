@@ -11,13 +11,14 @@ import sys
 from mcp.server.mcpserver import MCPServer
 from mcp.types import ToolAnnotations
 
-from coastal import flood
+from coastal import flood, method
 
 server = MCPServer(
     name="lecce-flood",
     instructions=("Storm-flood results for Lecce (Italy) from an attenuated-bathtub model: flooded area, depth and "
                   "volume for the whole coast and 8 areas, by storm return period, SSP scenario and year (2020-2080). "
-                  "Cite results as [Lecce flood model]."),
+                  "Cite results as [Lecce flood model]. explain_method gives the model's equations and parameters word "
+                  "for word; quote them exactly and cite as [Lecce flood model, method]."),
 )
 
 
@@ -30,8 +31,21 @@ def flood_metrics(area: flood.Area | None = None, return_period_years: flood.Ret
     return flood.query(area, return_period_years, scenario, year)
 
 
+@server.tool(annotations=ToolAnnotations(title="Lecce flood model equations", readOnlyHint=True,
+                                         openWorldHint=False))
+def explain_method(topic: str) -> method.Topic:
+    """Equations and parameters of the Lecce flood model, word for word from its repository, with meaning, unit
+    and value of each parameter and the file/section to cite. Current method: v2 (absolute water-level
+    attenuation). Topics: overview, sea_level, candidate_cells, connectivity, friction, attenuation, k_coefficient,
+    sensitivity, scenarios, terrain."""
+    found = method.get(topic)
+    if found is None:
+        raise ValueError(f"unknown topic {topic!r}; available: {', '.join(method.topic_ids())}")
+    return found
+
+
 @server.resource("flood://lecce/method", name="method", mime_type="text/plain")
-def method() -> str:
+def method_note() -> str:
     """How the flood results were produced, and how to cite them."""
     return flood.NOTE
 
