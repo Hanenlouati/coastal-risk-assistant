@@ -1,7 +1,7 @@
 # Coastal Climate-Risk Assistant
 
 An LLM **agent** that answers sea-level-rise and coastal-flooding questions about Lecce (Italy) **with citations**:
-it decides which tool to call (IPCC reports, research papers, my own flood-model results, the web), reads the
+it decides which tool to call (IPCC reports, research papers, my own flood-model results and its exact equations, the web), reads the
 results and answers only from them. Built in measured versions: each step is kept only if the evaluation shows it helps.
 
 **▶ Live demo (AWS, Stockholm): [http://16.16.216.157:8000](http://16.16.216.157:8000)** · API docs: [/docs](http://16.16.216.157:8000/docs).
@@ -23,6 +23,9 @@ and never used for a decision. Claude Haiku 5.5 as the agent, Claude Sonnet 5.5 
 | **Overall** | 104 | **88.5%** | 81–93% |
 | Judge: answer relevant · fully faithful to the retrieved sources | 97 | **93% · 86%** | faithful 77–91% |
 | **Cost per answer** · median latency | 104 | **$0.0013** · 4.1 s | |
+
+Equation questions on my flood model (separate run, `scripts/evaluate_method.py`): **6/6** answered with the exact
+value from the `explain_method` tool (4/4 on test), $0.005 in total.
 
 How the set avoids inflated scores: IPCC questions come only from the retrieval split the search settings were
 **not** tuned on, and the 2 questions of one source page always sit on the same side of the validation/test split;
