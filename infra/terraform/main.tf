@@ -89,6 +89,15 @@ resource "aws_security_group" "api" {
     cidr_blocks = [var.allowed_cidr]
   }
 
+  # Port 80 serves the same API (host 80 -> container 8000), so the demo opens on networks that block port 8000.
+  ingress {
+    description = "FastAPI on the standard HTTP port"
+    from_port   = 80
+    to_port     = 80
+    protocol    = "tcp"
+    cidr_blocks = [var.allowed_cidr]
+  }
+
   egress {
     from_port   = 0
     to_port     = 0
@@ -120,6 +129,13 @@ resource "aws_instance" "app" {
     param_prefix = local.param_prefix
   })
   user_data_replace_on_change = true
+
+  # A new instance gets a new public IP, which would break the demo links already shared. A newer AMI or a change
+  # to the boot script is applied to the running server by hand (SSM) and reaches a new instance only on purpose:
+  # remove this block and apply to rebuild the server.
+  lifecycle {
+    ignore_changes = [ami, user_data]
+  }
 
   tags = { Name = local.name }
 }
