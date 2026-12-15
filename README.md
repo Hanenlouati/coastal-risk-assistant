@@ -4,7 +4,7 @@ An LLM **agent** that answers sea-level-rise and coastal-flooding questions abou
 it decides which tool to call (IPCC reports, research papers, my own flood-model results and its exact equations, the web), reads the
 results and answers only from them. Built in measured versions: each step is kept only if the evaluation shows it helps.
 
-**▶ Live demo (AWS, Stockholm): [http://16.16.216.157:8000](http://16.16.216.157:8000)** · API docs: [/docs](http://16.16.216.157:8000/docs).
+**▶ Live demo (AWS, Stockholm): [http://16.16.216.157](http://16.16.216.157)** · API docs: [/docs](http://16.16.216.157/docs).
 Rate-limited (10 questions/min) with a daily spend cap; running for a limited period.
 
 ## Results

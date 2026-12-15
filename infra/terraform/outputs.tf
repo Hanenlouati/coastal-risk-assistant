@@ -1,6 +1,6 @@
 output "api_url" {
   description = "Interactive API docs"
-  value       = "http://${aws_instance.app.public_ip}:8000/docs"
+  value       = "http://${aws_instance.app.public_ip}/docs"
 }
 
 output "ecr_repository_url" {

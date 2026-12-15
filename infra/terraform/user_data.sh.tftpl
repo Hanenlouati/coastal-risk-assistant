@@ -24,7 +24,7 @@ services:
     image: ${image}
     env_file: .env
     environment: { QDRANT_URL: "http://qdrant:6333" }
-    ports: ["8000:8000"]
+    ports: ["80:8000", "8000:8000"]   # 80 for networks that block 8000
     depends_on: [qdrant]
     restart: unless-stopped
 volumes:

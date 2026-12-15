@@ -8,7 +8,7 @@ Claude API usage. `terraform destroy` removes everything. Not deployed by defaul
 |---|---|
 | ECR repository (scan on push, keep last 5) | the API image |
 | EC2 + IAM instance profile | pulls from ECR, reads only `/coastal-risk-assistant/*` parameters, reachable via SSM Session Manager (no SSH, IMDSv2 only, encrypted disk) |
-| Security group | port 8000 only, from `allowed_cidr` |
+| Security group | ports 80 and 8000 (the same API; 80 for networks that block 8000), from `allowed_cidr` |
 | AWS Budget | e-mail at 80% forecast and 100% actual of the monthly budget |
 
 Secrets never go through Terraform state: store them once in SSM Parameter Store as SecureString.

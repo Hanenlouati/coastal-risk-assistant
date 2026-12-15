@@ -11,7 +11,7 @@ variable "instance_type" {
 }
 
 variable "allowed_cidr" {
-  description = "Who may call the API on port 8000; restrict to your IP for a private demo"
+  description = "Who may call the API on ports 80 and 8000; restrict to your IP for a private demo"
   type        = string
   default     = "0.0.0.0/0"
 }
