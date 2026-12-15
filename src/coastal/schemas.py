@@ -38,6 +38,8 @@ class AskResponse(BaseModel):
         description=("Where the time went: own time of each step (llm, qdrant, embed, tool.<name>), app = our code "
                      "outside every step, total = latency_ms. Steps + app = total."),
         examples=[{"llm": 3500, "tool.flood_metrics": 2, "qdrant": 180, "embed": 90, "app": 30, "total": 3802}])
+    retries: int = Field(0, description="LLM calls retried after a transient error (timeout, 429, 5xx)")
+    fallbacks: int = Field(0, description="LLM calls answered by the fallback model after the main one failed")
 
 
 class FeedbackRequest(BaseModel):

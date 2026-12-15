@@ -19,6 +19,8 @@ def client(monkeypatch, tmp_path):
     monkeypatch.setattr(api, "LOG_DIR", tmp_path)
     from coastal import limits
     limits.reset()
+    api._ask_keys.clear()
+    api._feedback_keys.clear()
     with TestClient(api.app) as c:
         yield c
 
@@ -166,3 +168,44 @@ def test_readiness_is_503_until_warmed_up_and_retries(client, monkeypatch):
         assert retried.wait(timeout=2)                      # the retry runs in a background thread
     finally:
         api._warmed_up.set()
+
+
+def test_idempotency_key_replays_without_a_second_llm_call(client, fake_claude, tmp_path):
+    fake_claude.replies = [reply([text("0.85 km2 [Lecce flood model].")])]
+    headers = {"Idempotency-Key": "q-123"}
+    first = client.post("/ask", json={"question": "How much of Idume floods?"}, headers=headers)
+    again = client.post("/ask", json={"question": "How much of Idume floods?"}, headers=headers)
+    assert first.status_code == again.status_code == 200 and again.headers["idempotent-replayed"] == "true"
+    assert again.json()["request_id"] == first.json()["request_id"] and len(fake_claude.requests) == 1
+    assert len((tmp_path / "requests.jsonl").read_text().splitlines()) == 1
+    other = client.post("/ask", json={"question": "A different question?"}, headers=headers)
+    assert other.status_code == 422
+
+
+def test_failed_request_releases_its_key_and_is_logged(client, monkeypatch, tmp_path):
+    calls = []
+
+    def flaky(question, model):
+        calls.append(question)
+        if len(calls) == 1:
+            raise _api_error(anthropic.InternalServerError, 500)
+        return {"answer": "ok", "steps": [], "llm_calls": 1, "usage": {"input_tokens": 1, "output_tokens": 1}}
+
+    monkeypatch.setattr(agent, "run", flaky)
+    headers = {"Idempotency-Key": "q-456"}
+    assert client.post("/ask", json={"question": "Will Lecce flood?"}, headers=headers).status_code == 502
+    assert client.post("/ask", json={"question": "Will Lecce flood?"}, headers=headers).status_code == 200
+    assert json.loads((tmp_path / "errors.jsonl").read_text())["status"] == 502
+
+
+def test_feedback_with_idempotency_key_is_recorded_once(client, tmp_path):
+    body = {"request_id": "0123456789abcdef0123456789abcdef", "rating": 1}
+    for _ in range(2):
+        assert client.post("/feedback", json=body, headers={"Idempotency-Key": "fb-1"}).status_code == 200
+    assert len((tmp_path / "feedback.jsonl").read_text().splitlines()) == 1
+
+
+def test_answer_reports_retries_and_fallbacks(client, fake_claude):
+    fake_claude.replies = [reply([text("a")])]
+    body = client.post("/ask", json={"question": "Will Lecce flood?"}).json()
+    assert body["retries"] == 0 and body["fallbacks"] == 0

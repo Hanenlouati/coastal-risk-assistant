@@ -1,0 +1,138 @@
+{
+  "endpoints": [
+    "POST /ask",
+    "POST /feedback",
+    "GET /flood",
+    "GET /health",
+    "GET /livez",
+    "GET /readyz"
+  ],
+  "models": {
+    "AskRequest": {
+      "required": [
+        "question"
+      ],
+      "properties": {
+        "question": {
+          "type": "string"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "agent",
+            "rag"
+          ]
+        }
+      }
+    },
+    "FeedbackRequest": {
+      "required": [
+        "rating",
+        "request_id"
+      ],
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{32}$"
+        },
+        "rating": {
+          "type": "integer",
+          "enum": [
+            1,
+            -1
+          ]
+        },
+        "comment": [
+          {
+            "type": "null"
+          },
+          {
+            "type": "string"
+          }
+        ]
+      }
+    },
+    "AskResponse": {
+      "required": [
+        "answer",
+        "cost_usd",
+        "latency_ms",
+        "mode",
+        "model",
+        "request_id",
+        "steps",
+        "usage"
+      ],
+      "properties": {
+        "request_id": {
+          "type": "string"
+        },
+        "answer": {
+          "type": "string"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "agent",
+            "rag"
+          ]
+        },
+        "model": {
+          "type": "string"
+        },
+        "steps": {
+          "type": "array",
+          "items": "Step"
+        },
+        "usage": "Usage",
+        "cost_usd": [
+          {
+            "type": "null"
+          },
+          {
+            "type": "number"
+          }
+        ],
+        "latency_ms": {
+          "type": "integer"
+        },
+        "timings_ms": {
+          "type": "object",
+          "values": {
+            "type": "integer"
+          }
+        },
+        "retries": {
+          "type": "integer"
+        },
+        "fallbacks": {
+          "type": "integer"
+        }
+      }
+    },
+    "FeedbackResponse": {
+      "required": [],
+      "properties": {
+        "status": {
+          "type": "string",
+          "const": "recorded"
+        }
+      }
+    },
+    "FloodResponse": {
+      "required": [
+        "rows",
+        "source"
+      ],
+      "properties": {
+        "source": {
+          "type": "string"
+        },
+        "rows": {
+          "type": "array",
+          "items": "FloodRow"
+        }
+      }
+    }
+  }
+}

@@ -74,6 +74,7 @@ class StepTimer:
         self.self_s: dict[str, float] = {}
         self._inner = [0.0]   # stack: time spent in child steps of each open step (index 0 = the request)
         self.total_s = 0.0
+        self.counts: dict[str, float] = {}   # e.g. llm.retries, llm.fallbacks, llm.cost_usd (see add())
 
     def breakdown_ms(self) -> dict[str, int]:
         """{step: own time in ms, ..., "app": time outside every step, "total": request time}."""
@@ -101,6 +102,13 @@ def request_timer():
     finally:
         timer.total_s = time.perf_counter() - start
         _timer.reset(token)
+
+
+def add(name: str, value: float = 1) -> None:
+    """Add to a per-request counter (e.g. "llm.retries"); no-op outside request_timer()."""
+    timer = _timer.get()
+    if timer is not None:
+        timer.counts[name] = timer.counts.get(name, 0) + value
 
 
 @contextmanager
