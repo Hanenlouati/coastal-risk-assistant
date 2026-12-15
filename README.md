@@ -272,6 +272,40 @@ neighbouring section, and one paper question answered from the IPCC reports inst
 - **AWS with Terraform** (`infra/terraform/`), **deployed** in eu-north-1: ECR + one EC2 instance running the Compose
   stack, keys in SSM Parameter Store, no SSH, IMDSv2, encrypted disk, budget alert. About $20/month; `terraform destroy` removes it.
 
+## Reliability and service level objectives
+
+Every decision below is automatic (no manual inspection), counted per request (`retries`, `fallbacks` in the
+`/ask` response, the JSONL log and the Langfuse trace) and tested with the real SDK on a mock network
+(`tests/test_reliability.py`).
+
+| Failure | What happens | Where |
+|---|---|---|
+| Claude is slow | every call times out after `LLM_TIMEOUT_S` (60 s) | `coastal/llm.py` |
+| Transient error: timeout, connection, 429, 5xx / 529 overloaded | up to 2 retries, exponential backoff with full jitter (max 8 s), `Retry-After` respected (max 20 s). Only our code retries (SDK retries off), so retries never stack | `coastal/llm.py` |
+| 400 / 401 / 403 | no retry: the same request fails the same way | `coastal/llm.py` |
+| The model keeps failing | the call goes once to the fallback model (`LLM_FALLBACK_MODEL`, default Sonnet), priced as that model; not mid-conversation when the history holds the first model's thinking blocks | `coastal/llm.py` |
+| A model is down | circuit breaker: 5 failures in 60 s → skip it for 30 s and go straight to the fallback | `coastal/llm.py` |
+| The client retries a POST | `Idempotency-Key` header: the stored answer is returned, no second LLM call or charge; same key with another body → 422; still running → 409; a failed request releases its key | `coastal/idempotency.py` |
+| Still failing | clear HTTP error (429 / 502 / 503), logged to `errors.jsonl` for the availability SLO | `coastal/api.py` |
+
+Idempotency keys, rate limits and circuit breakers are kept in memory per API process; with several replicas a
+shared store (Redis) would make them global.
+
+**SLOs** (`coastal/slo.py`, measured from the logs: `PYTHONPATH=src uv run python -m coastal.slo --days 7`):
+
+| SLI | SLO | Why |
+|---|---|---|
+| Availability: answered / all `/ask` requests | ≥ 99% | errors left after retries and fallback are what users see |
+| p95 latency | ≤ 10 s | chat users wait for the answer; median today ~4 s, a 3-round agent answer still fits |
+| p95 cost per answer | ≤ $0.005 | protects the daily budget (today ~$0.0013) |
+| Fallback rate | ≤ 5% | a rising rate means the main model is failing before users notice |
+| Answer accuracy (offline, held-out test set) | ≥ 85% | today 88.5% on 104 questions |
+
+**Go / no-go rule for a new model, prompt or retrieval setting:** ship only if (1) the CI evaluation gate passes
+(≥ 90% on 12 questions), (2) held-out accuracy stays ≥ 85% and no more than 2 points below the current version,
+(3) p95 latency and p95 cost on the evaluation run stay within the SLOs above. A change that is more accurate but
+breaks the latency SLO is a no-go for the chat path; it can still serve slower, offline uses.
+
 ## API, MCP server and Docker
 The assistant runs as three containers (`docker-compose.yml`):
 
@@ -283,7 +317,7 @@ The assistant runs as three containers (`docker-compose.yml`):
 
 | Endpoint | Does |
 |---|---|
-| `POST /ask` | `{"question", "mode": "agent" \| "rag"}` → answer, tools used, token usage, **cost in USD**, latency and its breakdown (`timings_ms`) |
+| `POST /ask` | `{"question", "mode": "agent" \| "rag"}` → answer, tools used, token usage, **cost in USD**, latency and its breakdown (`timings_ms`), `retries`, `fallbacks`. Optional `Idempotency-Key` header |
 | `POST /feedback` | `{"request_id", "rating": 1 \| -1, "comment"}`, joined to the answer by `request_id` |
 | `GET /flood` | The flood table with filters (no LLM, no cost) |
 | `GET /health` | Qdrant reachable? Claude key configured? (for people and dashboards; always 200) |
@@ -333,10 +367,13 @@ PYTHONPATH=src uv run python -m coastal.agent "How deep will floods be in Lecce 
 ```
 
 ## Tests and CI
-60 unit tests run in a few seconds with no API key and no money spent: Claude is replaced by scripted
-replies, so the tests check our code (agent tool loop, refusals, tool errors, forced last answer,
-re-ranker JSON fallback, RRF fusion, chunking, the flood table, API validation and error codes, the MCP
-server through the official MCP client) and not the model.
+About 100 tests run in a few seconds with no API key and no money spent: Claude is replaced by scripted
+replies or a mock network, so the tests check our code (agent tool loop, refusals, tool errors, forced last
+answer, re-ranker JSON fallback, RRF fusion, chunking, the flood table, API validation and error codes,
+retries, fallback and circuit breaker, idempotency keys, probes, timings, SLOs, the MCP server through the
+official MCP client) and not the model. A **contract test** (`tests/test_contract.py`) compares the OpenAPI
+schema with `tests/contracts/api_contract.json` and fails on any change that would break a client (a removed
+or retyped field, a new required input, a removed endpoint).
 GitHub Actions (`.github/workflows/ci.yml`) runs `ruff` and `pytest`, then builds the Docker image and checks
 `/health` and `/flood` in the running container, on every push and pull request.
 

@@ -4,7 +4,11 @@
 
 Endpoints: GET / (chat page), POST /ask, POST /feedback, GET /flood, GET /health, GET /livez, GET /readyz.
 Every /ask and /feedback is appended to a JSON-lines log (LOG_DIR, default data/logs/, git-ignored),
-so answers and ratings can be joined by request_id for evaluation.
+so answers and ratings can be joined by request_id for evaluation; failed /ask calls go to errors.jsonl
+(for the availability SLO, see coastal/slo.py).
+
+POST /ask and POST /feedback accept an `Idempotency-Key` header: a retried request with the same key gets the
+stored response instead of a second LLM call or a duplicate rating (coastal/idempotency.py).
 
 Probes (Kubernetes):
 - /livez  liveness: "is the process alive?" No dependency checks, so a Qdrant outage never restarts the pods.
@@ -21,13 +25,13 @@ import uuid
 from contextlib import asynccontextmanager
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import get_args
+from typing import Annotated, get_args
 
 import anthropic
-from fastapi import FastAPI, HTTPException, Request, Response
+from fastapi import FastAPI, Header, HTTPException, Request, Response
 from fastapi.responses import FileResponse
 
-from coastal import agent, flood, limits, llm, rag, tracing
+from coastal import agent, flood, idempotency, limits, llm, rag, tracing
 from coastal.schemas import (
     AskRequest,
     AskResponse,
@@ -95,6 +99,26 @@ def _append(name: str, record: dict) -> None:
 
 STATIC = Path(__file__).parent / "static"
 
+_ask_keys = idempotency.IdempotencyStore()
+_feedback_keys = idempotency.IdempotencyStore()
+IdempotencyKey = Annotated[str | None, Header(
+    max_length=255, description="Optional unique key (e.g. a UUID): retrying with it returns the stored response")]
+
+
+def _claim(store: idempotency.IdempotencyStore, key: str | None, body: dict, response: Response):
+    """Returns the stored response for a replay, None for a new request; raises 409/422 for a busy/reused key."""
+    if not key:
+        return None
+    status, stored = store.begin(key, idempotency.fingerprint(body))
+    if status == "replay":
+        response.headers["Idempotent-Replayed"] = "true"
+        return stored
+    if status == "in_progress":
+        raise HTTPException(409, "A request with this Idempotency-Key is still running; retry shortly.")
+    if status == "mismatch":
+        raise HTTPException(422, "This Idempotency-Key was already used for a different request body.")
+    return None
+
 
 @app.get("/", include_in_schema=False)
 def home() -> FileResponse:
@@ -103,14 +127,34 @@ def home() -> FileResponse:
 
 
 @app.post("/ask", response_model=AskResponse)
-def ask(req: AskRequest, request: Request, response: Response) -> AskResponse:
+def ask(req: AskRequest, request: Request, response: Response,
+        idempotency_key: IdempotencyKey = None) -> AskResponse:
+    if (stored := _claim(_ask_keys, idempotency_key, req.model_dump(), response)) is not None:
+        return stored                               # a retry: no LLM call, no cost, no rate-limit hit
+    try:
+        result = _ask_once(req, request, response)
+    except BaseException:
+        if idempotency_key:
+            _ask_keys.release(idempotency_key)      # failed: let a retry with the same key run again
+        raise
+    if idempotency_key:
+        _ask_keys.finish(idempotency_key, result)
+    return result
+
+
+def _ask_once(req: AskRequest, request: Request, response: Response) -> AskResponse:
     client = request.headers.get("x-forwarded-for", request.client.host if request.client else "unknown")
     if not limits.allow_request(client.split(",")[0].strip()):
         raise HTTPException(429, f"Too many questions: at most {limits.RATE_LIMIT_PER_MINUTE} per minute.")
     if not limits.budget_left():
         raise HTTPException(503, "Daily budget for this demo is used up; please come back tomorrow.")
     request_id = uuid.uuid4().hex                  # also the Langfuse trace id
-    result, server_timing = _ask(req, request_id, **tracing.trace_id_kwargs(request_id))
+    try:
+        result, server_timing = _ask(req, request_id, **tracing.trace_id_kwargs(request_id))
+    except HTTPException as e:                     # 429/5xx after our retries and fallback: count for the SLO
+        _append("errors.jsonl", {"time": datetime.now(UTC).isoformat(), "request_id": request_id,
+                                 "mode": req.mode, "status": e.status_code, "detail": e.detail})
+        raise
     response.headers["Server-Timing"] = server_timing   # the breakdown, visible in the browser's dev tools
     limits.record_cost(result.cost_usd)
     return result
@@ -142,21 +186,30 @@ def _ask(req: AskRequest, request_id: str) -> tuple[AskResponse, str]:
             log.exception("LLM call failed")
             raise HTTPException(502, "The LLM provider returned an error.") from e
 
-    timings = timer.breakdown_ms()
-    tracing.annotate(timings_ms=timings)
+    timings, counts = timer.breakdown_ms(), timer.counts
+    # Cost from each call's own model (a fallback is priced as the model that answered); scripted test
+    # replies bypass llm.create and record nothing, so fall back to pricing the whole usage.
+    cost = round(counts["llm.cost_usd"], 6) if counts.get("llm.calls") else llm.cost_usd(model, usage)
+    retries, fallbacks = int(counts.get("llm.retries", 0)), int(counts.get("llm.fallbacks", 0))
+    tracing.annotate(timings_ms=timings, retries=retries, fallbacks=fallbacks)
     result = AskResponse(request_id=request_id, answer=answer, mode=req.mode, model=model, steps=steps,
-                         usage=Usage(**usage), cost_usd=llm.cost_usd(model, usage),
-                         latency_ms=timings["total"], timings_ms=timings)
+                         usage=Usage(**usage), cost_usd=cost, latency_ms=timings["total"], timings_ms=timings,
+                         retries=retries, fallbacks=fallbacks)
     _append("requests.jsonl", {"time": datetime.now(UTC).isoformat(), "question": req.question,
                                **result.model_dump()})
     return result, timer.server_timing()
 
 
 @app.post("/feedback", response_model=FeedbackResponse)
-def feedback(fb: FeedbackRequest) -> FeedbackResponse:
+def feedback(fb: FeedbackRequest, response: Response, idempotency_key: IdempotencyKey = None) -> FeedbackResponse:
+    if (stored := _claim(_feedback_keys, idempotency_key, fb.model_dump(), response)) is not None:
+        return stored                               # a retried click: no duplicate log line or score
     _append("feedback.jsonl", {"time": datetime.now(UTC).isoformat(), **fb.model_dump()})
     tracing.score(fb.request_id, "user_feedback", fb.rating, fb.comment)   # shows on the answer's trace
-    return FeedbackResponse()
+    result = FeedbackResponse()
+    if idempotency_key:
+        _feedback_keys.finish(idempotency_key, result)
+    return result
 
 
 @app.get("/flood", response_model=FloodResponse)
