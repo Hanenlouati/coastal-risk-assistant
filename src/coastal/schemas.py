@@ -33,6 +33,11 @@ class AskResponse(BaseModel):
     usage: Usage
     cost_usd: float | None = Field(description="LLM cost of this request; null for a model without a known price")
     latency_ms: int
+    timings_ms: dict[str, int] = Field(
+        default_factory=dict,
+        description=("Where the time went: own time of each step (llm, qdrant, embed, tool.<name>), app = our code "
+                     "outside every step, total = latency_ms. Steps + app = total."),
+        examples=[{"llm": 3500, "tool.flood_metrics": 2, "qdrant": 180, "embed": 90, "app": 30, "total": 3802}])
 
 
 class FeedbackRequest(BaseModel):
@@ -48,6 +53,15 @@ class FeedbackResponse(BaseModel):
 class FloodResponse(BaseModel):
     source: str
     rows: list[FloodRow]
+
+
+class Liveness(BaseModel):
+    status: Literal["alive"] = "alive"
+
+
+class Readiness(BaseModel):
+    ready: bool
+    warmed_up: bool = Field(description="embedder and search indexes loaded")
 
 
 class Health(BaseModel):

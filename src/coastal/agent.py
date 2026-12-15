@@ -185,7 +185,8 @@ def system_prompt() -> str:
 
 @tracing.traced("tool", as_type="tool")
 def call_tool(name: str, args: dict):
-    return FUNCTIONS[name](**args)
+    with tracing.step(f"tool.{name}"):
+        return FUNCTIONS[name](**args)
 
 
 @tracing.traced("agent", as_type="agent")

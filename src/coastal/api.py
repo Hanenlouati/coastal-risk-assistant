@@ -2,14 +2,21 @@
 
     PYTHONPATH=src uv run uvicorn coastal.api:app --reload      # http://localhost:8000/docs
 
-Endpoints: GET / (chat page), POST /ask, POST /feedback, GET /flood, GET /health.
+Endpoints: GET / (chat page), POST /ask, POST /feedback, GET /flood, GET /health, GET /livez, GET /readyz.
 Every /ask and /feedback is appended to a JSON-lines log (LOG_DIR, default data/logs/, git-ignored),
 so answers and ratings can be joined by request_id for evaluation.
+
+Probes (Kubernetes):
+- /livez  liveness: "is the process alive?" No dependency checks, so a Qdrant outage never restarts the pods.
+          async, so it answers even when every worker thread is busy with a slow /ask.
+- /readyz readiness: 503 until the embedder and search indexes are loaded (no traffic before that). If the
+          start-up warm-up failed (e.g. Qdrant was not up yet), each probe retries it in the background.
+- /health dependency status for people and dashboards (Qdrant reachable? key set?); always 200.
 """
 import json
 import logging
 import os
-import time
+import threading
 import uuid
 from contextlib import asynccontextmanager
 from datetime import UTC, datetime
@@ -17,7 +24,7 @@ from pathlib import Path
 from typing import get_args
 
 import anthropic
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi.responses import FileResponse
 
 from coastal import agent, flood, limits, llm, rag, tracing
@@ -28,6 +35,8 @@ from coastal.schemas import (
     FeedbackResponse,
     FloodResponse,
     Health,
+    Liveness,
+    Readiness,
     Step,
     Usage,
 )
@@ -46,14 +55,30 @@ def ipcc_search():
     return _ipcc
 
 
+_warmed_up = threading.Event()   # set once the embedder and both search indexes are loaded
+_warming = threading.Lock()      # at most one warm-up at a time
+
+
+def warm_up() -> None:
+    """Load the embedder and both search indexes; on failure stay not-ready (/readyz retries)."""
+    if not _warming.acquire(blocking=False):
+        return
+    try:
+        agent.warm_up()
+        ipcc_search()
+        _warmed_up.set()
+    except Exception as e:   # noqa: BLE001 - the API still starts; /readyz stays 503 and retries
+        log.warning("warm-up failed: %s", e)
+    finally:
+        _warming.release()
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    if os.getenv("WARM_UP", "1") == "1":   # load the embedder and both search indexes before the first request
-        try:
-            agent.warm_up()
-            ipcc_search()
-        except Exception as e:   # noqa: BLE001 - the API still starts; /health reports the problem
-            log.warning("warm-up failed: %s", e)
+    if os.getenv("WARM_UP", "1") == "1":   # load everything before the first request
+        warm_up()
+    else:                                  # tests: indexes load lazily on first use
+        _warmed_up.set()
     yield
     tracing.flush()
 
@@ -78,49 +103,53 @@ def home() -> FileResponse:
 
 
 @app.post("/ask", response_model=AskResponse)
-def ask(req: AskRequest, request: Request) -> AskResponse:
+def ask(req: AskRequest, request: Request, response: Response) -> AskResponse:
     client = request.headers.get("x-forwarded-for", request.client.host if request.client else "unknown")
     if not limits.allow_request(client.split(",")[0].strip()):
         raise HTTPException(429, f"Too many questions: at most {limits.RATE_LIMIT_PER_MINUTE} per minute.")
     if not limits.budget_left():
         raise HTTPException(503, "Daily budget for this demo is used up; please come back tomorrow.")
     request_id = uuid.uuid4().hex                  # also the Langfuse trace id
-    response = _ask(req, request_id, **tracing.trace_id_kwargs(request_id))
-    limits.record_cost(response.cost_usd)
-    return response
+    result, server_timing = _ask(req, request_id, **tracing.trace_id_kwargs(request_id))
+    response.headers["Server-Timing"] = server_timing   # the breakdown, visible in the browser's dev tools
+    limits.record_cost(result.cost_usd)
+    return result
 
 
 @tracing.traced("ask")
-def _ask(req: AskRequest, request_id: str) -> AskResponse:
+def _ask(req: AskRequest, request_id: str) -> tuple[AskResponse, str]:
     tracing.annotate(request_id=request_id, mode=req.mode)
-    start = time.perf_counter()
     if not os.getenv("ANTHROPIC_API_KEY"):
         raise HTTPException(503, "The LLM is not configured: set ANTHROPIC_API_KEY.")
-    try:
-        if req.mode == "agent":
-            model = agent.MODEL
-            out = agent.run(req.question, model=model)
-            answer, usage = out["answer"], out["usage"]
-            steps = [Step(tool=s["tool"], query=s["query"], ids=s["ids"]) for s in out["steps"]]
-        else:
-            model = rag.MODEL
-            chunks = ipcc_search().search(req.question, k=5)
-            answer, usage = rag.generate(req.question, chunks, model)
-            steps = [Step(tool="search_ipcc", query=req.question, ids=[c["id"] for c in chunks])]
-    except anthropic.AuthenticationError as e:
-        raise HTTPException(503, "The LLM is not configured: set ANTHROPIC_API_KEY.") from e
-    except anthropic.RateLimitError as e:
-        raise HTTPException(429, "The LLM provider is rate-limiting; try again shortly.") from e
-    except anthropic.APIError as e:
-        log.exception("LLM call failed")
-        raise HTTPException(502, "The LLM provider returned an error.") from e
+    with tracing.request_timer() as timer:
+        try:
+            if req.mode == "agent":
+                model = agent.MODEL
+                out = agent.run(req.question, model=model)
+                answer, usage = out["answer"], out["usage"]
+                steps = [Step(tool=s["tool"], query=s["query"], ids=s["ids"]) for s in out["steps"]]
+            else:
+                model = rag.MODEL
+                with tracing.step("tool.search_ipcc"):
+                    chunks = ipcc_search().search(req.question, k=5)
+                answer, usage = rag.generate(req.question, chunks, model)
+                steps = [Step(tool="search_ipcc", query=req.question, ids=[c["id"] for c in chunks])]
+        except anthropic.AuthenticationError as e:
+            raise HTTPException(503, "The LLM is not configured: set ANTHROPIC_API_KEY.") from e
+        except anthropic.RateLimitError as e:
+            raise HTTPException(429, "The LLM provider is rate-limiting; try again shortly.") from e
+        except anthropic.APIError as e:
+            log.exception("LLM call failed")
+            raise HTTPException(502, "The LLM provider returned an error.") from e
 
-    response = AskResponse(request_id=request_id, answer=answer, mode=req.mode, model=model, steps=steps,
-                           usage=Usage(**usage), cost_usd=llm.cost_usd(model, usage),
-                           latency_ms=round((time.perf_counter() - start) * 1000))
+    timings = timer.breakdown_ms()
+    tracing.annotate(timings_ms=timings)
+    result = AskResponse(request_id=request_id, answer=answer, mode=req.mode, model=model, steps=steps,
+                         usage=Usage(**usage), cost_usd=llm.cost_usd(model, usage),
+                         latency_ms=timings["total"], timings_ms=timings)
     _append("requests.jsonl", {"time": datetime.now(UTC).isoformat(), "question": req.question,
-                               **response.model_dump()})
-    return response
+                               **result.model_dump()})
+    return result, timer.server_timing()
 
 
 @app.post("/feedback", response_model=FeedbackResponse)
@@ -139,6 +168,22 @@ def flood_table(area: flood.Area | None = None, return_period_years: int | None 
         if value is not None and value not in allowed:
             raise HTTPException(422, f"{name} must be one of {allowed}")
     return FloodResponse(source=flood.NOTE, rows=flood.query(area, return_period_years, scenario, year))
+
+
+@app.get("/livez", response_model=Liveness)
+async def livez() -> Liveness:
+    """Liveness probe: the process is alive and its event loop responds. Checks no dependency on purpose."""
+    return Liveness()
+
+
+@app.get("/readyz", response_model=Readiness, responses={503: {"model": Readiness}})
+async def readyz(response: Response) -> Readiness:
+    """Readiness probe: 200 once the embedder and indexes are loaded, else 503 (and a warm-up retry)."""
+    ready = _warmed_up.is_set()
+    if not ready:
+        response.status_code = 503
+        threading.Thread(target=warm_up, daemon=True).start()   # no-op if a warm-up is already running
+    return Readiness(ready=ready, warmed_up=ready)
 
 
 @app.get("/health", response_model=Health)

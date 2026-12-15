@@ -19,9 +19,14 @@ spec:
           command: ["python", "-m", "coastal.mcp_server", "--http"]
           ports:
             - containerPort: 8001
-          readinessProbe:
+          readinessProbe:                        # accepting connections -> gets traffic
             tcpSocket: { port: 8001 }
             periodSeconds: 10
+          livenessProbe:                         # port closed for 3 checks in a row -> restart
+            tcpSocket: { port: 8001 }
+            initialDelaySeconds: 15
+            periodSeconds: 20
+            failureThreshold: 3
           resources:
             requests: { cpu: 50m, memory: 128Mi }
             limits: { memory: 512Mi }
