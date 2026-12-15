@@ -24,14 +24,21 @@ spec:
           envFrom:
             - configMapRef: { name: api-config }
             - secretRef: { name: api-keys }      # ANTHROPIC_API_KEY, TAVILY_API_KEY, LANGFUSE_* (created from .env)
-          readinessProbe:                        # only receives traffic once the indexes are loaded
-            httpGet: { path: /health, port: 8000 }
-            initialDelaySeconds: 10
+          # Three probes, three questions (see src/coastal/api.py):
+          startupProbe:                          # slow start (embedder + indexes load before the server listens):
+            httpGet: { path: /livez, port: 8000 }  # up to 30 x 5 s = 150 s; the other probes wait for it
+            periodSeconds: 5
+            failureThreshold: 30
+          livenessProbe:                         # stuck process -> restart; checks no dependency, so a Qdrant
+            httpGet: { path: /livez, port: 8000 }  # outage does not restart every API pod
             periodSeconds: 10
-          livenessProbe:
-            httpGet: { path: /health, port: 8000 }
-            initialDelaySeconds: 60
-            periodSeconds: 30
+            timeoutSeconds: 2
+            failureThreshold: 3
+          readinessProbe:                        # not ready -> removed from the Service (no traffic), not restarted;
+            httpGet: { path: /readyz, port: 8000 } # 503 until the indexes are loaded
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 2
           resources:
             requests: { cpu: 250m, memory: 512Mi }
             limits: { memory: 1536Mi }

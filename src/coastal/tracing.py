@@ -3,9 +3,17 @@
 
 On only when LANGFUSE_PUBLIC_KEY and LANGFUSE_SECRET_KEY are set (LANGFUSE_BASE_URL defaults to the EU cloud);
 otherwise every helper here is a no-op, so tests and CI run without an account.
+
+Step timings (always on, no account needed): `with request_timer() as t:` around a request and
+`with step("llm"):` around each part. Each step records its *own* time (nested steps excluded), so
+the steps plus "app" (our code outside any step) add up to the total: waiting on Claude or Qdrant is
+separated from in-app processing. The API returns it, logs it and sends it as a Server-Timing header.
 """
+import contextvars
 import functools
 import os
+import time
+from contextlib import contextmanager
 
 ENABLED = bool(os.getenv("LANGFUSE_PUBLIC_KEY") and os.getenv("LANGFUSE_SECRET_KEY"))
 
@@ -57,3 +65,57 @@ def score(request_id: str, name: str, value: float, comment: str | None = None) 
     """Attach a score (e.g. user feedback 1 / -1) to the trace of a request."""
     if ENABLED:
         get_client().create_score(trace_id=request_id, name=name, value=value, data_type="NUMERIC", comment=comment)
+
+
+class StepTimer:
+    """Per-request step timings; see request_timer() and step()."""
+
+    def __init__(self):
+        self.self_s: dict[str, float] = {}
+        self._inner = [0.0]   # stack: time spent in child steps of each open step (index 0 = the request)
+        self.total_s = 0.0
+
+    def breakdown_ms(self) -> dict[str, int]:
+        """{step: own time in ms, ..., "app": time outside every step, "total": request time}."""
+        out = {name: round(s * 1000) for name, s in sorted(self.self_s.items(), key=lambda kv: -kv[1])}
+        out["app"] = round(max(self.total_s - self._inner[0], 0.0) * 1000)
+        out["total"] = round(self.total_s * 1000)
+        return out
+
+    def server_timing(self) -> str:
+        """The breakdown as an HTTP Server-Timing header value (shown in the browser's dev tools)."""
+        return ", ".join(f"{name};dur={ms}" for name, ms in self.breakdown_ms().items())
+
+
+_timer: contextvars.ContextVar[StepTimer | None] = contextvars.ContextVar("step_timer", default=None)
+
+
+@contextmanager
+def request_timer():
+    """Time one request; step() calls made inside it (same thread or context) are recorded on it."""
+    timer = StepTimer()
+    token = _timer.set(timer)
+    start = time.perf_counter()
+    try:
+        yield timer
+    finally:
+        timer.total_s = time.perf_counter() - start
+        _timer.reset(token)
+
+
+@contextmanager
+def step(name: str):
+    """Time one part of the request (e.g. "llm", "qdrant", "tool.search_ipcc"); no-op outside request_timer()."""
+    timer = _timer.get()
+    if timer is None:
+        yield
+        return
+    timer._inner.append(0.0)
+    start = time.perf_counter()
+    try:
+        yield
+    finally:
+        elapsed = time.perf_counter() - start
+        inner = timer._inner.pop()
+        timer.self_s[name] = timer.self_s.get(name, 0.0) + elapsed - inner
+        timer._inner[-1] += elapsed

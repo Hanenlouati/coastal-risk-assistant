@@ -252,11 +252,16 @@ neighbouring section, and one paper question answered from the IPCC reports inst
 - **Langfuse:** one trace per question with the agent loop, every tool call and every Claude call (model, tokens,
   cost, latency). The API's `request_id` is the trace id, so `POST /feedback` (👍/👎) lands as a score on the
   answer's trace. Off without `LANGFUSE_*` keys (tests, CI).
+- **Where the time goes** (always on, no account): every `/ask` returns `timings_ms`, the *own* time of each
+  step: `llm` (waiting on Claude), `qdrant` (waiting on the vector DB), `embed` (local query embedding),
+  `tool.<name>`, and `app` (our code outside every step); they add up to `total`. The same breakdown goes to the
+  JSONL log, the Langfuse trace and a `Server-Timing` header (browser dev tools → Network → Timing).
 - **CI evaluation gate:** `scripts/eval_gate.py` runs the real agent on 12 known-answer questions (~$0.01) and
   fails the build below 90%; it needs the `ANTHROPIC_API_KEY` repository secret and is skipped without it.
 - **Kubernetes** (`k8s/`, tested on a local **kind** cluster: `./k8s/up.sh`, chat page on http://localhost:8080):
   Qdrant as a StatefulSet with a persistent volume, a Job that loads the vectors, the API as a 2-replica
-  Deployment (readiness/liveness probes on `/health`, rolling updates with zero downtime, resource limits),
+  Deployment (startup/liveness probes on `/livez`, readiness on `/readyz`, rolling updates with zero downtime,
+  resource limits),
   the MCP server, keys in a Secret created from `.env` (never in a manifest). Checked: a deleted API pod is
   replaced automatically and `/ask` answers through the cluster.
 - **Abuse and cost protection:** `/ask` allows 10 questions per minute per client IP (429 above) and stops paid
@@ -278,10 +283,12 @@ The assistant runs as three containers (`docker-compose.yml`):
 
 | Endpoint | Does |
 |---|---|
-| `POST /ask` | `{"question", "mode": "agent" \| "rag"}` → answer, tools used, token usage, **cost in USD**, latency |
+| `POST /ask` | `{"question", "mode": "agent" \| "rag"}` → answer, tools used, token usage, **cost in USD**, latency and its breakdown (`timings_ms`) |
 | `POST /feedback` | `{"request_id", "rating": 1 \| -1, "comment"}`, joined to the answer by `request_id` |
 | `GET /flood` | The flood table with filters (no LLM, no cost) |
-| `GET /health` | Qdrant reachable? Claude key configured? |
+| `GET /health` | Qdrant reachable? Claude key configured? (for people and dashboards; always 200) |
+| `GET /livez` | Liveness probe: the process answers. Checks no dependency, so a Qdrant outage never restarts the API |
+| `GET /readyz` | Readiness probe: 503 until the embedder and indexes are loaded (and retries a failed warm-up) |
 
 Answers and ratings are appended to JSON-lines logs (`data/logs/`, git-ignored) to build an evaluation set
 from real use. Bad input is refused with 422 before any LLM call; a missing key gives 503, provider rate

@@ -1,10 +1,11 @@
 """HTTP API: request validation, both answer modes, cost reporting, error mapping, feedback log."""
 import json
+import threading
 
 import anthropic
 import httpx
 import pytest
-from conftest import reply, text
+from conftest import reply, text, tool_use
 from fastapi.testclient import TestClient
 
 from coastal import agent, api
@@ -91,7 +92,7 @@ def test_flood_endpoint_filters_and_validates(client):
 
 def test_openapi_documents_the_endpoints(client):
     paths = client.get("/openapi.json").json()["paths"]
-    assert {"/ask", "/feedback", "/flood", "/health"} <= set(paths)
+    assert {"/ask", "/feedback", "/flood", "/health", "/livez", "/readyz"} <= set(paths)
 
 
 def test_missing_key_is_503_without_calling_the_llm(client, fake_claude, monkeypatch):
@@ -128,3 +129,40 @@ def test_sliding_window_forgets_old_requests():
     assert all(limits.allow_request("ip", now=t) for t in range(limits.RATE_LIMIT_PER_MINUTE))
     assert not limits.allow_request("ip", now=30)
     assert limits.allow_request("ip", now=61)
+
+
+def test_ask_returns_where_the_time_went(client, fake_claude):
+    fake_claude.replies = [reply([tool_use("t1", "flood_metrics", {"area": "Idume", "year": 2080})],
+                                 stop_reason="tool_use"),
+                           reply([text("0.85 km2 [Lecce flood model].")])]
+    r = client.post("/ask", json={"question": "How much of Idume floods in 2080?"})
+    body = r.json()
+    t = body["timings_ms"]
+    assert "tool.flood_metrics" in t and t["total"] == body["latency_ms"]
+    parts = sum(v for k, v in t.items() if k != "total")
+    assert abs(parts - t["total"]) <= len(t)            # steps + app = total (up to 1 ms rounding each)
+    assert "tool.flood_metrics;dur=" in r.headers["server-timing"] and "total;dur=" in r.headers["server-timing"]
+
+
+def test_liveness_checks_no_dependency(client, monkeypatch):
+    from qdrant_client import QdrantClient
+
+    def down(*args, **kwargs):
+        raise ConnectionError("qdrant is down")
+
+    monkeypatch.setattr(QdrantClient, "collection_exists", down)
+    assert client.get("/livez").json() == {"status": "alive"}
+    assert client.get("/health").json()["status"] == "degraded"   # /health reports it; liveness ignores it
+
+
+def test_readiness_is_503_until_warmed_up_and_retries(client, monkeypatch):
+    assert client.get("/readyz").status_code == 200        # WARM_UP=0 in tests: ready at once
+    retried = threading.Event()
+    monkeypatch.setattr(api, "warm_up", retried.set)
+    api._warmed_up.clear()
+    try:
+        r = client.get("/readyz")
+        assert r.status_code == 503 and r.json() == {"ready": False, "warmed_up": False}
+        assert retried.wait(timeout=2)                      # the retry runs in a background thread
+    finally:
+        api._warmed_up.set()

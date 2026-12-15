@@ -38,10 +38,12 @@ def client() -> anthropic.Anthropic:
 @tracing.traced("claude", as_type="generation")
 def create(model: str, **params):
     """messages.create, with server-side fallbacks switched on where the model supports them; traced in Langfuse."""
-    if model in FALLBACK_MODELS:
-        response = client().beta.messages.create(model=model, betas=[FALLBACK_BETA], fallbacks="default", **params)
-    else:
-        response = client().messages.create(model=model, **params)
+    with tracing.step("llm"):   # time spent waiting on Claude
+        if model in FALLBACK_MODELS:
+            response = client().beta.messages.create(model=model, betas=[FALLBACK_BETA], fallbacks="default",
+                                                     **params)
+        else:
+            response = client().messages.create(model=model, **params)
     usage = usage_of(response)
     tracing.generation(getattr(response, "model", model), usage, cost_usd(model, usage), text_of(response),
                        response.stop_reason)

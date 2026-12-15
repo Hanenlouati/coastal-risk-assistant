@@ -12,6 +12,7 @@ import os
 import numpy as np
 from qdrant_client import QdrantClient, models
 
+from coastal import tracing
 from coastal.embeddings import SUFFIX, embed
 from coastal.ingest import load_chunks
 from coastal.search_v2 import EMB
@@ -48,7 +49,9 @@ class QdrantSearch:
         self.collection = collection
 
     def search(self, query: str, k: int = 5, doc: str | None = None) -> list[dict]:
-        return self.search_vectors(embed([query], kind="query"), k, doc)[0]
+        with tracing.step("embed"):   # local CPU: the query embedding
+            vectors = embed([query], kind="query")
+        return self.search_vectors(vectors, k, doc)[0]
 
     def search_many(self, queries: list[str], k: int = 5) -> list[list[dict]]:
         return self.search_vectors(embed(queries, kind="query"), k)
@@ -63,9 +66,10 @@ class QdrantSearch:
         requests = [models.QueryRequest(query=v.tolist(), limit=k, filter=flt, params=params, with_payload=True)
                     for v in vectors]
         out = []
-        for i in range(0, len(requests), 100):
-            for resp in self.client.query_batch_points(self.collection, requests=requests[i:i + 100]):
-                out.append([{**p.payload, "score": p.score} for p in resp.points])
+        with tracing.step("qdrant"):   # time spent waiting on the vector database
+            for i in range(0, len(requests), 100):
+                for resp in self.client.query_batch_points(self.collection, requests=requests[i:i + 100]):
+                    out.append([{**p.payload, "score": p.score} for p in resp.points])
         return out
 
 
