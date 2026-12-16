@@ -1,11 +1,11 @@
-# The API (FastAPI + agent + chat page): 2 replicas behind a Service, health-checked, keys from a Secret.
+# The API (FastAPI + agent + chat page): 2–5 replicas (k8s/hpa.yaml) behind a Service, health-checked, keys from a Secret.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: api
   namespace: coastal
 spec:
-  replicas: 2
+  # no replicas field: the HorizontalPodAutoscaler (k8s/hpa.yaml) sets the count, min 2
   selector:
     matchLabels: { app: api }
   strategy:

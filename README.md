@@ -259,10 +259,12 @@ neighbouring section, and one paper question answered from the IPCC reports inst
 - **CI evaluation gate:** `scripts/eval_gate.py` runs the real agent on 12 known-answer questions (~$0.01) and
   fails the build below 90%; it needs the `ANTHROPIC_API_KEY` repository secret and is skipped without it.
 - **Kubernetes** (`k8s/`, tested on a local **kind** cluster: `./k8s/up.sh`, chat page on http://localhost:8080):
-  Qdrant as a StatefulSet with a persistent volume, a Job that loads the vectors, the API as a 2-replica
-  Deployment (startup/liveness probes on `/livez`, readiness on `/readyz`, rolling updates with zero downtime,
-  resource limits),
-  the MCP server, keys in a Secret created from `.env` (never in a manifest). Checked: a deleted API pod is
+  Qdrant as a StatefulSet with a persistent volume, a Job that loads the vectors, the API as a Deployment
+  (startup/liveness probes on `/livez`, readiness on `/readyz`, rolling updates with zero downtime, resource limits)
+  scaled by a **HorizontalPodAutoscaler** between 2 and 5 replicas at 70% CPU (`k8s/hpa.yaml`; `up.sh` installs
+  metrics-server). CPU is an honest first signal, not the best one: the API mostly waits on Claude, so requests in
+  flight or p95 latency (custom metrics, e.g. KEDA) would scale better. Also the MCP server, and keys in a Secret
+  created from `.env` (never in a manifest). Checked: a deleted API pod is
   replaced automatically and `/ask` answers through the cluster.
 - **Abuse and cost protection:** `/ask` allows 10 questions per minute per client IP (429 above) and stops paid
   calls once the day's LLM cost reaches `DAILY_BUDGET_USD` (default $1; per API process).

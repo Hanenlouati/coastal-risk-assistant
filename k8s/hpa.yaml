@@ -1,0 +1,28 @@
+# Autoscale the API between 2 and 5 replicas on CPU (needs metrics-server; k8s/up.sh installs it on kind).
+# Utilisation is measured against the pod's CPU request (250m in api.yaml): above 70% on average, add pods.
+# Honest limit: the API mostly waits on Claude (I/O), which uses little CPU, so CPU only captures the CPU-heavy
+# part (query embeddings, keyword search). Requests in flight or p95 latency would be better signals; they need
+# custom metrics (e.g. Prometheus + prometheus-adapter, or KEDA).
+# More replicas also multiply the in-memory rate limit and daily budget (coastal/limits.py) until they move to Redis.
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: api
+  namespace: coastal
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: api
+  minReplicas: 2        # the Deployment no longer sets replicas: the autoscaler owns the count
+  maxReplicas: 5
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 300   # wait 5 min of low load before removing pods (no flapping)
