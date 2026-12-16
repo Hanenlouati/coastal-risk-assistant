@@ -6,4 +6,5 @@ resources:
   - qdrant.yaml
   - index-job.yaml
   - api.yaml
+  - hpa.yaml
   - mcp.yaml
