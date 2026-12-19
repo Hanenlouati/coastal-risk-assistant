@@ -30,7 +30,7 @@ def test_first_request_has_tools_system_prompt_and_auto_choice(fake_claude):
     req = fake_claude.requests[0]
     assert {t["name"] for t in req["tools"]} == {"search_ipcc", "search_papers", "flood_metrics", "explain_method", "web_search"}
     assert all("input_schema" in t for t in req["tools"])
-    assert req["tool_choice"] == {"type": "auto"} and "Today is" in req["system"]
+    assert req["tool_choice"] == {"type": "auto"} and "Today is" in req["system"][0]["text"]
 
 
 def test_parallel_tool_calls_go_back_in_one_message(fake_claude, monkeypatch):
@@ -81,3 +81,22 @@ def test_last_round_forces_an_answer(fake_claude):
     assert out["answer"] == "final" and out["llm_calls"] == agent.MAX_STEPS + 1
     assert fake_claude.requests[-1]["tool_choice"] == {"type": "none"}
     assert all(r["tool_choice"] == {"type": "auto"} for r in fake_claude.requests[:-1])
+
+
+def test_requests_carry_prompt_cache_breakpoints(fake_claude):
+    """Tools + system get a breakpoint (shared by every question), the history gets the top-level one; the
+    system bytes are the same on every round, otherwise each round would miss the cache."""
+    from types import SimpleNamespace
+    cached = SimpleNamespace(input_tokens=50, output_tokens=20, cache_creation_input_tokens=0,
+                             cache_read_input_tokens=2000)
+    fake_claude.replies = [
+        reply([tool_use("t1", "flood_metrics", {"area": "Idume"})], stop_reason="tool_use"),
+        SimpleNamespace(content=[text("ok")], stop_reason="end_turn", usage=cached),
+    ]
+    out = agent.run("How much floods at Idume?")
+    first, second = fake_claude.requests
+    for req in (first, second):
+        assert req["cache_control"] == {"type": "ephemeral"}
+        assert req["system"][-1]["cache_control"] == {"type": "ephemeral"}
+    assert first["system"] == second["system"] and first["tools"] == second["tools"]
+    assert out["usage"] == {"input_tokens": 150, "output_tokens": 40, "cache_read_input_tokens": 2000}

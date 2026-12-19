@@ -26,6 +26,7 @@ MODEL = os.getenv("AGENT_MODEL", llm.FAST_MODEL)
 MAX_TOKENS = 8000  # per LLM call (includes the model's thinking)
 MAX_STEPS = 6  # tool rounds before we force an answer
 TOP_K = 5      # passages per search call (tuned in scripts/compare_agents.py)
+CACHE = {"type": "ephemeral"}  # 5-minute prompt cache (see run)
 
 SYSTEM = """You are a coastal climate-risk assistant. Today is {today}. You have tools; decide which ones the question needs.
 
@@ -192,7 +193,10 @@ def call_tool(name: str, args: dict):
 @tracing.traced("agent", as_type="agent")
 def run(question: str, model: str = MODEL, verbose: bool = False) -> dict:
     """Returns {"answer", "steps": [{"tool", "query", "result", "ids"}], "llm_calls", "usage"}."""
-    system = system_prompt()
+    # Prompt caching. Tools + system (~2K tokens, the same for every question of the day) get their own
+    # breakpoint, so a new question reads them from the cache; the top-level cache_control caches the growing
+    # history too, so each tool round reads the earlier rounds instead of paying for them again.
+    system = [{"type": "text", "text": system_prompt(), "cache_control": CACHE}]
     messages = [{"role": "user", "content": question}]
     steps, usage = [], {"input_tokens": 0, "output_tokens": 0}
 
@@ -202,9 +206,9 @@ def run(question: str, model: str = MODEL, verbose: bool = False) -> dict:
     for llm_calls in range(1, MAX_STEPS + 2):
         last = llm_calls > MAX_STEPS            # last round: no more tools, answer with what we have
         response = llm.create(model, system=system, messages=messages, max_tokens=MAX_TOKENS,
-                              tools=TOOLS, tool_choice={"type": "none" if last else "auto"})
+                              tools=TOOLS, tool_choice={"type": "none" if last else "auto"}, cache_control=CACHE)
         for key, n in llm.usage_of(response).items():
-            usage[key] += n
+            usage[key] = usage.get(key, 0) + n
         if response.stop_reason == "refusal":
             return done("I can't help with this request.", llm_calls)
         tool_uses = [b for b in response.content if b.type == "tool_use"]

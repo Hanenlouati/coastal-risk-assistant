@@ -31,7 +31,8 @@ def test_agent_mode_returns_answer_steps_and_cost(client, fake_claude, tmp_path)
     assert r.status_code == 200
     body = r.json()
     assert body["answer"] == "About 0.85 km2 [Lecce flood model]." and body["mode"] == "agent"
-    assert body["model"] == agent.MODEL and body["usage"] == {"input_tokens": 1000, "output_tokens": 100}
+    assert body["model"] == agent.MODEL and body["usage"] == {"input_tokens": 1000, "output_tokens": 100,
+                                                                 "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0}
     assert body["cost_usd"] == pytest.approx((1000 * 0.10 + 100 * 0.50) / 1e6)
     logged = [json.loads(line) for line in (tmp_path / "requests.jsonl").read_text().splitlines()]
     assert logged[0]["request_id"] == body["request_id"] and logged[0]["question"].startswith("How much")

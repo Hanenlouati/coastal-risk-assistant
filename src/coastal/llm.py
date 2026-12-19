@@ -20,6 +20,10 @@ Reliability policy (all automatic, every decision counted per request and logged
    blocks, which another model may not accept; then the error goes to the caller (the API maps it to 429/502).
 5. Circuit breaker: after 5 failures of a model within 60 s, calls skip it for 30 s and go straight to the
    fallback, instead of waiting through timeouts and retries on a model that is down.
+
+Prompt caching (the agent sends cache_control; see agent.run): input read from the cache costs 0.1x the input
+price (Sonnet 5.5: 0.05x), input written to it 1.25x (5-minute TTL). usage_of() reports both kinds, and
+cost_usd() prices them, so the reported cost stays the billed cost.
 """
 import contextlib
 import logging
@@ -51,8 +55,10 @@ RETRYABLE = (anthropic.APIConnectionError,   # includes APITimeoutError
              anthropic.RateLimitError,       # 429
              anthropic.InternalServerError)  # 5xx, includes 529 OverloadedError
 
-# USD per 1M tokens (input, output). Used to report the cost of every request.
-PRICES = {"claude-haiku-5-5": (0.10, 0.50), "claude-sonnet-5-5": (2.0, 10.0)}
+# USD per 1M tokens (input, output, cache read). Used to report the cost of every request.
+PRICES = {"claude-haiku-5-5": (0.10, 0.50, 0.01), "claude-sonnet-5-5": (2.0, 10.0, 0.10)}
+CACHE_WRITE_MULTIPLIER = 1.25   # 5-minute cache entries cost 1.25x the input price to write
+CACHE_KEYS = ("cache_creation_input_tokens", "cache_read_input_tokens")
 
 _client = None
 _sleep = time.sleep   # replaced in tests
@@ -192,13 +198,20 @@ def text_of(response) -> str:
 
 
 def usage_of(response) -> dict:
+    """Token counts; the cache fields only when non-zero. input_tokens excludes cached tokens (API semantics)."""
     u = response.usage
-    return {"input_tokens": u.input_tokens, "output_tokens": u.output_tokens}
+    usage = {"input_tokens": u.input_tokens, "output_tokens": u.output_tokens}
+    for key in CACHE_KEYS:
+        if getattr(u, key, None):
+            usage[key] = getattr(u, key)
+    return usage
 
 
 def cost_usd(model: str, usage: dict) -> float | None:
-    """Price of the given token usage; None for a model without a known price."""
+    """Price of the given token usage, cache writes and reads included; None for a model without a known price."""
     if model not in PRICES:
         return None
-    price_in, price_out = PRICES[model]
-    return round((usage["input_tokens"] * price_in + usage["output_tokens"] * price_out) / 1e6, 6)
+    price_in, price_out, price_read = PRICES[model]
+    return round((usage["input_tokens"] * price_in + usage["output_tokens"] * price_out
+                  + usage.get("cache_creation_input_tokens", 0) * price_in * CACHE_WRITE_MULTIPLIER
+                  + usage.get("cache_read_input_tokens", 0) * price_read) / 1e6, 6)

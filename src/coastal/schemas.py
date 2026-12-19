@@ -20,8 +20,10 @@ class Step(BaseModel):
 
 
 class Usage(BaseModel):
-    input_tokens: int = 0
+    input_tokens: int = Field(0, description="input tokens not read from or written to the prompt cache")
     output_tokens: int = 0
+    cache_creation_input_tokens: int = Field(0, description="input tokens written to the prompt cache")
+    cache_read_input_tokens: int = Field(0, description="input tokens read from the prompt cache")
 
 
 class AskResponse(BaseModel):
