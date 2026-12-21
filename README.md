@@ -308,6 +308,30 @@ shared store (Redis) would make them global.
 (3) p95 latency and p95 cost on the evaluation run stay within the SLOs above. A change that is more accurate but
 breaks the latency SLO is a no-go for the chat path; it can still serve slower, offline uses.
 
+## Model router (`coastal/router.py`, off by default)
+
+With `ROUTER=1`, `/ask` picks the model per question instead of using one fixed model per mode: easy questions go
+to Claude Haiku 5.5 (`ROUTER_EASY_MODEL`), hard ones to Claude Sonnet 5.5 (`ROUTER_HARD_MODEL`). The response
+says which model answered and why (`model`, `route_reason`, e.g. `"hard: compare"`), and so do the request log
+and the Langfuse trace.
+
+A question is **hard** if it is long (> 40 words), asks two or more questions, asks to compare / explain why /
+compute / weigh trade-offs, or mixes two or more topics (flood numbers, IPCC science, papers, model method,
+news); otherwise it is **easy**. These are plain rules: no extra LLM call, so routing costs nothing and adds no
+latency. On the 156 evaluation questions it sends 26 to Sonnet: all 10 mixed questions, none of the 40
+flood-table lookups.
+
+Trade-off: Sonnet passed 100% of the comparison subset against Haiku's 95%, but costs about 21× more per answer
+and is slower. The router pays that only where Haiku is most likely to fail; a wrong "easy" costs quality, a wrong
+"hard" costs money. Next steps: check the rules against the cached Haiku and Sonnet runs (how in the module
+docstring, free), then replace them with a learned classifier (e.g. logistic regression on the question
+embeddings, trained on which questions Haiku failed) or a small LLM classifier.
+
+```bash
+ROUTER=1 PYTHONPATH=src uv run uvicorn coastal.api:app
+PYTHONPATH=src uv run python -m coastal.router      # share routed to Sonnet per question group (no API call)
+```
+
 ## API, MCP server and Docker
 The assistant runs as three containers (`docker-compose.yml`):
 

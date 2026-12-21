@@ -31,7 +31,7 @@ import anthropic
 from fastapi import FastAPI, Header, HTTPException, Request, Response
 from fastapi.responses import FileResponse
 
-from coastal import agent, flood, idempotency, limits, llm, rag, tracing
+from coastal import agent, flood, idempotency, limits, llm, rag, router, tracing
 from coastal.schemas import (
     AskRequest,
     AskResponse,
@@ -47,6 +47,7 @@ from coastal.schemas import (
 
 log = logging.getLogger("coastal.api")
 LOG_DIR = Path(os.getenv("LOG_DIR", Path(__file__).resolve().parents[2] / "data" / "logs"))
+ROUTER = os.getenv("ROUTER", "0") == "1"   # 1: pick the model per question (coastal/router.py); 0: fixed per mode
 
 _ipcc = None
 
@@ -165,15 +166,18 @@ def _ask(req: AskRequest, request_id: str) -> tuple[AskResponse, str]:
     tracing.annotate(request_id=request_id, mode=req.mode)
     if not os.getenv("ANTHROPIC_API_KEY"):
         raise HTTPException(503, "The LLM is not configured: set ANTHROPIC_API_KEY.")
+    model = agent.MODEL if req.mode == "agent" else rag.MODEL
+    route_reason = None
+    if ROUTER:
+        model, route_reason = router.route(req.question, req.mode)
+        tracing.annotate(routed_model=model, route_reason=route_reason)
     with tracing.request_timer() as timer:
         try:
             if req.mode == "agent":
-                model = agent.MODEL
                 out = agent.run(req.question, model=model)
                 answer, usage = out["answer"], out["usage"]
                 steps = [Step(tool=s["tool"], query=s["query"], ids=s["ids"]) for s in out["steps"]]
             else:
-                model = rag.MODEL
                 with tracing.step("tool.search_ipcc"):
                     chunks = ipcc_search().search(req.question, k=5)
                 answer, usage = rag.generate(req.question, chunks, model)
@@ -194,7 +198,7 @@ def _ask(req: AskRequest, request_id: str) -> tuple[AskResponse, str]:
     tracing.annotate(timings_ms=timings, retries=retries, fallbacks=fallbacks)
     result = AskResponse(request_id=request_id, answer=answer, mode=req.mode, model=model, steps=steps,
                          usage=Usage(**usage), cost_usd=cost, latency_ms=timings["total"], timings_ms=timings,
-                         retries=retries, fallbacks=fallbacks)
+                         retries=retries, fallbacks=fallbacks, route_reason=route_reason)
     _append("requests.jsonl", {"time": datetime.now(UTC).isoformat(), "question": req.question,
                                **result.model_dump()})
     return result, timer.server_timing()

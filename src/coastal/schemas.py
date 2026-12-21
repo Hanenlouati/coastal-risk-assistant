@@ -42,6 +42,8 @@ class AskResponse(BaseModel):
         examples=[{"llm": 3500, "tool.flood_metrics": 2, "qdrant": 180, "embed": 90, "app": 30, "total": 3802}])
     retries: int = Field(0, description="LLM calls retried after a transient error (timeout, 429, 5xx)")
     fallbacks: int = Field(0, description="LLM calls answered by the fallback model after the main one failed")
+    route_reason: str | None = Field(None, description="why the router picked `model` (ROUTER=1); null: fixed model",
+                                     examples=["hard: compare, topics: flood numbers + ipcc science"])
 
 
 class FeedbackRequest(BaseModel):
