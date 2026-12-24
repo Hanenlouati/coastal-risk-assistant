@@ -332,6 +332,65 @@ ROUTER=1 PYTHONPATH=src uv run uvicorn coastal.api:app
 PYTHONPATH=src uv run python -m coastal.router      # share routed to Sonnet per question group (no API call)
 ```
 
+## Implicit feedback classifier (`coastal/feedback_classifier.py`, off by default)
+
+Few users click 👍/👎, but many react in their next message: they rephrase, say "that's wrong", ask for the
+number, or say thanks. With `FEEDBACK_CLASSIFIER=1`, when the chat page sends a follow-up (`/ask` with
+`previous_request_id`), a small ML model (not an LLM: no API call, a few ms on CPU) reads that message as
+feedback on the previous answer. It is recorded on that answer's Langfuse trace next to the 👍/👎
+(`implicit_feedback_type`, categorical; `implicit_sentiment`, 1 / 0 / -1), in `feedback.jsonl`
+(`"source": "implicit"`) and returned as `implicit_feedback`, which the chat page shows above the new answer.
+
+| feedback_type | meaning |
+|---|---|
+| `thanks_or_praise` | satisfied: thanks, "that's what I needed" |
+| `new_question` | a new or follow-up question, no judgement of the answer (no signal) |
+| `rephrase` | repeats or clarifies the same question: the answer misread it |
+| `wrong_or_ungrounded` | a fact, number or citation is wrong or made up |
+| `not_specific` | on topic but too vague: wants numbers, detail, the local value |
+| `irrelevant_or_no_answer` | off-topic, a refusal, empty, or no answer |
+
+`sentiment` (positive / neutral / negative) is a second, separately labelled head: "Great, and for 2100?" is a
+positive `new_question`; "I mean SSP2-4.5" is a neutral `rephrase`.
+
+**Data**: 216 hand-written messages in this project's domain (Lecce, IPCC AR6, the flood model, papers), 36
+per type, with some hard cases ("Thanks, but the depth you gave is wrong"). Split once, stratified: 162 train
+(`data/feedback/train.csv`), 54 test (`test.csv`). The test set is used once per model; the regularisation C
+is picked by 5-fold cross-validation on train.
+
+**Models**, from simplest to the served one (idea from the Emojifier lab of the Sequence Models course:
+average word vectors first, then a model that sees word order; written new for this project):
+
+| model (logistic regression on…) | type accuracy | type macro-F1 | sentiment accuracy | sentiment macro-F1 |
+|---|---|---|---|---|
+| TF-IDF of words and word pairs | 0.630 | 0.639 | 0.759 | 0.725 |
+| average of the word embeddings (bge-small) | 0.648 | 0.648 | 0.852 | 0.845 |
+| **embedding of the whole message (bge-small), served** | **0.667** | 0.637 | **0.852** | **0.868** |
+
+With 54 test messages one message is 1.9 points, so the three are close on feedback type; the embeddings
+clearly beat TF-IDF on sentiment (they know "made up" and "invented" are alike without seeing both). Word order
+is where the sentence model wins: averaging word vectors reads "Not helpful, thanks." as praise and "No
+complaints, this is right." as a complaint; the sentence model gets both right (`word_order_probes` in
+`results/feedback_classifier.json`, with the confusion matrices and every test error). Most errors are
+between the negative types (a `rephrase` read as `new_question`, `not_specific` vs `irrelevant`): sentiment is
+the more reliable signal today.
+
+Serving needs only numpy: the weights are saved in `models/feedback_classifier.npz` (16 KB) and prediction is
+`softmax(x @ W + b)` on the message embedding from the embedder the API already loads. Training needs scikit-learn
+(experiments group).
+
+```bash
+FEEDBACK_CLASSIFIER=1 PYTHONPATH=src uv run uvicorn coastal.api:app          # chat page shows what it read
+PYTHONPATH=src uv run python -m coastal.feedback_classifier "that's not what I asked"
+PYTHONPATH=src uv run python -m coastal.feedback_classifier eval             # retrain, compare, save results
+```
+
+Limits and next steps: a small, hand-made dataset written by one person, so real users will phrase things in
+ways it has not seen (it calls "that's not what I asked" `irrelevant_or_no_answer` rather than `rephrase`).
+Next: collect real follow-up messages from `requests.jsonl`, label them (an LLM could pre-label for a human to
+check), check the predictions against the 👍/👎 on the same answers, and use the scores to find the answers
+users push back on.
+
 ## API, MCP server and Docker
 The assistant runs as three containers (`docker-compose.yml`):
 

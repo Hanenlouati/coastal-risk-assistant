@@ -1,0 +1,55 @@
+text,feedback_type,sentiment
+Which datasets were used for the digital elevation model?,new_question,neutral
+"Makes sense now, thank you.",thanks_or_praise,positive
+"You only gave the global picture, zoom in on Salento.",not_specific,negative
+"Fantastic, this saves me hours of reading.",thanks_or_praise,positive
+"Useless, it doesn't address the question.",irrelevant_or_no_answer,negative
+Let me try again. What return periods are in the flood table?,rephrase,neutral
+Where is the answer? I only see sources.,irrelevant_or_no_answer,negative
+Really good explanation of storm surge in the Adriatic.,thanks_or_praise,positive
+How confident is the IPCC about ice-sheet contributions?,new_question,neutral
+The answer cites a page that doesn't exist.,wrong_or_ungrounded,negative
+Can you go deeper into how k was chosen?,not_specific,neutral
+"You only told me where to look, not the answer.",irrelevant_or_no_answer,negative
+"Not helpful, nothing about San Cataldo.",irrelevant_or_no_answer,negative
+"Thank you, that was clear and well referenced.",thanks_or_praise,positive
+"Sorry, I was asking about the 100-year storm, not the 10-year one.",rephrase,neutral
+"Please give the numbers per year: 2040, 2060, 2080, 2100.",not_specific,neutral
+Where did you get that number? It's not in the report.,wrong_or_ungrounded,negative
+Can you show the flooded area for San Cataldo in 2040?,new_question,neutral
+What about 2060?,new_question,neutral
+You just repeated my question back to me.,irrelevant_or_no_answer,negative
+"Awesome, I'll share this with my colleagues.",thanks_or_praise,positive
+"Thanks, but the depth you gave is wrong.",wrong_or_ungrounded,negative
+"I was asking about the method, not the results.",rephrase,neutral
+Let me rephrase: how much land floods in San Cataldo under SSP5-8.5?,rephrase,neutral
+"Not true, Torre Chianca is not in the flood model at all.",wrong_or_ungrounded,negative
+Give me the exact IPCC wording please.,not_specific,neutral
+You didn't give any figures.,not_specific,negative
+Nothing in this answer is about storm floods.,irrelevant_or_no_answer,negative
+This is a lot of text and no answer.,irrelevant_or_no_answer,negative
+You mixed up the scenarios: those are SSP1-2.6 numbers.,wrong_or_ungrounded,negative
+You didn't answer my question.,irrelevant_or_no_answer,negative
+How many km of coastline does the study cover?,new_question,neutral
+That's a great explanation of the k parameter.,thanks_or_praise,positive
+Can the model estimate damage in euros?,new_question,neutral
+"Cool, thanks for the quick answer.",thanks_or_praise,positive
+"No no, I meant the paper by the Lecce group, not the IPCC report.",rephrase,negative
+"Thanks, now I understand why the 100-year storm matters.",thanks_or_praise,positive
+"Nope, that's not what the paper found.",wrong_or_ungrounded,negative
+"This is about hurricanes in the US, not the Adriatic.",irrelevant_or_no_answer,negative
+I don't think that's right. Idume floods less than San Cataldo.,wrong_or_ungrounded,negative
+How was the flood model calibrated?,new_question,neutral
+How deep does Torre Chianca flood in a 50-year storm in 2080?,new_question,neutral
+"Ignore the scenario part, I just want the 2080 value.",rephrase,neutral
+"My question was about storm surge, not mean sea level.",rephrase,neutral
+"More detail please, with the page reference.",not_specific,neutral
+Rephrasing: what does 'likely range' mean in the IPCC report?,rephrase,neutral
+Source? I can't find this anywhere in AR6.,wrong_or_ungrounded,negative
+"This is too generic, it could be about any coast.",not_specific,negative
+Let me be more precise: the 50-year storm in 2080 under SSP2-4.5.,rephrase,neutral
+Could you expand on the uncertainty part?,not_specific,neutral
+"Wrong year, the flood table only goes up to 2100.",wrong_or_ungrounded,negative
+"Thanks, that's exactly what I needed.",thanks_or_praise,positive
+What uncertainty range should I report for 2050?,new_question,neutral
+"Thanks, but can you be more specific about 2080?",not_specific,neutral

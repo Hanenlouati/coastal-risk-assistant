@@ -1,0 +1,163 @@
+text,feedback_type,sentiment
+Thanks! Short and to the point.,thanks_or_praise,positive
+"Great, the citation to the IPCC page helps a lot.",thanks_or_praise,positive
+A bit shallow. What does the paper actually show?,not_specific,negative
+"Incorrect. SSP2-4.5 is the intermediate scenario, not the high one.",wrong_or_ungrounded,negative
+Next question: how many people live in the flood zone?,new_question,neutral
+What does the IPCC say about extreme sea levels becoming more frequent?,new_question,neutral
+What resolution is the elevation data?,new_question,neutral
+What does 'some flooding' mean? Give me the area.,not_specific,negative
+What I actually want to know is the depth at the coast.,rephrase,neutral
+What is the latest news on coastal flooding in Puglia?,new_question,neutral
+What I'm really asking is whether the result is reliable.,rephrase,neutral
+Can you be more specific about which areas flood?,not_specific,neutral
+"That's outdated, it's from AR5 not AR6.",wrong_or_ungrounded,negative
+That's a textbook answer. What about our study area?,not_specific,negative
+How do you define a flooded cell?,new_question,neutral
+This has nothing to do with Lecce.,irrelevant_or_no_answer,negative
+"No, I'm asking about Idume, the river mouth.",rephrase,negative
+"The confidence level is wrong, the IPCC says medium confidence.",wrong_or_ungrounded,negative
+Which return period? You didn't say.,not_specific,negative
+Is there a map I can look at?,new_question,neutral
+"You made that up, there is no such paper.",wrong_or_ungrounded,negative
+That figure looks invented to me.,wrong_or_ungrounded,negative
+So what's the answer? You never said.,irrelevant_or_no_answer,negative
+"To be clear, I'm asking about the model's k value, not the IPCC numbers.",rephrase,neutral
+"Ok, but how deep at the 100-year storm specifically?",not_specific,neutral
+Can you answer the question I asked? The area for 2040.,rephrase,negative
+"Wow, I didn't know Idume floods that deep. Thanks for explaining.",thanks_or_praise,positive
+"In other words, how often will a 1-metre flood happen?",rephrase,neutral
+"The link you cited is about Venice, not Lecce.",wrong_or_ungrounded,negative
+"Sorry, I mean the median, not the upper bound.",rephrase,neutral
+What is the projected sea-level rise in the Mediterranean by 2100?,new_question,neutral
+Compare flooded area in 2040 and 2080 under SSP2-4.5.,new_question,neutral
+Is there data for the 200-year storm?,new_question,neutral
+"Great, and what about Idume in 2100?",new_question,positive
+Now tell me about land subsidence along the Lecce coast.,new_question,neutral
+What is the difference between AR5 and AR6 sea-level projections?,new_question,neutral
+You refused to answer a simple question.,irrelevant_or_no_answer,negative
+Too vague. Can you give me an actual number?,not_specific,negative
+"Good, that's the figure I was looking for.",thanks_or_praise,positive
+Sorry if I wasn't clear: I need the value in metres.,rephrase,neutral
+I'll ask differently: which year does Torre Chianca first flood?,rephrase,neutral
+"That's a generic disclaimer, not an answer.",irrelevant_or_no_answer,negative
+"Once more: how deep, in metres?",rephrase,negative
+"To clarify, I want the number for the year 2100 only.",rephrase,neutral
+"I was referring to the flood model in my thesis, not a general model.",rephrase,neutral
+Are you sure? This looks like a hallucination.,wrong_or_ungrounded,negative
+Your answer says 2.1 km2 but the table says 0.85 km2.,wrong_or_ungrounded,negative
+The citation doesn't say that. Page 21 is about something else.,wrong_or_ungrounded,negative
+"I need a range, not just 'significant'.",not_specific,negative
+"Thanks a lot, I'll cite the IPCC chapter you pointed to.",thanks_or_praise,positive
+This is a summary of the summary. I want specifics.,not_specific,negative
+"Please be concrete: which beaches, which depths?",not_specific,neutral
+"Excellent, the table of flooded area per scenario is what I wanted.",thanks_or_praise,positive
+"That's wrong, the IPCC range for 2100 is 0.63 to 1.01 m under SSP5-8.5.",wrong_or_ungrounded,negative
+Thank you! This is really useful for my report on Lecce.,thanks_or_praise,positive
+"Hmm, the IPCC never said sea level will rise 3 metres by 2050.",wrong_or_ungrounded,negative
+You answered a different question.,irrelevant_or_no_answer,negative
+Why are you talking about temperature? I asked about flooding.,irrelevant_or_no_answer,negative
+"Yes, that's what I meant. Thank you!",thanks_or_praise,positive
+"Hmm, I think you got my question wrong. I'm asking about erosion.",rephrase,negative
+"Meh, that's irrelevant to my question.",irrelevant_or_no_answer,negative
+"I need more detail on the method, not a summary.",not_specific,neutral
+"The units are wrong, it should be metres not millimetres.",wrong_or_ungrounded,negative
+"That paper was published in 2019, not 2023.",wrong_or_ungrounded,negative
+"Perfect, very clear answer.",thanks_or_praise,positive
+Again: what is the flooded area in Idume in 2060?,rephrase,negative
+You missed the point completely.,irrelevant_or_no_answer,negative
+That's off-topic.,irrelevant_or_no_answer,negative
+Who wrote the paper on Salento coastal vulnerability?,new_question,neutral
+"You said you couldn't find it, but it's in the flood table.",irrelevant_or_no_answer,negative
+What is low-likelihood high-impact sea-level rise?,new_question,neutral
+This isn't supported by any of the sources you listed.,wrong_or_ungrounded,negative
+I think you confused storm surge with tides.,wrong_or_ungrounded,negative
+"Brilliant, much clearer than the paper itself.",thanks_or_praise,positive
+And for SSP5-8.5?,new_question,neutral
+Can you list the specific papers instead of 'several studies'?,not_specific,negative
+That's factually incorrect.,wrong_or_ungrounded,negative
+"Perfect, thanks, that's all for today.",thanks_or_praise,positive
+"No, I asked about 2080, not 2100.",rephrase,negative
+Interesting. Which beaches in Lecce are most exposed?,new_question,positive
+"Ok, simpler question: does Lecce flood at all in 2040?",rephrase,neutral
+What I wanted was a comparison between the two scenarios.,rephrase,neutral
+Can you be more precise than 'it will increase'?,not_specific,negative
+"Wait, I asked about sea-level rise, not temperature.",rephrase,negative
+Can you add the confidence level for that projection?,not_specific,neutral
+"That's about rainfall flooding, I asked about the sea.",irrelevant_or_no_answer,negative
+"That's the global value, and you called it the local one. Wrong.",wrong_or_ungrounded,negative
+"Not the global mean, the local value for Puglia please.",rephrase,neutral
+Explain the bathtub approach versus a hydrodynamic model.,new_question,neutral
+This doesn't help me at all.,irrelevant_or_no_answer,negative
+Let me put it another way: which area floods the most?,rephrase,neutral
+The answer stops in the middle.,irrelevant_or_no_answer,negative
+"You said rising 1 cm per year, the report says about 3.7 mm.",wrong_or_ungrounded,negative
+"Thanks for checking the paper, really appreciated.",thanks_or_praise,positive
+The numbers don't add up: the area can't be bigger than the whole coast.,wrong_or_ungrounded,negative
+"Nice summary of the flood model, thanks.",thanks_or_praise,positive
+Which scenario does that number refer to?,not_specific,neutral
+I need the median and the likely range.,not_specific,neutral
+"Clear and precise, thanks!",thanks_or_praise,positive
+"Not what I need, you talk about Northern Europe.",irrelevant_or_no_answer,negative
+Ok. How fast is sea level rising right now?,new_question,neutral
+I checked the report and it says the opposite.,wrong_or_ungrounded,negative
+"Wrong author, that paper is by a different group.",wrong_or_ungrounded,negative
+"Irrelevant, I don't need the history of the IPCC.",irrelevant_or_no_answer,negative
+How much exactly? In km2?,not_specific,neutral
+"Ok thanks, that answers my question.",thanks_or_praise,positive
+How does storm surge combine with tides in the Adriatic?,new_question,neutral
+"Helpful, cheers.",thanks_or_praise,positive
+This contradicts the flood table you showed before.,wrong_or_ungrounded,negative
+I asked for one number and got three paragraphs about something else.,irrelevant_or_no_answer,negative
+"I meant Lecce specifically, not the whole Mediterranean.",rephrase,neutral
+Lacks detail. What are the actual results?,not_specific,negative
+"Grazie, perfetto!",thanks_or_praise,positive
+"Exactly right, the IPCC range is 0.63 to 1.01 m. Thanks.",thanks_or_praise,positive
+Could you give the exact flood depth in metres?,not_specific,neutral
+What does SSP1-2.6 mean?,new_question,neutral
+Can you give numbers instead of words like 'high' and 'low'?,not_specific,negative
+I mean the projection for SSP2-4.5.,rephrase,neutral
+I didn't ask about adaptation policies.,irrelevant_or_no_answer,negative
+"Love it, the comparison between SSP2-4.5 and SSP5-8.5 is very clear.",thanks_or_praise,positive
+"That's not correct, the model uses k = 0.005, not 0.05.",wrong_or_ungrounded,negative
+What is the role of wave run-up in the model?,new_question,neutral
+Where can I download the IPCC AR6 WGI report?,new_question,neutral
+"That's very general, I need the value for Lecce.",not_specific,negative
+Can you give a table instead of a paragraph?,not_specific,neutral
+The answer is empty.,irrelevant_or_no_answer,negative
+"I meant the coastal area of Lecce, the beaches.",rephrase,neutral
+Does the flood table include the effect of dunes?,new_question,neutral
+You went off on a tangent about Venice.,irrelevant_or_no_answer,negative
+"That helps, thank you so much.",thanks_or_praise,positive
+Can you break it down by scenario?,not_specific,neutral
+Why the lecture on climate change? Just answer.,irrelevant_or_no_answer,negative
+"That's not what I asked. I want the flood depth, not the area.",rephrase,negative
+That doesn't answer anything.,irrelevant_or_no_answer,negative
+I mean in centimetres per year.,rephrase,neutral
+You didn't use the flood model at all.,irrelevant_or_no_answer,negative
+"Your sources don't mention Lecce at all, so how do you know?",wrong_or_ungrounded,negative
+"Thanks, good to know the sources are the AR6 reports.",thanks_or_praise,positive
+What is a return period?,new_question,neutral
+"Very good answer, short and with sources.",thanks_or_praise,positive
+You gave me news articles instead of the IPCC projection.,irrelevant_or_no_answer,negative
+Which papers discuss coastal erosion in Salento?,new_question,neutral
+That quote isn't in the document.,wrong_or_ungrounded,negative
+I appreciate the detailed answer with page numbers.,thanks_or_praise,positive
+A more detailed answer would help.,not_specific,neutral
+"I said SSP5-8.5, not SSP1-2.6.",rephrase,negative
+"No, the return period of 100 years doesn't mean it happens every 100 years.",wrong_or_ungrounded,negative
+That's not detailed enough for my thesis.,not_specific,negative
+"Great job, the numbers for San Cataldo are exactly right.",thanks_or_praise,positive
+"Super helpful, thanks.",thanks_or_praise,positive
+Why do you keep saying you don't have the data?,irrelevant_or_no_answer,negative
+"Too short, can you elaborate?",not_specific,neutral
+You talked about the method when I asked for results.,irrelevant_or_no_answer,negative
+That's not related to sea level at all.,irrelevant_or_no_answer,negative
+Let's move on: what adaptation options does the IPCC list for coasts?,new_question,neutral
+"You misunderstood, I'm asking about today's sea level, not the future.",rephrase,negative
+"This is spot on, thank you.",thanks_or_praise,positive
+"Broad answer, but I need the local projection.",not_specific,negative
+Thanks. Another one: what is the 1-in-100-year water level today?,new_question,positive
+"Nice, that matches what I read in the AR6 summary.",thanks_or_praise,positive
+Can you double-check? That seems way off.,wrong_or_ungrounded,negative
+"You said 'I can't help with that', but it's your own data.",irrelevant_or_no_answer,negative
