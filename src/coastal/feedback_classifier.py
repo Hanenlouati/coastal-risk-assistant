@@ -230,7 +230,9 @@ def evaluate() -> dict:
         for head in HEADS:
             clf = fit_logreg(Xtr, tr[head])
             pred = list(clf.predict(Xte))
-            entry[head] = {"C": float(clf.C), "class_weight": clf.class_weight, "cv_macro_f1": clf.cv_f1[0],
+            train_acc = round(float((clf.predict(Xtr) == np.array(tr[head])).mean()), 3)
+            entry[head] = {"C": float(clf.C), "class_weight": clf.class_weight, "train_accuracy": train_acc,
+                           "cv_macro_f1": clf.cv_f1[0],
                            "cv_std": clf.cv_f1[1], **scores(te[head], pred, labels[head]),
                            **bootstrap_ci(te[head], pred, labels[head])}
         if model_name != "tfidf":   # the lab's point: averaging word vectors loses "not"
@@ -251,6 +253,9 @@ def evaluate() -> dict:
               for t, y, p in zip(te["text"], te["feedback_type"], model.predict(te["text"])) if p["feedback_type"] != y]
     results["sentence_errors"] = errors
     RESULTS.parent.mkdir(exist_ok=True)
+    if RESULTS.exists():   # keep what other scripts added (the LSTM study of coastal/feedback_lstm.py)
+        old = json.loads(RESULTS.read_text())
+        results |= {k: v for k, v in old.items() if k not in results}
     RESULTS.write_text(json.dumps(results, indent=2, ensure_ascii=False) + "\n")
     return results
 

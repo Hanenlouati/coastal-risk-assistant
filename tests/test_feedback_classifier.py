@@ -114,3 +114,23 @@ def test_classifier_error_does_not_fail_the_question(client, monkeypatch):
     monkeypatch.setattr(fc, "classify", lambda m: (_ for _ in ()).throw(FileNotFoundError("no model")))
     r = client.post("/ask", json={"question": "thanks, and for 2060?", "previous_request_id": PREV})
     assert r.status_code == 200 and r.json()["implicit_feedback"] is None
+
+
+# ---------- LSTM (comparison only; skipped where PyTorch is not installed, e.g. CI) ----------
+
+def test_lstm_trains_on_toy_data_and_augments(monkeypatch):
+    pytest.importorskip("torch")
+    import random
+
+    from coastal import feedback_lstm as fl
+    rng = np.random.default_rng(0)
+    monkeypatch.setattr(fc, "sentence_features", lambda words: fc.embeddings._normalise(rng.normal(size=(len(words), 8))))
+    vocab = fl.Vocab(TOY["text"])
+    assert vocab.encode(["thanks a lot", ""]).shape == (2, 3) and vocab.encode([""])[0, 0] == 0
+    copy = fl.augment("wrong number thanks a lot", vocab, random.Random(0))   # words of the vocabulary
+    assert copy and set(copy.split()) <= set(vocab.words)
+    classes = sorted(set(TOY["feedback_type"]))
+    cfg = fl.BASE | {"hidden": 8, "layers": 1, "epochs": 30, "augment": 1, "early_stopping": True, "patience": 30}
+    model = fl.fit(TOY["text"], TOY["feedback_type"], classes, vocab, cfg, seed=0)
+    acc = (fl.predict(model, vocab, TOY["text"], classes) == np.array(TOY["feedback_type"])).mean()
+    assert acc > 0.5   # learns the toy classes (6 classes: chance is 0.17)

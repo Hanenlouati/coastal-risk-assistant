@@ -359,18 +359,21 @@ per type, with some hard cases ("Thanks, but the depth you gave is wrong"). Spli
 strength C and class weights are picked by cross-validation on train.
 
 **Models**, from simplest to the served one (idea from the Emojifier lab of the Sequence Models course:
-average word vectors first, then a model that sees word order; written new for this project):
+average word vectors first, then a sequence model that reads word order; written new for this project):
 
-| model (L2 logistic regression on…) | type: CV macro-F1 (train) | type: test accuracy | sentiment: CV macro-F1 | sentiment: test accuracy |
-|---|---|---|---|---|
-| TF-IDF of words and word pairs | 0.52 ± 0.08 | 0.63 [0.50–0.76] | 0.64 ± 0.08 | 0.76 [0.65–0.87] |
-| average of the word embeddings (bge-small) | 0.63 ± 0.08 | 0.63 [0.50–0.76] | 0.78 ± 0.07 | 0.74 [0.61–0.85] |
-| **embedding of the whole message (bge-small), served** | **0.72 ± 0.05** | **0.67** [0.54–0.78] | **0.80 ± 0.06** | **0.89** [0.80–0.96] |
+| model | type: train acc | type: CV macro-F1 | type: test acc | sentiment: train acc | sentiment: CV macro-F1 | sentiment: test acc |
+|---|---|---|---|---|---|---|
+| L2 logistic regression on TF-IDF of words and word pairs | 1.00 | 0.52 ± 0.08 | 0.63 [0.50–0.76] | 0.98 | 0.64 ± 0.08 | 0.76 [0.65–0.87] |
+| L2 logistic regression on the average of the word embeddings | 0.96 | 0.63 ± 0.08 | 0.63 [0.50–0.76] | 0.86 | 0.78 ± 0.07 | 0.74 [0.61–0.85] |
+| **L2 logistic regression on the whole-message embedding (served)** | 1.00 | **0.72 ± 0.05** | 0.67 [0.54–0.78] | 0.98 | **0.80 ± 0.06** | **0.89** [0.80–0.96] |
+| LSTM on frozen word embeddings, best of the study below (comparison only) | 1.00 | 0.62 | 0.72 | 1.00 | 0.78 | 0.82 |
 
 CV = 5-fold cross-validation repeated 3 times on train (mean ± std); brackets = 95% bootstrap interval on the 54
 test messages. Chance on 6 balanced types is 0.17. The test set alone is too small to separate the models (one
 message = 1.9 points, intervals overlap); cross-validation on train ranks them clearly, and the sentence model is
-best on both labels. Word order is where it wins, as in the lab: averaging word vectors reads "Not helpful,
+best on both labels. Almost every model reaches ~100% on train: with 162 messages the problem is variance (the gap
+between train and CV), not bias. The LSTM's 0.72 on test is one lucky draw of 54 messages (choosing it on that
+would be tuning on the test set); on CV it is clearly below the served model, which stays. Word order is where it wins, as in the lab: averaging word vectors reads "Not helpful,
 thanks." as praise and "No complaints, this is right." as a complaint; the sentence model gets both right
 (`word_order_probes` in `results/feedback_classifier.json`, with the confusion matrices and every test error).
 Most errors are between the negative types (a `rephrase` read as `new_question`, `not_specific` vs
@@ -385,15 +388,52 @@ per label. Also tried, not kept (no gain in CV: 0.70 and 0.72 vs 0.72): a linear
 embedding concatenated with TF-IDF. The spread across folds (±0.05) is larger than any of these gains: more
 and real data is the next lever, not a different model.
 
+**High-variance study on the LSTM** (`coastal/feedback_lstm.py`, `high_variance_study` in the results; feedback
+type, mean over 3 random seeds; each "+" row adds one fix to the plain LSTM). An LSTM with ~400k weights on 162
+messages is the textbook high-variance case: it memorises train. Each fix is judged by CV on train; test is
+shown, never used to choose.
+
+| LSTM variant | train acc | CV acc | gap (train − CV) | CV macro-F1 | test acc |
+|---|---|---|---|---|---|
+| plain LSTM (128 units, 2 layers) | 0.98 | 0.54 | +0.44 | 0.52 | 0.66 |
+| + L2 weight decay, lambda 1e-4 | 1.00 | 0.52 | +0.47 | 0.51 | 0.72 |
+| + L2 weight decay, lambda 1e-3 | 0.96 | 0.54 | +0.41 | 0.53 | 0.67 |
+| + dropout 0.3 | 0.97 | 0.59 | +0.38 | 0.57 | 0.66 |
+| + dropout 0.5 | 0.95 | 0.54 | +0.40 | 0.52 | 0.69 |
+| + early stopping | 0.66 | 0.49 | +0.17 | 0.47 | 0.50 |
+| + data augmentation (x3) | 1.00 | 0.62 | +0.38 | 0.62 | 0.72 |
+| smaller network (32 units, 1 layer) | 0.99 | 0.60 | +0.39 | 0.59 | 0.65 |
+| smaller network + dropout 0.5 + L2 1e-3 + early stopping + augmentation | 0.87 | 0.59 | +0.28 | 0.58 | 0.67 |
+| all fixes, 128 units, 2 layers | 0.67 | 0.55 | +0.12 | 0.52 | 0.57 |
+
+What it shows: **data augmentation** (3 noisy copies of each training message: drop words, swap a word for its
+nearest word vector) helps most, +0.10 CV F1, without lowering train accuracy: more data is the cure for
+variance. **Dropout 0.3** and a **smaller network** help a little; **L2 weight decay** (lambda) barely moves it at
+these values. **Early stopping** hurts here: it holds out 20% of an already tiny training fold and stops after a
+few epochs, so train accuracy falls to 0.66 (now bias, not variance), and the combinations that include it
+inherit that. The best LSTM (0.62) stays below logistic regression on sentence embeddings (0.72): a pretrained
+sentence encoder already knows word order, so a small linear model on top needs far less data than an LSTM
+learning it from 162 examples.
+
 Serving needs only numpy: the weights are saved in `models/feedback_classifier.npz` (16 KB) and prediction is
 `softmax(x @ W + b)` on the message embedding from the embedder the API already loads. Training needs scikit-learn
-(experiments group).
+(experiments group); the LSTM needs PyTorch (`lstm` group: large, not installed by default or in CI or Docker).
 
 ```bash
 FEEDBACK_CLASSIFIER=1 PYTHONPATH=src uv run uvicorn coastal.api:app          # chat page shows what it read
 PYTHONPATH=src uv run python -m coastal.feedback_classifier "that's not what I asked"
 PYTHONPATH=src uv run python -m coastal.feedback_classifier eval             # retrain, compare, save results
+PYTHONPATH=src uv run --group lstm python -m coastal.feedback_lstm           # LSTM + high-variance study (~5 min)
+PYTHONPATH=src uv run python scripts/eval_natural_feedback.py                # real users (see below)
 ```
+
+**Real user messages** (`scripts/eval_natural_feedback.py`): the "Naturally Occurring Feedback" dataset
+(Don-Yehiya et al. 2024) labels 170k real chatbot turns where a user reacted to the previous answer (repeat or
+rephrase, "you were wrong" with or without a correction, asks for what was missing, positive), taken from
+LMSYS-Chat-1M. The script maps its categories onto ours and scores the served model on a balanced sample of
+short English messages. LMSYS-Chat-1M is gated and may not be re-shared: the messages stay local
+(git-ignored), only aggregate scores go to `results/natural_feedback_eval.json`. Not run yet: it needs the
+dataset's terms accepted on Hugging Face.
 
 Limits and next steps: a small, hand-made dataset written by one person, so real users will phrase things in
 ways it has not seen (it calls "that's not what I asked" `irrelevant_or_no_answer` rather than `rephrase`).
