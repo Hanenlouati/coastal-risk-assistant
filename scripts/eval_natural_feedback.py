@@ -93,6 +93,41 @@ def evaluate(sample: list[dict]) -> dict:
             "per_category": per_cat}
 
 
+def mixed_training(sample: list[dict]) -> dict:
+    """Does real data help? Train on our 162 messages + half of the real sample, score on the other half (and on
+    our own test set). Comparison only: the served model is not changed."""
+    import numpy as np
+    rng = random.Random(0)
+    real = sample[:]
+    rng.shuffle(real)
+    half = len(real) // 2
+    real_train, real_test = real[:half], real[half:]
+    ours, ours_test = fc.load_split("train"), fc.load_split("test")
+    want = {"1": "positive", "-1": "negative"}
+    data = {"text": ours["text"] + [r["text"] for r in real_train],
+            "feedback_type": ours["feedback_type"] + [MAP[r["category"]] for r in real_train],
+            "sentiment": ours["sentiment"] + [want[r["label"]] for r in real_train]}
+    out = {}
+    for name, model in (("ours_only", fc.get_model()), ("ours_plus_real_half", fc.train(data))):
+        p_real = model.predict([r["text"] for r in real_test])
+        p_ours = model.predict(ours_test["text"])
+        out[name] = {
+            "real_heldout_type_agreement": round(float(np.mean([p["feedback_type"] == MAP[r["category"]]
+                                                                for p, r in zip(p_real, real_test)])), 3),
+            "real_heldout_sentiment_agreement": round(float(np.mean([p["sentiment"] == want[r["label"]]
+                                                                     for p, r in zip(p_real, real_test)])), 3),
+            "our_test_type_accuracy": round(float(np.mean([p["feedback_type"] == y for p, y in
+                                                           zip(p_ours, ours_test["feedback_type"])])), 3)}
+    out["real_train_size"], out["real_heldout_size"] = len(real_train), len(real_test)
+    # what a constant guess scores on the real held-out half (most real feedback is negative)
+    types, sents = Counter(MAP[r["category"]] for r in real_test), Counter(want[r["label"]] for r in real_test)
+    out["majority_baseline"] = {"type": types.most_common(1)[0][0],
+                                "type_agreement": round(types.most_common(1)[0][1] / len(real_test), 3),
+                                "sentiment": sents.most_common(1)[0][0],
+                                "sentiment_agreement": round(sents.most_common(1)[0][1] / len(real_test), 3)}
+    return out
+
+
 if __name__ == "__main__":
     DIR.mkdir(parents=True, exist_ok=True)
     cached = DIR / "feedback_messages.csv"
@@ -102,5 +137,6 @@ if __name__ == "__main__":
     else:
         sample = extract(download())
     result = evaluate(sample)
+    result["mixed_training"] = mixed_training(sample)
     OUT.write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps(result, indent=2))

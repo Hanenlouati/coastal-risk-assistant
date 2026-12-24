@@ -432,11 +432,28 @@ PYTHONPATH=src uv run python scripts/eval_natural_feedback.py                # r
 rephrase, "you were wrong" with or without a correction, asks for what was missing, positive), taken from
 LMSYS-Chat-1M. The script maps its categories onto ours and scores the served model on a balanced sample of
 short English messages. LMSYS-Chat-1M is gated and may not be re-shared: the messages stay local
-(git-ignored), only aggregate scores go to `results/natural_feedback_eval.json`. Not run yet: it needs the
-dataset's terms accepted on Hugging Face.
+(git-ignored), only aggregate scores go to `results/natural_feedback_eval.json`. It needs the dataset's terms
+accepted on Hugging Face (~1.4 GB download).
 
-Limits and next steps: a small, hand-made dataset written by one person, so real users will phrase things in
-ways it has not seen (it calls "that's not what I asked" `irrelevant_or_no_answer` rather than `rephrase`).
+| on 1,250 held-out real messages | type agreement | sentiment agreement | our own test set (type acc) |
+|---|---|---|---|
+| constant guess (`wrong_or_ungrounded` / `negative`) | 0.39 | 0.79 | – |
+| served model (trained on our 162 hand-written messages) | 0.30 | 0.53 | 0.67 |
+| same model trained on ours + the other 1,250 real messages | **0.56** | **0.89** | 0.54 |
+
+The honest result: **the hand-written data does not transfer to real users**; the served model does worse
+than a constant guess on real messages. Three reasons, from reading samples: real users write differently
+("those are 14, i asked for 20", "hello in chinese" as a rephrase); a rephrase is only visible next to the
+earlier question, which the model does not see; and the real labels are extracted automatically and noisy
+("You can be more concise from this point forward" is labelled positive). Adding real messages to training
+beats the constant guess on both labels, but costs accuracy on our domain (the real data has no
+`new_question`, no `irrelevant_or_no_answer` and no neutral sentiment). So the served model is unchanged; the
+next steps are (1) give the classifier the previous question too (e.g. its similarity to the new message, the
+strongest signal for `rephrase`), (2) label real follow-ups from this app's own logs, and (3) train on both
+sources with all six types represented.
+
+Limits and next steps: a small, hand-made dataset written by one person; the real-user test above shows it
+does not transfer (it also calls "that's not what I asked" `irrelevant_or_no_answer` rather than `rephrase`).
 Next: collect real follow-up messages from `requests.jsonl`, label them (an LLM could pre-label for a human to
 check), check the predictions against the 👍/👎 on the same answers, and use the scores to find the answers
 users push back on.
