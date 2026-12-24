@@ -460,7 +460,11 @@ What it shows: **the hand-written data alone does not transfer** to real users (
 (a rephrase only looks like one next to the question it restates). Real training data is the biggest gain on
 real users; it costs a little on our own domain, because the real data has no `new_question`, no
 `irrelevant_or_no_answer` and no neutral sentiment. The last three candidates are within 0.01 of each other, so
-the choice between them is close; the served one is best on real users. Next: label real follow-ups from this
+the choice between them is close; the served one is best on real users. Licence: the LMSYS-Chat-1M agreement allows using the
+data to develop machine-learning models but not passing the data on, so the repo holds the trained weights and
+aggregate scores, never the messages; if that agreement ended, `python -m coastal.feedback_classifier train`
+rebuilds the served file from our own data only. Data: Zheng et al. 2023, "LMSYS-Chat-1M" (arXiv:2309.11998);
+Don-Yehiya et al. 2024, "Learning from Naturally Occurring Feedback" (arXiv:2407.10944). Next: label real follow-ups from this
 app's own logs so all six types and neutral sentiment come from real users too.
 
 Limits and next steps: a small, hand-made dataset written by one person; the real-user test above shows it
