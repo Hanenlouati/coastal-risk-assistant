@@ -10,7 +10,8 @@ message into 384 numbers, and two logistic regressions (one per label) turn thos
 in a few milliseconds on CPU, costs nothing and needs no API key.
 
 Model comparison (python -m coastal.feedback_classifier eval), all trained on data/feedback/train.csv and
-scored once on data/feedback/test.csv (never used for tuning: C is picked by cross-validation on train):
+scored once on data/feedback/test.csv (never used for tuning: regularisation strength C and class weights are
+picked by repeated cross-validation on train; the results also hold an L2 vs L1 vs elastic-net study):
     tfidf        TF-IDF of words and word pairs -> logistic regression   (classic text baseline)
     avg_words    average of the word embeddings -> softmax regression    (bag of word vectors: ignores word order)
     sentence     embedding of the whole message -> logistic regression   (sees word order; the served model)
@@ -143,13 +144,51 @@ def classify(text: str) -> dict:
 
 # ---------- training and evaluation (scikit-learn) ----------
 
+def cv_splits():
+    """5-fold cross-validation repeated 3 times (15 scores): steadier than one 5-fold run on 162 messages."""
+    from sklearn.model_selection import RepeatedStratifiedKFold
+    return RepeatedStratifiedKFold(n_splits=5, n_repeats=3, random_state=0)
+
+
 def fit_logreg(X, y: list[str]):
-    """Logistic regression with C picked by 5-fold cross-validation on the training data only (macro-F1)."""
+    """L2-regularised logistic regression. The regularisation strength (C: smaller = stronger) and class weights are
+    picked by cross-validated macro-F1 on the training data only; the test set plays no part. Returns the model
+    refit on all of train, with its cross-validation score as .cv_f1 = (mean, std)."""
     from sklearn.linear_model import LogisticRegression
-    from sklearn.model_selection import GridSearchCV, StratifiedKFold
-    search = GridSearchCV(LogisticRegression(max_iter=5000), {"C": [0.1, 0.3, 1, 3, 10, 30, 100]},
-                          cv=StratifiedKFold(5, shuffle=True, random_state=0), scoring="f1_macro")
-    return search.fit(X, y).best_estimator_
+    from sklearn.model_selection import GridSearchCV
+    search = GridSearchCV(LogisticRegression(max_iter=5000),
+                          {"C": [0.1, 0.3, 1, 3, 10, 30, 100], "class_weight": [None, "balanced"]},
+                          cv=cv_splits(), scoring="f1_macro").fit(X, y)
+    clf, i = search.best_estimator_, search.best_index_
+    clf.cv_f1 = (round(float(search.cv_results_["mean_test_score"][i]), 3),
+                 round(float(search.cv_results_["std_test_score"][i]), 3))
+    return clf
+
+
+def regularisation_study(X, y: list[str]) -> list[dict]:
+    """Cross-validated macro-F1 (train only) of L2, L1 and elastic-net penalties at several strengths."""
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.model_selection import cross_val_score
+    rows = []
+    for penalty, extra in (("l2", {}), ("l1", {"solver": "saga"}), ("elasticnet", {"solver": "saga", "l1_ratio": 0.5})):
+        for C in (1, 10, 100):
+            f1 = cross_val_score(LogisticRegression(C=C, penalty=penalty, max_iter=5000, **extra), X, y,
+                                 cv=cv_splits(), scoring="f1_macro")
+            rows.append({"penalty": penalty, "C": C, "cv_macro_f1": round(f1.mean(), 3), "std": round(f1.std(), 3)})
+    return rows
+
+
+def bootstrap_ci(y_true: list[str], y_pred: list[str], labels: list[str], n: int = 2000) -> dict:
+    """95% interval of test accuracy and macro-F1, resampling the test messages with replacement."""
+    from sklearn.metrics import f1_score
+    yt, yp, rng = np.array(y_true), np.array(y_pred), np.random.default_rng(0)
+    acc, f1 = [], []
+    for _ in range(n):
+        i = rng.integers(0, len(yt), len(yt))
+        acc.append((yt[i] == yp[i]).mean())
+        f1.append(f1_score(yt[i], yp[i], labels=labels, average="macro", zero_division=0))
+    q = lambda v: [round(float(x), 3) for x in np.percentile(v, [2.5, 97.5])]
+    return {"accuracy_95ci": q(acc), "macro_f1_95ci": q(f1)}
 
 
 def train(train_split: dict | None = None, features=sentence_features) -> FeedbackClassifier:
@@ -190,17 +229,22 @@ def evaluate() -> dict:
         entry = {}
         for head in HEADS:
             clf = fit_logreg(Xtr, tr[head])
-            entry[head] = {"C": float(clf.C), **scores(te[head], list(clf.predict(Xte)), labels[head])}
+            pred = list(clf.predict(Xte))
+            entry[head] = {"C": float(clf.C), "class_weight": clf.class_weight, "cv_macro_f1": clf.cv_f1[0],
+                           "cv_std": clf.cv_f1[1], **scores(te[head], pred, labels[head]),
+                           **bootstrap_ci(te[head], pred, labels[head])}
         if model_name != "tfidf":   # the lab's point: averaging word vectors loses "not"
             Xp = (avg_word_features if model_name == "avg_words" else sentence_features)(WORD_ORDER_PROBES)
             pred = train(tr, features=lambda _, X=Xtr: X).predict_features(Xp)
             entry["word_order_probes"] = {t: f"{p['feedback_type']} / {p['sentiment']}"
                                           for t, p in zip(WORD_ORDER_PROBES, pred)}
         results["models"][model_name] = entry
-        print(f"{model_name:10s} type acc {entry['feedback_type']['accuracy']:.3f} "
+        print(f"{model_name:10s} type cv F1 {entry['feedback_type']['cv_macro_f1']:.3f} "
+              f"test acc {entry['feedback_type']['accuracy']:.3f} "
               f"F1 {entry['feedback_type']['macro_f1']:.3f} | sentiment acc {entry['sentiment']['accuracy']:.3f} "
               f"F1 {entry['sentiment']['macro_f1']:.3f}")
 
+    results["regularisation_study"] = regularisation_study(feats["sentence"][0], tr["feedback_type"])
     model = train(tr)                                    # the served model: sentence embedding + logreg
     model.save()
     errors = [{"text": t, "true": y, "predicted": p["feedback_type"]}

@@ -5,9 +5,12 @@
   "models": {
     "tfidf": {
       "feedback_type": {
-        "C": 100.0,
+        "C": 1.0,
+        "class_weight": "balanced",
+        "cv_macro_f1": 0.521,
+        "cv_std": 0.078,
         "accuracy": 0.63,
-        "macro_f1": 0.639,
+        "macro_f1": 0.643,
         "labels": [
           "thanks_or_praise",
           "new_question",
@@ -19,10 +22,10 @@
         "confusion_matrix": [
           [
             6,
-            1,
+            2,
             0,
             0,
-            1,
+            0,
             1
           ],
           [
@@ -65,12 +68,23 @@
             0,
             6
           ]
+        ],
+        "accuracy_95ci": [
+          0.5,
+          0.759
+        ],
+        "macro_f1_95ci": [
+          0.496,
+          0.757
         ]
       },
       "sentiment": {
-        "C": 100.0,
+        "C": 0.1,
+        "class_weight": "balanced",
+        "cv_macro_f1": 0.643,
+        "cv_std": 0.075,
         "accuracy": 0.759,
-        "macro_f1": 0.725,
+        "macro_f1": 0.747,
         "labels": [
           "positive",
           "neutral",
@@ -78,28 +92,39 @@
         ],
         "confusion_matrix": [
           [
-            4,
+            6,
             2,
-            3
+            1
           ],
           [
             0,
-            18,
-            5
+            19,
+            4
           ],
           [
-            0,
-            3,
-            19
+            2,
+            4,
+            16
           ]
+        ],
+        "accuracy_95ci": [
+          0.648,
+          0.87
+        ],
+        "macro_f1_95ci": [
+          0.607,
+          0.855
         ]
       }
     },
     "avg_words": {
       "feedback_type": {
-        "C": 3.0,
-        "accuracy": 0.648,
-        "macro_f1": 0.648,
+        "C": 30.0,
+        "class_weight": null,
+        "cv_macro_f1": 0.632,
+        "cv_std": 0.077,
+        "accuracy": 0.63,
+        "macro_f1": 0.623,
         "labels": [
           "thanks_or_praise",
           "new_question",
@@ -110,8 +135,8 @@
         ],
         "confusion_matrix": [
           [
-            7,
-            1,
+            8,
+            0,
             0,
             0,
             1,
@@ -119,50 +144,61 @@
           ],
           [
             0,
-            9,
+            8,
             0,
             0,
-            0,
+            1,
             0
           ],
           [
             0,
-            4,
+            3,
             4,
             1,
-            0,
+            1,
             0
           ],
           [
             1,
             2,
-            0,
-            5,
+            1,
+            4,
             0,
             1
           ],
           [
+            0,
             1,
-            2,
             0,
-            0,
+            1,
             5,
-            1
+            2
           ],
           [
             0,
             2,
             1,
-            1,
             0,
+            1,
             5
           ]
+        ],
+        "accuracy_95ci": [
+          0.5,
+          0.759
+        ],
+        "macro_f1_95ci": [
+          0.472,
+          0.737
         ]
       },
       "sentiment": {
-        "C": 100.0,
-        "accuracy": 0.852,
-        "macro_f1": 0.845,
+        "C": 3.0,
+        "class_weight": "balanced",
+        "cv_macro_f1": 0.781,
+        "cv_std": 0.074,
+        "accuracy": 0.741,
+        "macro_f1": 0.74,
         "labels": [
           "positive",
           "neutral",
@@ -175,15 +211,23 @@
             1
           ],
           [
-            1,
-            18,
-            4
+            2,
+            16,
+            5
           ],
           [
-            0,
             1,
-            21
+            4,
+            17
           ]
+        ],
+        "accuracy_95ci": [
+          0.611,
+          0.852
+        ],
+        "macro_f1_95ci": [
+          0.597,
+          0.855
         ]
       },
       "word_order_probes": {
@@ -197,6 +241,9 @@
     "sentence": {
       "feedback_type": {
         "C": 10.0,
+        "class_weight": null,
+        "cv_macro_f1": 0.718,
+        "cv_std": 0.046,
         "accuracy": 0.667,
         "macro_f1": 0.637,
         "labels": [
@@ -256,12 +303,23 @@
             0,
             8
           ]
+        ],
+        "accuracy_95ci": [
+          0.537,
+          0.778
+        ],
+        "macro_f1_95ci": [
+          0.503,
+          0.749
         ]
       },
       "sentiment": {
-        "C": 3.0,
-        "accuracy": 0.852,
-        "macro_f1": 0.868,
+        "C": 10.0,
+        "class_weight": "balanced",
+        "cv_macro_f1": 0.798,
+        "cv_std": 0.056,
+        "accuracy": 0.889,
+        "macro_f1": 0.899,
         "labels": [
           "positive",
           "neutral",
@@ -269,31 +327,95 @@
         ],
         "confusion_matrix": [
           [
-            8,
-            1,
+            9,
+            0,
             0
           ],
           [
-            0,
-            16,
-            7
+            1,
+            18,
+            4
           ],
           [
             0,
-            0,
-            22
+            1,
+            21
           ]
+        ],
+        "accuracy_95ci": [
+          0.796,
+          0.963
+        ],
+        "macro_f1_95ci": [
+          0.804,
+          0.97
         ]
       },
       "word_order_probes": {
         "Not helpful, thanks.": "irrelevant_or_no_answer / negative",
         "Helpful, thanks.": "thanks_or_praise / positive",
         "No complaints, this is right.": "thanks_or_praise / positive",
-        "That is not wrong, great answer.": "thanks_or_praise / negative",
+        "That is not wrong, great answer.": "thanks_or_praise / positive",
         "You did not answer, the question was clear.": "irrelevant_or_no_answer / negative"
       }
     }
   },
+  "regularisation_study": [
+    {
+      "penalty": "l2",
+      "C": 1,
+      "cv_macro_f1": 0.684,
+      "std": 0.045
+    },
+    {
+      "penalty": "l2",
+      "C": 10,
+      "cv_macro_f1": 0.718,
+      "std": 0.046
+    },
+    {
+      "penalty": "l2",
+      "C": 100,
+      "cv_macro_f1": 0.697,
+      "std": 0.055
+    },
+    {
+      "penalty": "l1",
+      "C": 1,
+      "cv_macro_f1": 0.302,
+      "std": 0.046
+    },
+    {
+      "penalty": "l1",
+      "C": 10,
+      "cv_macro_f1": 0.647,
+      "std": 0.055
+    },
+    {
+      "penalty": "l1",
+      "C": 100,
+      "cv_macro_f1": 0.675,
+      "std": 0.08
+    },
+    {
+      "penalty": "elasticnet",
+      "C": 1,
+      "cv_macro_f1": 0.537,
+      "std": 0.109
+    },
+    {
+      "penalty": "elasticnet",
+      "C": 10,
+      "cv_macro_f1": 0.691,
+      "std": 0.053
+    },
+    {
+      "penalty": "elasticnet",
+      "C": 100,
+      "cv_macro_f1": 0.694,
+      "std": 0.064
+    }
+  ],
   "sentence_errors": [
     {
       "text": "You only gave the global picture, zoom in on Salento.",

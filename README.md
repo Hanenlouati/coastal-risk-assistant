@@ -355,25 +355,35 @@ positive `new_question`; "I mean SSP2-4.5" is a neutral `rephrase`.
 
 **Data**: 216 hand-written messages in this project's domain (Lecce, IPCC AR6, the flood model, papers), 36
 per type, with some hard cases ("Thanks, but the depth you gave is wrong"). Split once, stratified: 162 train
-(`data/feedback/train.csv`), 54 test (`test.csv`). The test set is used once per model; the regularisation C
-is picked by 5-fold cross-validation on train.
+(`data/feedback/train.csv`), 54 test (`test.csv`). The test set is used once per model; the regularisation
+strength C and class weights are picked by cross-validation on train.
 
 **Models**, from simplest to the served one (idea from the Emojifier lab of the Sequence Models course:
 average word vectors first, then a model that sees word order; written new for this project):
 
-| model (logistic regression on…) | type accuracy | type macro-F1 | sentiment accuracy | sentiment macro-F1 |
+| model (L2 logistic regression on…) | type: CV macro-F1 (train) | type: test accuracy | sentiment: CV macro-F1 | sentiment: test accuracy |
 |---|---|---|---|---|
-| TF-IDF of words and word pairs | 0.630 | 0.639 | 0.759 | 0.725 |
-| average of the word embeddings (bge-small) | 0.648 | 0.648 | 0.852 | 0.845 |
-| **embedding of the whole message (bge-small), served** | **0.667** | 0.637 | **0.852** | **0.868** |
+| TF-IDF of words and word pairs | 0.52 ± 0.08 | 0.63 [0.50–0.76] | 0.64 ± 0.08 | 0.76 [0.65–0.87] |
+| average of the word embeddings (bge-small) | 0.63 ± 0.08 | 0.63 [0.50–0.76] | 0.78 ± 0.07 | 0.74 [0.61–0.85] |
+| **embedding of the whole message (bge-small), served** | **0.72 ± 0.05** | **0.67** [0.54–0.78] | **0.80 ± 0.06** | **0.89** [0.80–0.96] |
 
-With 54 test messages one message is 1.9 points, so the three are close on feedback type; the embeddings
-clearly beat TF-IDF on sentiment (they know "made up" and "invented" are alike without seeing both). Word order
-is where the sentence model wins: averaging word vectors reads "Not helpful, thanks." as praise and "No
-complaints, this is right." as a complaint; the sentence model gets both right (`word_order_probes` in
-`results/feedback_classifier.json`, with the confusion matrices and every test error). Most errors are
-between the negative types (a `rephrase` read as `new_question`, `not_specific` vs `irrelevant`): sentiment is
-the more reliable signal today.
+CV = 5-fold cross-validation repeated 3 times on train (mean ± std); brackets = 95% bootstrap interval on the 54
+test messages. Chance on 6 balanced types is 0.17. The test set alone is too small to separate the models (one
+message = 1.9 points, intervals overlap); cross-validation on train ranks them clearly, and the sentence model is
+best on both labels. Word order is where it wins, as in the lab: averaging word vectors reads "Not helpful,
+thanks." as praise and "No complaints, this is right." as a complaint; the sentence model gets both right
+(`word_order_probes` in `results/feedback_classifier.json`, with the confusion matrices and every test error).
+Most errors are between the negative types (a `rephrase` read as `new_question`, `not_specific` vs
+`irrelevant`): sentiment is the more reliable signal today.
+
+**Regularisation** (`regularisation_study` in the results, CV on train, sentence model, feedback type): L2 is
+best (macro-F1 0.68 / 0.72 / 0.70 at C = 1 / 10 / 100; smaller C = stronger penalty). L1 (0.30 / 0.65 / 0.68)
+and elastic-net (0.54 / 0.69 / 0.69) are worse: they zero out embedding dimensions, but in a dense embedding the
+signal is spread over all 384 numbers, so there is nothing sparse to find. Class weights (`balanced`) make no
+difference on balanced types and help a little on sentiment (fewer positive messages); the grid search picks them
+per label. Also tried, not kept (no gain in CV: 0.70 and 0.72 vs 0.72): a linear SVM, and the sentence
+embedding concatenated with TF-IDF. The spread across folds (±0.05) is larger than any of these gains: more
+and real data is the next lever, not a different model.
 
 Serving needs only numpy: the weights are saved in `models/feedback_classifier.npz` (16 KB) and prediction is
 `softmax(x @ W + b)` on the message embedding from the embedder the API already loads. Training needs scikit-learn
