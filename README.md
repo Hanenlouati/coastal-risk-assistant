@@ -341,6 +341,18 @@ feedback on the previous answer. It is recorded on that answer's Langfuse trace 
 (`implicit_feedback_type`, categorical; `implicit_sentiment`, 1 / 0 / -1), in `feedback.jsonl`
 (`"source": "implicit"`) and returned as `implicit_feedback`, which the chat page shows above the new answer.
 
+**At a glance** (same method throughout: bge-small sentence embedding → L2 logistic regression):
+
+| evaluated on | accuracy | constant guess | note |
+|---|---|---|---|
+| SST-2 public sentiment benchmark (872 sentences) | **0.87** | 0.51 | the method works on clean data |
+| real chatbot users, sentiment (625 messages) | **0.89** | 0.78 | served model |
+| real chatbot users, 6 feedback types (625 messages) | **0.61** | 0.38 | served model; was 0.30 when trained on hand-written data only |
+
+The gap between the benchmark and the feedback types is the point of this section: hand-written training data
+did not transfer to real users, and the fixes that worked were real training data and conversation context
+(rephrase detection on real messages: 2% → 42%), not a bigger model (an LSTM did worse).
+
 | feedback_type | meaning |
 |---|---|
 | `thanks_or_praise` | satisfied: thanks, "that's what I needed" |
@@ -427,7 +439,16 @@ PYTHONPATH=src uv run python -m coastal.feedback_classifier "that's not what I a
 PYTHONPATH=src uv run python -m coastal.feedback_classifier eval             # compare models on our data
 PYTHONPATH=src uv run --group lstm python -m coastal.feedback_lstm           # LSTM + high-variance study (~5 min)
 PYTHONPATH=src uv run python scripts/eval_natural_feedback.py                # real users; picks + saves the served model
+PYTHONPATH=src uv run python scripts/benchmark_sst2.py                       # public benchmark (~3 MB, ~7 min CPU)
 ```
+
+**Public benchmark** (`scripts/benchmark_sst2.py`, `results/sst2_benchmark.json`): the same pipeline on SST-2
+(67k training phrases, scored on the 872-sentence validation split, whose labels are public; the test labels are
+not). bge-small + logistic regression: **0.872** accuracy (train 0.90: little overfitting with this much data);
+TF-IDF + logistic regression: 0.828 (train 0.98). Typical published numbers for frozen sentence embeddings +
+a linear model on SST-2 are in this range; fine-tuned transformers reach ~0.91-0.95. TF-IDF's cross-validation
+score on train (0.92) is inflated: SST-2's training set holds many phrases cut from the same sentences, so the
+folds overlap, while the validation set has whole sentences only.
 
 **Real user messages** (`scripts/eval_natural_feedback.py`): the "Naturally Occurring Feedback" dataset
 (Don-Yehiya et al. 2024) labels 170k real chatbot turns where a user reacted to the previous answer (repeat or
