@@ -15,6 +15,9 @@ class AskRequest(BaseModel):
         None, pattern=r"^[0-9a-f]{32}$",
         description=("request_id of the answer this message follows, in the same chat. With FEEDBACK_CLASSIFIER=1 "
                      "the message is read as implicit feedback on that answer (coastal/feedback_classifier.py)"))
+    previous_question: str | None = Field(
+        None, max_length=1000,
+        description="the question of that previous answer: helps tell a rephrase from a new question")
 
 
 class Step(BaseModel):

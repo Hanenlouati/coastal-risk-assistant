@@ -15,7 +15,7 @@ Their categories mapped to ours (no equivalent of our new_question or irrelevant
     UR5 positive feedback           -> thanks_or_praise
     label +1 / -1                   -> sentiment positive / negative
 
-    PYTHONPATH=src uv run python scripts/eval_natural_feedback.py
+    PYTHONPATH=src uv run python scripts/eval_natural_feedback.py   # also picks and saves the served model
 Free (no API call). Their labels were extracted automatically, so they are noisy: read the scores as agreement
 with another labelling, not as ground truth.
 """
@@ -61,20 +61,22 @@ def extract(parquets: list[Path]) -> list[dict]:
             i = int(lab["feedback_turn"]) * 2      # the user turn right after the answer it reacts to
             turns = conv["conversation"]
             if i < len(turns) and turns[i]["role"] == "user" and 0 < len(turns[i]["content"]) <= MAX_CHARS:
-                rows.append({"text": turns[i]["content"].strip(), "category": lab["category"], "label": lab["label"]})
+                prev = turns[i - 2]["content"].strip()[:1000] if i >= 2 and turns[i - 2]["role"] == "user" else ""
+                rows.append({"text": turns[i]["content"].strip(), "previous_question": prev,
+                             "category": lab["category"], "label": lab["label"]})
     rng, sample = random.Random(0), []
     for cat in sorted(MAP):
         group = [r for r in rows if r["category"] == cat]
         sample += rng.sample(group, min(PER_CATEGORY, len(group)))
     with (DIR / "feedback_messages.csv").open("w", newline="") as f:
-        w = csv.DictWriter(f, ["text", "category", "label"])
+        w = csv.DictWriter(f, ["text", "previous_question", "category", "label"])
         w.writeheader()
         w.writerows(sample)
     return sample
 
 
 def evaluate(sample: list[dict]) -> dict:
-    preds = fc.get_model().predict([r["text"] for r in sample])
+    preds = fc.get_model().predict([r["text"] for r in sample], [r["previous_question"] for r in sample])
     per_cat = {}
     for cat in sorted(MAP):
         idx = [i for i, r in enumerate(sample) if r["category"] == cat]
@@ -93,38 +95,80 @@ def evaluate(sample: list[dict]) -> dict:
             "per_category": per_cat}
 
 
-def mixed_training(sample: list[dict]) -> dict:
-    """Does real data help? Train on our 162 messages + half of the real sample, score on the other half (and on
-    our own test set). Comparison only: the served model is not changed."""
-    import numpy as np
-    rng = random.Random(0)
-    real = sample[:]
-    rng.shuffle(real)
-    half = len(real) // 2
-    real_train, real_test = real[:half], real[half:]
-    ours, ours_test = fc.load_split("train"), fc.load_split("test")
+def as_split(rows: list[dict]) -> dict[str, list[str]]:
+    """Real rows in the column layout of fc.load_split, with our labels."""
     want = {"1": "positive", "-1": "negative"}
-    data = {"text": ours["text"] + [r["text"] for r in real_train],
-            "feedback_type": ours["feedback_type"] + [MAP[r["category"]] for r in real_train],
-            "sentiment": ours["sentiment"] + [want[r["label"]] for r in real_train]}
-    out = {}
-    for name, model in (("ours_only", fc.get_model()), ("ours_plus_real_half", fc.train(data))):
-        p_real = model.predict([r["text"] for r in real_test])
-        p_ours = model.predict(ours_test["text"])
-        out[name] = {
-            "real_heldout_type_agreement": round(float(np.mean([p["feedback_type"] == MAP[r["category"]]
-                                                                for p, r in zip(p_real, real_test)])), 3),
-            "real_heldout_sentiment_agreement": round(float(np.mean([p["sentiment"] == want[r["label"]]
-                                                                     for p, r in zip(p_real, real_test)])), 3),
-            "our_test_type_accuracy": round(float(np.mean([p["feedback_type"] == y for p, y in
-                                                           zip(p_ours, ours_test["feedback_type"])])), 3)}
-    out["real_train_size"], out["real_heldout_size"] = len(real_train), len(real_test)
-    # what a constant guess scores on the real held-out half (most real feedback is negative)
-    types, sents = Counter(MAP[r["category"]] for r in real_test), Counter(want[r["label"]] for r in real_test)
-    out["majority_baseline"] = {"type": types.most_common(1)[0][0],
-                                "type_agreement": round(types.most_common(1)[0][1] / len(real_test), 3),
-                                "sentiment": sents.most_common(1)[0][0],
-                                "sentiment_agreement": round(sents.most_common(1)[0][1] / len(real_test), 3)}
+    return {"text": [r["text"] for r in rows], "previous_question": [r["previous_question"] for r in rows],
+            "feedback_type": [MAP[r["category"]] for r in rows], "sentiment": [want[r["label"]] for r in rows]}
+
+
+def join(*splits: dict) -> dict:
+    return {k: [v for s in splits for v in s[k]] for k in splits[0]}
+
+
+def scores(model, split: dict) -> dict:
+    """Type macro-F1 over the types present, type and sentiment agreement, rephrase recall."""
+    from sklearn.metrics import f1_score
+    pred = model.predict(split["text"], split["previous_question"])
+    types, sents = [p["feedback_type"] for p in pred], [p["sentiment"] for p in pred]
+    present = sorted(set(split["feedback_type"]))
+    reph = [t == "rephrase" for t, y in zip(types, split["feedback_type"]) if y == "rephrase"]
+    return {"type_macro_f1": round(f1_score(split["feedback_type"], types, labels=present, average="macro"), 3),
+            "type_accuracy": round(sum(a == b for a, b in zip(types, split["feedback_type"])) / len(types), 3),
+            "sentiment_accuracy": round(sum(a == b for a, b in zip(sents, split["sentiment"])) / len(sents), 3),
+            "rephrase_recall": round(sum(reph) / len(reph), 3) if reph else None}
+
+
+CANDIDATES = {   # name: (uses the real training messages, uses the previous question)
+    "ours": (False, False), "ours + context": (False, True),
+    "ours + real": (True, False), "ours + real + context": (True, True)}
+
+
+def select_and_save(sample: list[dict]) -> dict:
+    """Pick the served model fairly and save it.
+
+    Real messages: 50% train, 25% validation, 25% test (seed 0). Each candidate gets a selection score = mean of
+    (a) its type macro-F1 in 5-fold cross-validation on OUR training messages (real training messages added to
+    every training fold when the candidate uses them) and (b) its type macro-F1 on the real VALIDATION set. The
+    winner is refit on everything except the two test sets, saved as the served model, and scored once on our
+    test set and the real test set. Selection uses a fixed C (=10, balanced) for speed; the refit picks C by CV.
+    """
+    import numpy as np
+    from sklearn.model_selection import StratifiedKFold
+    real = sample[:]
+    random.Random(0).shuffle(real)
+    n = len(real)
+    r_train, r_val, r_test = (as_split(real[:n // 2]), as_split(real[n // 2:3 * n // 4]),
+                              as_split(real[3 * n // 4:]))
+    ours, ours_test = fc.load_split("train"), fc.load_split("test")
+    pick = lambda s, idx: {k: [v[i] for i in idx] for k, v in s.items()}
+    out = {"real_sizes": {"train": len(r_train["text"]), "validation": len(r_val["text"]), "test": len(r_test["text"])},
+           "candidates": {}}
+    for name, (use_real, ctx) in CANDIDATES.items():
+        folds = []
+        for tr_idx, va_idx in StratifiedKFold(5, shuffle=True, random_state=0).split(ours["text"], ours["feedback_type"]):
+            fold_train = pick(ours, tr_idx)
+            m = fc.train(join(fold_train, r_train) if use_real else fold_train, context=ctx, grid=False)
+            folds.append(scores(m, pick(ours, va_idx))["type_macro_f1"])
+        m = fc.train(join(ours, r_train) if use_real else ours, context=ctx, grid=False)
+        val = scores(m, r_val)
+        out["candidates"][name] = {"our_cv_type_macro_f1": round(float(np.mean(folds)), 3),
+                                   "real_val_type_macro_f1": val["type_macro_f1"],
+                                   "real_val_sentiment_accuracy": val["sentiment_accuracy"],
+                                   "real_val_rephrase_recall": val["rephrase_recall"]}
+        out["candidates"][name]["selection_score"] = round((np.mean(folds) + val["type_macro_f1"]) / 2, 3)
+        print(name, out["candidates"][name])
+    best = max(out["candidates"], key=lambda k: out["candidates"][k]["selection_score"])
+    use_real, ctx = CANDIDATES[best]
+    model = fc.train(join(ours, r_train, r_val) if use_real else ours, context=ctx)
+    model.save()
+    out["served"] = {"model": best, "our_test": scores(model, ours_test), "real_test": scores(model, r_test)}
+    types, sents = Counter(r_test["feedback_type"]), Counter(r_test["sentiment"])
+    out["real_test_constant_guess"] = {
+        "type": types.most_common(1)[0][0], "type_accuracy": round(types.most_common(1)[0][1] / len(r_test["text"]), 3),
+        "sentiment": sents.most_common(1)[0][0],
+        "sentiment_accuracy": round(sents.most_common(1)[0][1] / len(r_test["text"]), 3)}
+    print("served:", best, out["served"])
     return out
 
 
@@ -137,6 +181,6 @@ if __name__ == "__main__":
     else:
         sample = extract(download())
     result = evaluate(sample)
-    result["mixed_training"] = mixed_training(sample)
+    result["model_selection"] = select_and_save(sample)   # saves the chosen model to models/
     OUT.write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps(result, indent=2))

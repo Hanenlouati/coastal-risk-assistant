@@ -1,94 +1,132 @@
 {
   "source": "shachardon/naturally_occurring_feedback + lmsys/lmsys-chat-1m (English, <= 300 chars)",
   "n": 2500,
-  "type_agreement": 0.289,
-  "sentiment_agreement": 0.536,
-  "negative_recall": 0.501,
+  "type_agreement": 0.33,
+  "sentiment_agreement": 0.56,
+  "negative_recall": 0.574,
   "per_category": {
     "UR1": {
       "expected": "rephrase",
       "n": 500,
-      "type_agreement": 0.024,
+      "type_agreement": 0.278,
       "predicted": {
-        "not_specific": 224,
-        "new_question": 150,
-        "irrelevant_or_no_answer": 62,
-        "wrong_or_ungrounded": 29,
-        "thanks_or_praise": 23,
-        "rephrase": 12
+        "not_specific": 159,
+        "rephrase": 139,
+        "new_question": 130,
+        "irrelevant_or_no_answer": 37,
+        "thanks_or_praise": 19,
+        "wrong_or_ungrounded": 16
       }
     },
     "UR2": {
       "expected": "wrong_or_ungrounded",
       "n": 500,
-      "type_agreement": 0.256,
+      "type_agreement": 0.228,
       "predicted": {
-        "not_specific": 129,
-        "wrong_or_ungrounded": 128,
-        "irrelevant_or_no_answer": 125,
-        "new_question": 62,
-        "thanks_or_praise": 34,
-        "rephrase": 22
+        "rephrase": 117,
+        "wrong_or_ungrounded": 114,
+        "not_specific": 95,
+        "irrelevant_or_no_answer": 90,
+        "new_question": 50,
+        "thanks_or_praise": 34
       }
     },
     "UR3": {
       "expected": "wrong_or_ungrounded",
       "n": 500,
-      "type_agreement": 0.142,
+      "type_agreement": 0.144,
       "predicted": {
-        "irrelevant_or_no_answer": 220,
-        "not_specific": 106,
-        "wrong_or_ungrounded": 71,
-        "thanks_or_praise": 46,
-        "new_question": 42,
-        "rephrase": 15
+        "irrelevant_or_no_answer": 170,
+        "not_specific": 95,
+        "rephrase": 74,
+        "wrong_or_ungrounded": 72,
+        "thanks_or_praise": 55,
+        "new_question": 34
       }
     },
     "UR4": {
       "expected": "not_specific",
       "n": 500,
-      "type_agreement": 0.408,
+      "type_agreement": 0.366,
       "predicted": {
-        "not_specific": 204,
-        "new_question": 178,
-        "irrelevant_or_no_answer": 52,
-        "wrong_or_ungrounded": 30,
-        "thanks_or_praise": 24,
-        "rephrase": 12
+        "not_specific": 183,
+        "new_question": 174,
+        "rephrase": 60,
+        "irrelevant_or_no_answer": 36,
+        "wrong_or_ungrounded": 25,
+        "thanks_or_praise": 22
       }
     },
     "UR5": {
       "expected": "thanks_or_praise",
       "n": 500,
-      "type_agreement": 0.614,
+      "type_agreement": 0.636,
       "predicted": {
-        "thanks_or_praise": 307,
-        "irrelevant_or_no_answer": 83,
-        "not_specific": 61,
-        "new_question": 34,
-        "wrong_or_ungrounded": 8,
-        "rephrase": 7
+        "thanks_or_praise": 318,
+        "irrelevant_or_no_answer": 50,
+        "not_specific": 46,
+        "rephrase": 44,
+        "new_question": 33,
+        "wrong_or_ungrounded": 9
       }
     }
   },
-  "mixed_training": {
-    "ours_only": {
-      "real_heldout_type_agreement": 0.298,
-      "real_heldout_sentiment_agreement": 0.53,
-      "our_test_type_accuracy": 0.667
+  "model_selection": {
+    "real_sizes": {
+      "train": 1250,
+      "validation": 625,
+      "test": 625
     },
-    "ours_plus_real_half": {
-      "real_heldout_type_agreement": 0.56,
-      "real_heldout_sentiment_agreement": 0.886,
-      "our_test_type_accuracy": 0.537
+    "candidates": {
+      "ours": {
+        "our_cv_type_macro_f1": 0.743,
+        "real_val_type_macro_f1": 0.33,
+        "real_val_sentiment_accuracy": 0.538,
+        "real_val_rephrase_recall": 0.015,
+        "selection_score": 0.537
+      },
+      "ours + context": {
+        "our_cv_type_macro_f1": 0.736,
+        "real_val_type_macro_f1": 0.417,
+        "real_val_sentiment_accuracy": 0.517,
+        "real_val_rephrase_recall": 0.326,
+        "selection_score": 0.577
+      },
+      "ours + real": {
+        "our_cv_type_macro_f1": 0.586,
+        "real_val_type_macro_f1": 0.581,
+        "real_val_sentiment_accuracy": 0.874,
+        "real_val_rephrase_recall": 0.371,
+        "selection_score": 0.583
+      },
+      "ours + real + context": {
+        "our_cv_type_macro_f1": 0.58,
+        "real_val_type_macro_f1": 0.588,
+        "real_val_sentiment_accuracy": 0.874,
+        "real_val_rephrase_recall": 0.417,
+        "selection_score": 0.584
+      }
     },
-    "real_train_size": 1250,
-    "real_heldout_size": 1250,
-    "majority_baseline": {
+    "served": {
+      "model": "ours + real + context",
+      "our_test": {
+        "type_macro_f1": 0.607,
+        "type_accuracy": 0.63,
+        "sentiment_accuracy": 0.759,
+        "rephrase_recall": 0.333
+      },
+      "real_test": {
+        "type_macro_f1": 0.606,
+        "type_accuracy": 0.611,
+        "sentiment_accuracy": 0.886,
+        "rephrase_recall": 0.477
+      }
+    },
+    "real_test_constant_guess": {
       "type": "wrong_or_ungrounded",
-      "type_agreement": 0.39,
+      "type_accuracy": 0.379,
       "sentiment": "negative",
-      "sentiment_agreement": 0.787
+      "sentiment_accuracy": 0.778
     }
   }
 }

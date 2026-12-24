@@ -176,7 +176,7 @@ def implicit_feedback(req: AskRequest) -> ImplicitFeedback | None:
     if not (FEEDBACK_CLASSIFIER and req.previous_request_id):
         return None
     try:
-        pred = feedback_classifier.classify(req.question)
+        pred = feedback_classifier.classify(req.question, req.previous_question)
     except Exception as e:  # noqa: BLE001 - feedback is a bonus: never fail the question because of it
         log.warning("feedback classifier failed: %s", e)
         return None

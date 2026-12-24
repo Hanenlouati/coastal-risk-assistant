@@ -365,7 +365,8 @@ average word vectors first, then a sequence model that reads word order; written
 |---|---|---|---|---|---|---|
 | L2 logistic regression on TF-IDF of words and word pairs | 1.00 | 0.52 ± 0.08 | 0.63 [0.50–0.76] | 0.98 | 0.64 ± 0.08 | 0.76 [0.65–0.87] |
 | L2 logistic regression on the average of the word embeddings | 0.96 | 0.63 ± 0.08 | 0.63 [0.50–0.76] | 0.86 | 0.78 ± 0.07 | 0.74 [0.61–0.85] |
-| **L2 logistic regression on the whole-message embedding (served)** | 1.00 | **0.72 ± 0.05** | 0.67 [0.54–0.78] | 0.98 | **0.80 ± 0.06** | **0.89** [0.80–0.96] |
+| **L2 logistic regression on the whole-message embedding** | 1.00 | **0.72 ± 0.05** | 0.67 [0.54–0.78] | 0.98 | **0.80 ± 0.06** | **0.89** [0.80–0.96] |
+| same + 2 context numbers (similarity to the previous question) | 0.95 | 0.73 ± 0.05 | 0.67 | 1.00 | 0.79 ± 0.04 | 0.87 |
 | LSTM on frozen word embeddings, best of the study below (comparison only) | 1.00 | 0.62 | 0.72 | 1.00 | 0.78 | 0.82 |
 
 CV = 5-fold cross-validation repeated 3 times on train (mean ± std); brackets = 95% bootstrap interval on the 54
@@ -416,15 +417,16 @@ sentence encoder already knows word order, so a small linear model on top needs 
 learning it from 162 examples.
 
 Serving needs only numpy: the weights are saved in `models/feedback_classifier.npz` (16 KB) and prediction is
-`softmax(x @ W + b)` on the message embedding from the embedder the API already loads. Training needs scikit-learn
+`softmax(x @ W + b)` on the message embedding (plus the two context numbers) from the embedder the API already
+loads; the chat page sends the previous question with each follow-up. Training needs scikit-learn
 (experiments group); the LSTM needs PyTorch (`lstm` group: large, not installed by default or in CI or Docker).
 
 ```bash
 FEEDBACK_CLASSIFIER=1 PYTHONPATH=src uv run uvicorn coastal.api:app          # chat page shows what it read
 PYTHONPATH=src uv run python -m coastal.feedback_classifier "that's not what I asked"
-PYTHONPATH=src uv run python -m coastal.feedback_classifier eval             # retrain, compare, save results
+PYTHONPATH=src uv run python -m coastal.feedback_classifier eval             # compare models on our data
 PYTHONPATH=src uv run --group lstm python -m coastal.feedback_lstm           # LSTM + high-variance study (~5 min)
-PYTHONPATH=src uv run python scripts/eval_natural_feedback.py                # real users (see below)
+PYTHONPATH=src uv run python scripts/eval_natural_feedback.py                # real users; picks + saves the served model
 ```
 
 **Real user messages** (`scripts/eval_natural_feedback.py`): the "Naturally Occurring Feedback" dataset
@@ -435,22 +437,31 @@ short English messages. LMSYS-Chat-1M is gated and may not be re-shared: the mes
 (git-ignored), only aggregate scores go to `results/natural_feedback_eval.json`. It needs the dataset's terms
 accepted on Hugging Face (~1.4 GB download).
 
-| on 1,250 held-out real messages | type agreement | sentiment agreement | our own test set (type acc) |
-|---|---|---|---|
-| constant guess (`wrong_or_ungrounded` / `negative`) | 0.39 | 0.79 | – |
-| served model (trained on our 162 hand-written messages) | 0.30 | 0.53 | 0.67 |
-| same model trained on ours + the other 1,250 real messages | **0.56** | **0.89** | 0.54 |
+**Choosing the served model** (`model_selection` in the results). The real messages are split 50% train / 25%
+validation / 25% test. Four candidates, each scored by the mean of its type macro-F1 in cross-validation on our
+messages and on the real validation set (both test sets untouched):
 
-The honest result: **the hand-written data does not transfer to real users**; the served model does worse
-than a constant guess on real messages. Three reasons, from reading samples: real users write differently
-("those are 14, i asked for 20", "hello in chinese" as a rephrase); a rephrase is only visible next to the
-earlier question, which the model does not see; and the real labels are extracted automatically and noisy
-("You can be more concise from this point forward" is labelled positive). Adding real messages to training
-beats the constant guess on both labels, but costs accuracy on our domain (the real data has no
-`new_question`, no `irrelevant_or_no_answer` and no neutral sentiment). So the served model is unchanged; the
-next steps are (1) give the classifier the previous question too (e.g. its similarity to the new message, the
-strongest signal for `rephrase`), (2) label real follow-ups from this app's own logs, and (3) train on both
-sources with all six types represented.
+| candidate (logistic regression on bge-small) | our CV macro-F1 | real validation macro-F1 | real validation: rephrases caught | selection score |
+|---|---|---|---|---|
+| our 162 messages | **0.74** | 0.33 | 2% | 0.54 |
+| ours + previous question (context) | 0.74 | 0.42 | 33% | 0.58 |
+| ours + 1,250 real messages | 0.59 | 0.58 | 37% | 0.58 |
+| **ours + real + context (served)** | 0.58 | **0.59** | **42%** | **0.58** |
+
+The served model, refit on our training messages plus the real train and validation messages, scored once:
+
+| test set | type accuracy | type macro-F1 | sentiment accuracy | rephrases caught |
+|---|---|---|---|---|
+| real users, 625 messages | **0.61** (constant guess 0.38) | 0.61 | **0.89** (constant guess 0.78) | 48% |
+| our coastal test set, 54 messages | 0.63 (was 0.67) | 0.61 | 0.76 (was 0.89) | 33% |
+
+What it shows: **the hand-written data alone does not transfer** to real users (below a constant guess), and
+**context matters**: knowing the previous question takes rephrase detection on real messages from 2% to 33%
+(a rephrase only looks like one next to the question it restates). Real training data is the biggest gain on
+real users; it costs a little on our own domain, because the real data has no `new_question`, no
+`irrelevant_or_no_answer` and no neutral sentiment. The last three candidates are within 0.01 of each other, so
+the choice between them is close; the served one is best on real users. Next: label real follow-ups from this
+app's own logs so all six types and neutral sentiment come from real users too.
 
 Limits and next steps: a small, hand-made dataset written by one person; the real-user test above shows it
 does not transfer (it also calls "that's not what I asked" `irrelevant_or_no_answer` rather than `rephrase`).

@@ -41,7 +41,7 @@ def test_softmax_rows_sum_to_one():
 
 
 def test_trained_model_predicts_and_survives_save_load(tmp_path):
-    model = fc.train(TOY, features=keyword_features)
+    model = fc.train(TOY, features=lambda d: keyword_features(d["text"]))
     path = tmp_path / "m.npz"
     model.save(path)
     loaded = fc.FeedbackClassifier.load(path)
@@ -55,11 +55,19 @@ def test_committed_model_matches_label_set():
     model = fc.FeedbackClassifier.load()
     assert set(model.heads["feedback_type"]["classes"]) == set(fc.FEEDBACK_TYPES)
     assert model.heads["sentiment"]["classes"] == sorted(fc.SENTIMENTS)
-    assert model.heads["feedback_type"]["W"].shape == (384, len(fc.FEEDBACK_TYPES))
+    assert model.context and model.heads["feedback_type"]["W"].shape == (384 + 2, len(fc.FEEDBACK_TYPES))
+
+
+def test_context_features_measure_closeness_to_the_previous_question(monkeypatch):
+    vectors = {"how deep is idume": [1.0, 0.0], "how deep, in metres?": [0.8, 0.6], "thanks": [0.0, 1.0]}
+    monkeypatch.setattr(fc, "sentence_features", lambda texts: np.array([vectors[t] for t in texts]))
+    msgs = ["how deep, in metres?", "thanks", "thanks"]
+    X = fc.context_features(msgs, ["how deep is idume", "how deep is idume", ""], fc.sentence_features(msgs))
+    assert np.allclose(X, [[0.8, 1.0], [0.0, 1.0], [0.0, 0.0]])   # [similarity, has previous]
 
 
 def test_predict_refuses_vectors_of_another_embedder(monkeypatch):
-    model = fc.train(TOY, features=keyword_features)
+    model = fc.train(TOY, features=lambda d: keyword_features(d["text"]))
     monkeypatch.setattr(embeddings, "EMBEDDER", "openai")
     with pytest.raises(RuntimeError):
         model.predict(["thanks"])
@@ -77,14 +85,15 @@ def client(monkeypatch, tmp_path, fake_claude):
     from conftest import reply, text
     monkeypatch.setenv("WARM_UP", "0")
     monkeypatch.setattr(api, "LOG_DIR", tmp_path)
-    monkeypatch.setattr(fc, "classify", lambda message: PRED)
+    seen = []
+    monkeypatch.setattr(fc, "classify", lambda message, previous=None: seen.append(previous) or PRED)
     scores = []
     monkeypatch.setattr(tracing, "score", lambda *a, **kw: scores.append((a, kw)))
     limits.reset()
     api._ask_keys.clear()
     fake_claude.replies = [reply([text("About 0.85 km2.")])]
     with TestClient(api.app) as c:
-        c.scores = scores
+        c.scores, c.previous_seen = scores, seen
         yield c
 
 
@@ -96,8 +105,10 @@ def test_flag_off_ignores_previous_request_id(client, monkeypatch):
 
 def test_flag_on_scores_the_previous_answer(client, monkeypatch, tmp_path):
     monkeypatch.setattr(api, "FEEDBACK_CLASSIFIER", True)
-    body = client.post("/ask", json={"question": "That's wrong, check again", "previous_request_id": PREV}).json()
+    body = client.post("/ask", json={"question": "That's wrong, check again", "previous_request_id": PREV,
+                                     "previous_question": "How deep is Idume?"}).json()
     assert body["implicit_feedback"] == {"request_id": PREV, **PRED}
+    assert client.previous_seen == ["How deep is Idume?"]
     assert body["request_id"] != PREV
     names = {(a[0], a[1], a[2]) for a, _ in client.scores}
     assert names == {(PREV, "implicit_feedback_type", "wrong_or_ungrounded"), (PREV, "implicit_sentiment", -1)}
@@ -111,7 +122,7 @@ def test_first_message_of_a_chat_is_not_feedback(client, monkeypatch):
 
 def test_classifier_error_does_not_fail_the_question(client, monkeypatch):
     monkeypatch.setattr(api, "FEEDBACK_CLASSIFIER", True)
-    monkeypatch.setattr(fc, "classify", lambda m: (_ for _ in ()).throw(FileNotFoundError("no model")))
+    monkeypatch.setattr(fc, "classify", lambda m, p=None: (_ for _ in ()).throw(FileNotFoundError("no model")))
     r = client.post("/ask", json={"question": "thanks, and for 2060?", "previous_request_id": PREV})
     assert r.status_code == 200 and r.json()["implicit_feedback"] is None
 
