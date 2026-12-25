@@ -29,6 +29,7 @@ COPY src ./src
 COPY data/processed/chunks.json data/processed/papers_chunks.json \
      data/processed/embeddings_bge_small.npy data/processed/papers_embeddings_bge_small.npy ./data/processed/
 COPY data/public ./data/public
+COPY models ./models
 
 RUN useradd --create-home --uid 1000 app && mkdir -p /app/logs && chown -R app /app/logs
 USER app

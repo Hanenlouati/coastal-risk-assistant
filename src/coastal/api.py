@@ -2,6 +2,10 @@
 
     PYTHONPATH=src uv run uvicorn coastal.api:app --reload      # http://localhost:8000/docs
 
+Implicit feedback (FEEDBACK_CLASSIFIER=1, off by default): when an /ask names the answer it follows
+(previous_request_id), a small classifier reads the new message as feedback on that answer (rephrase, "that's
+wrong", "thanks"...) and records it on that answer's trace, next to the 👍/👎 (coastal/feedback_classifier.py).
+
 Endpoints: GET / (chat page), POST /ask, POST /feedback, GET /flood, GET /health, GET /livez, GET /readyz.
 Every /ask and /feedback is appended to a JSON-lines log (LOG_DIR, default data/logs/, git-ignored),
 so answers and ratings can be joined by request_id for evaluation; failed /ask calls go to errors.jsonl
@@ -31,7 +35,7 @@ import anthropic
 from fastapi import FastAPI, Header, HTTPException, Request, Response
 from fastapi.responses import FileResponse
 
-from coastal import agent, flood, idempotency, limits, llm, rag, tracing
+from coastal import agent, feedback_classifier, flood, idempotency, limits, llm, rag, router, tracing
 from coastal.schemas import (
     AskRequest,
     AskResponse,
@@ -39,6 +43,7 @@ from coastal.schemas import (
     FeedbackResponse,
     FloodResponse,
     Health,
+    ImplicitFeedback,
     Liveness,
     Readiness,
     Step,
@@ -47,6 +52,8 @@ from coastal.schemas import (
 
 log = logging.getLogger("coastal.api")
 LOG_DIR = Path(os.getenv("LOG_DIR", Path(__file__).resolve().parents[2] / "data" / "logs"))
+ROUTER = os.getenv("ROUTER", "0") == "1"   # 1: pick the model per question (coastal/router.py); 0: fixed per mode
+FEEDBACK_CLASSIFIER = feedback_classifier.ENABLED   # 1: read follow-up messages as implicit feedback
 
 _ipcc = None
 
@@ -70,6 +77,8 @@ def warm_up() -> None:
     try:
         agent.warm_up()
         ipcc_search()
+        if FEEDBACK_CLASSIFIER:
+            feedback_classifier.get_model()
         _warmed_up.set()
     except Exception as e:   # noqa: BLE001 - the API still starts; /readyz stays 503 and retries
         log.warning("warm-up failed: %s", e)
@@ -149,6 +158,7 @@ def _ask_once(req: AskRequest, request: Request, response: Response) -> AskRespo
     if not limits.budget_left():
         raise HTTPException(503, "Daily budget for this demo is used up; please come back tomorrow.")
     request_id = uuid.uuid4().hex                  # also the Langfuse trace id
+    implicit = implicit_feedback(req)              # before the LLM call: it rates the previous answer, not this one
     try:
         result, server_timing = _ask(req, request_id, **tracing.trace_id_kwargs(request_id))
     except HTTPException as e:                     # 429/5xx after our retries and fallback: count for the SLO
@@ -157,7 +167,26 @@ def _ask_once(req: AskRequest, request: Request, response: Response) -> AskRespo
         raise
     response.headers["Server-Timing"] = server_timing   # the breakdown, visible in the browser's dev tools
     limits.record_cost(result.cost_usd)
+    result.implicit_feedback = implicit
     return result
+
+
+def implicit_feedback(req: AskRequest) -> ImplicitFeedback | None:
+    """Classify a follow-up message as feedback on the previous answer; log it and score that answer's trace."""
+    if not (FEEDBACK_CLASSIFIER and req.previous_request_id):
+        return None
+    try:
+        pred = feedback_classifier.classify(req.question, req.previous_question)
+    except Exception as e:  # noqa: BLE001 - feedback is a bonus: never fail the question because of it
+        log.warning("feedback classifier failed: %s", e)
+        return None
+    fb = ImplicitFeedback(request_id=req.previous_request_id, **pred)
+    _append("feedback.jsonl", {"time": datetime.now(UTC).isoformat(), "source": "implicit",
+                               "message": req.question, **fb.model_dump()})
+    comment = f"from the next message: {req.question[:200]}"
+    tracing.score(fb.request_id, "implicit_feedback_type", fb.feedback_type, comment, data_type="CATEGORICAL")
+    tracing.score(fb.request_id, "implicit_sentiment", feedback_classifier.SENTIMENT_SCORE[fb.sentiment], comment)
+    return fb
 
 
 @tracing.traced("ask")
@@ -165,15 +194,18 @@ def _ask(req: AskRequest, request_id: str) -> tuple[AskResponse, str]:
     tracing.annotate(request_id=request_id, mode=req.mode)
     if not os.getenv("ANTHROPIC_API_KEY"):
         raise HTTPException(503, "The LLM is not configured: set ANTHROPIC_API_KEY.")
+    model = agent.MODEL if req.mode == "agent" else rag.MODEL
+    route_reason = None
+    if ROUTER:
+        model, route_reason = router.route(req.question, req.mode)
+        tracing.annotate(routed_model=model, route_reason=route_reason)
     with tracing.request_timer() as timer:
         try:
             if req.mode == "agent":
-                model = agent.MODEL
                 out = agent.run(req.question, model=model)
                 answer, usage = out["answer"], out["usage"]
                 steps = [Step(tool=s["tool"], query=s["query"], ids=s["ids"]) for s in out["steps"]]
             else:
-                model = rag.MODEL
                 with tracing.step("tool.search_ipcc"):
                     chunks = ipcc_search().search(req.question, k=5)
                 answer, usage = rag.generate(req.question, chunks, model)
@@ -194,7 +226,7 @@ def _ask(req: AskRequest, request_id: str) -> tuple[AskResponse, str]:
     tracing.annotate(timings_ms=timings, retries=retries, fallbacks=fallbacks)
     result = AskResponse(request_id=request_id, answer=answer, mode=req.mode, model=model, steps=steps,
                          usage=Usage(**usage), cost_usd=cost, latency_ms=timings["total"], timings_ms=timings,
-                         retries=retries, fallbacks=fallbacks)
+                         retries=retries, fallbacks=fallbacks, route_reason=route_reason)
     _append("requests.jsonl", {"time": datetime.now(UTC).isoformat(), "question": req.question,
                                **result.model_dump()})
     return result, timer.server_timing()
