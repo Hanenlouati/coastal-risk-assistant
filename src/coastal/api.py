@@ -7,6 +7,9 @@ Every /ask and /feedback is appended to a JSON-lines log (LOG_DIR, default data/
 so answers and ratings can be joined by request_id for evaluation; failed /ask calls go to errors.jsonl
 (for the availability SLO, see coastal/slo.py).
 
+Guardrails (coastal/guardrails.py): personal data in the question or a feedback comment is masked before it reaches
+Claude, the logs or Langfuse; web results are marked as untrusted; answers without citations are flagged.
+
 POST /ask and POST /feedback accept an `Idempotency-Key` header: a retried request with the same key gets the
 stored response instead of a second LLM call or a duplicate rating (coastal/idempotency.py).
 
@@ -31,7 +34,7 @@ import anthropic
 from fastapi import FastAPI, Header, HTTPException, Request, Response
 from fastapi.responses import FileResponse
 
-from coastal import agent, flood, idempotency, limits, llm, rag, tracing
+from coastal import agent, flood, guardrails, idempotency, limits, llm, rag, tracing
 from coastal.schemas import (
     AskRequest,
     AskResponse,
@@ -149,8 +152,11 @@ def _ask_once(req: AskRequest, request: Request, response: Response) -> AskRespo
     if not limits.budget_left():
         raise HTTPException(503, "Daily budget for this demo is used up; please come back tomorrow.")
     request_id = uuid.uuid4().hex                  # also the Langfuse trace id
+    # Mask personal data first: the traced _ask() records its input in Langfuse, so it must never see the raw text.
+    question, pii_masked = guardrails.mask_pii(req.question)
+    req = req.model_copy(update={"question": question})
     try:
-        result, server_timing = _ask(req, request_id, **tracing.trace_id_kwargs(request_id))
+        result, server_timing = _ask(req, request_id, pii_masked, **tracing.trace_id_kwargs(request_id))
     except HTTPException as e:                     # 429/5xx after our retries and fallback: count for the SLO
         _append("errors.jsonl", {"time": datetime.now(UTC).isoformat(), "request_id": request_id,
                                  "mode": req.mode, "status": e.status_code, "detail": e.detail})
@@ -161,8 +167,8 @@ def _ask_once(req: AskRequest, request: Request, response: Response) -> AskRespo
 
 
 @tracing.traced("ask")
-def _ask(req: AskRequest, request_id: str) -> tuple[AskResponse, str]:
-    tracing.annotate(request_id=request_id, mode=req.mode)
+def _ask(req: AskRequest, request_id: str, pii_masked: list[str]) -> tuple[AskResponse, str]:
+    tracing.annotate(request_id=request_id, mode=req.mode, pii_masked=pii_masked)
     if not os.getenv("ANTHROPIC_API_KEY"):
         raise HTTPException(503, "The LLM is not configured: set ANTHROPIC_API_KEY.")
     with tracing.request_timer() as timer:
@@ -191,10 +197,13 @@ def _ask(req: AskRequest, request_id: str) -> tuple[AskResponse, str]:
     # replies bypass llm.create and record nothing, so fall back to pricing the whole usage.
     cost = round(counts["llm.cost_usd"], 6) if counts.get("llm.calls") else llm.cost_usd(model, usage)
     retries, fallbacks = int(counts.get("llm.retries", 0)), int(counts.get("llm.fallbacks", 0))
-    tracing.annotate(timings_ms=timings, retries=retries, fallbacks=fallbacks)
+    flags = guardrails.check_answer(answer, used_tools=bool(steps))
+    if flags:
+        log.warning("answer %s flagged: %s", request_id, ", ".join(flags))
+    tracing.annotate(timings_ms=timings, retries=retries, fallbacks=fallbacks, guardrail_flags=flags)
     result = AskResponse(request_id=request_id, answer=answer, mode=req.mode, model=model, steps=steps,
                          usage=Usage(**usage), cost_usd=cost, latency_ms=timings["total"], timings_ms=timings,
-                         retries=retries, fallbacks=fallbacks)
+                         retries=retries, fallbacks=fallbacks, pii_masked=pii_masked, guardrail_flags=flags)
     _append("requests.jsonl", {"time": datetime.now(UTC).isoformat(), "question": req.question,
                                **result.model_dump()})
     return result, timer.server_timing()
@@ -204,6 +213,8 @@ def _ask(req: AskRequest, request_id: str) -> tuple[AskResponse, str]:
 def feedback(fb: FeedbackRequest, response: Response, idempotency_key: IdempotencyKey = None) -> FeedbackResponse:
     if (stored := _claim(_feedback_keys, idempotency_key, fb.model_dump(), response)) is not None:
         return stored                               # a retried click: no duplicate log line or score
+    if fb.comment:                                  # a comment can contain personal data too
+        fb = fb.model_copy(update={"comment": guardrails.mask_pii(fb.comment)[0]})
     _append("feedback.jsonl", {"time": datetime.now(UTC).isoformat(), **fb.model_dump()})
     tracing.score(fb.request_id, "user_feedback", fb.rating, fb.comment)   # shows on the answer's trace
     result = FeedbackResponse()

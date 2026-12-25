@@ -40,6 +40,10 @@ class AskResponse(BaseModel):
         examples=[{"llm": 3500, "tool.flood_metrics": 2, "qdrant": 180, "embed": 90, "app": 30, "total": 3802}])
     retries: int = Field(0, description="LLM calls retried after a transient error (timeout, 429, 5xx)")
     fallbacks: int = Field(0, description="LLM calls answered by the fallback model after the main one failed")
+    pii_masked: list[str] = Field(default_factory=list,
+                                  description="kinds of personal data masked in the question before any use, e.g. email")
+    guardrail_flags: list[str] = Field(default_factory=list,
+                                       description="output checks that failed, e.g. no_citation (flagged, not blocked)")
 
 
 class FeedbackRequest(BaseModel):

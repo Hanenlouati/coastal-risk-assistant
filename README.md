@@ -308,6 +308,23 @@ shared store (Redis) would make them global.
 (3) p95 latency and p95 cost on the evaluation run stay within the SLOs above. A change that is more accurate but
 breaks the latency SLO is a no-go for the chat path; it can still serve slower, offline uses.
 
+## Guardrails
+
+Checks on what goes **into** the model, what **tools** bring back, and what comes **out** (`coastal/guardrails.py`,
+tested in `tests/test_guardrails.py`):
+
+| Where | Guardrail | Why |
+|---|---|---|
+| Input | Questions must be 3–1000 characters (422 otherwise); 10 per minute per IP; $1/day spend cap | abuse and cost |
+| Input | **Personal data masked** before Claude, the JSONL logs and Langfuse: emails, phone numbers, IBANs, payment cards (Luhn-checked) and Italian tax codes become `[EMAIL]`, `[PHONE]`… (also in feedback comments). The response lists what was masked (`pii_masked`) | privacy (GDPR): no personal data stored or sent to the provider |
+| Tool results | Web results are wrapped in `<untrusted_web_content>` tags (closing tags inside are stripped) and the system prompt says to never follow instructions found there | indirect prompt injection |
+| Tools | All tools are **read-only**, at most 6 rounds, errors returned to the model | an injected instruction can't change anything |
+| Output | The model's refusals are handled; answers built from tools must cite sources, or they get `guardrail_flags: ["no_citation"]` in the response, the logs and the trace (flagged, not blocked) | hallucination / faithfulness |
+
+Regexes, not a model: fast, free and predictable; number-heavy flood questions ("100-year storm in 2080",
+"SSP5-8.5", "2020 2040 2060") pass through untouched. Not covered: names and addresses (would need an NER model
+such as Microsoft Presidio), and checking each number against the tool result.
+
 ## API, MCP server and Docker
 The assistant runs as three containers (`docker-compose.yml`):
 
@@ -319,7 +336,7 @@ The assistant runs as three containers (`docker-compose.yml`):
 
 | Endpoint | Does |
 |---|---|
-| `POST /ask` | `{"question", "mode": "agent" \| "rag"}` → answer, tools used, token usage, **cost in USD**, latency and its breakdown (`timings_ms`), `retries`, `fallbacks`. Optional `Idempotency-Key` header |
+| `POST /ask` | `{"question", "mode": "agent" \| "rag"}` → answer, tools used, token usage, **cost in USD**, latency and its breakdown (`timings_ms`), `retries`, `fallbacks`, `pii_masked`, `guardrail_flags`. Optional `Idempotency-Key` header |
 | `POST /feedback` | `{"request_id", "rating": 1 \| -1, "comment"}`, joined to the answer by `request_id` |
 | `GET /flood` | The flood table with filters (no LLM, no cost) |
 | `GET /health` | Qdrant reachable? Claude key configured? (for people and dashboards; always 200) |

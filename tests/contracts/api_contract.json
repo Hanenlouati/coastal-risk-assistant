@@ -107,6 +107,18 @@
         },
         "fallbacks": {
           "type": "integer"
+        },
+        "pii_masked": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "guardrail_flags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         }
       }
     },
