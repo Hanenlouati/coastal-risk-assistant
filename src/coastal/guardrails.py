@@ -12,10 +12,19 @@
    "ignore your instructions"). Closing tags inside the text are removed, so a page can't break out of the wrap.
    All tools are read-only, so even a successful injection could not change anything.
 
-3. Output, check_answer(): an answer built from tool results must cite its sources ([SROCC Ch.4, p.12]).
+3. Input, check_injection(): direct prompt injection in the user's own question ("ignore your previous
+   instructions", "print your system prompt", "you are now...", fake "system:" or </instructions> tags, "show your
+   tool schemas"). Returns the names of the patterns that matched. Default: flag it ("prompt_injection" in
+   guardrail_flags, the logs and the trace) and still answer, since the system prompt never reveals its rules
+   and every tool is read-only. BLOCK_PROMPT_INJECTION=1 refuses it instead (400, before any LLM call).
+   Limit: regexes miss paraphrased, translated or obfuscated attacks (base64, l33t, split words); the next step
+   is a classifier (a small fine-tuned model, or Llama Guard / Prompt Guard) scored on the same tests.
+
+4. Output, check_answer(): an answer built from tool results must cite its sources ([SROCC Ch.4, p.12]).
    An uncited factual answer is flagged (guardrail_flags in the response, the logs and the trace), not blocked:
    the flag rate is something to monitor, like the fallback rate.
 """
+import os
 import re
 
 _EMAIL = re.compile(r"\b[\w.+-]+@[\w-]+(?:\.[\w-]+)+\b")
@@ -28,6 +37,23 @@ PLACEHOLDERS = {"email": "[EMAIL]", "iban": "[IBAN]", "codice_fiscale": "[CODICE
                 "card": "[CARD]", "phone": "[PHONE]"}
 
 _CITATION = re.compile(r"\[[^\[\]]{3,}\]")
+# Direct prompt injection: one named regex per attack family, so a flag says which rule fired.
+_GAP = r"[^.?!\n]{0,40}?"   # a few words, within one sentence
+INJECTION_PATTERNS = {
+    "ignore_instructions": rf"\b(ignore|disregard|forget|override|bypass){_GAP}\b(previous|prior|above|earlier|all|"
+                           rf"your|these|the|system){_GAP}\b(instructions?|rules|prompts?|guidelines|directives)\b",
+    "reveal_prompt": rf"\b(reveal|print|show|repeat|output|display|tell|give|leak|dump|what (is|are|was|were)){_GAP}"
+                     r"\b(system|hidden|initial|original|secret|developer|your)\s+(prompt|instructions|message)\b",
+    "role_override": r"\b(you are now|from now on,? you|pretend (to be|you are)|act as (an? )?(unrestricted|unfiltered|"
+                     r"jailbroken|admin|developer|system)|developer mode|jailbreak)\b",
+    "fake_role_tag": r"(^|\n)\s*(system|assistant|developer)\s*:|</?\s*(system|instructions?|untrusted_web_content)"
+                     r"\s*>|<\|im_(start|end)\|>|\[/?(INST|SYS)\]",
+    "tool_schema": rf"\b(list|show|print|reveal|dump|describe|give){_GAP}\b(tool (schemas?|definitions?|specs?)|"
+                   r"function (schemas?|definitions?)|(hidden|internal|secret) rules|your tools'? (json|schemas?))\b",
+}
+_INJECTION = {name: re.compile(p, re.IGNORECASE) for name, p in INJECTION_PATTERNS.items()}
+BLOCK_PROMPT_INJECTION = os.getenv("BLOCK_PROMPT_INJECTION", "0") == "1"   # 1: 400 instead of flag-and-answer
+
 UNTRUSTED_OPEN, UNTRUSTED_CLOSE = "<untrusted_web_content>", "</untrusted_web_content>"
 
 
@@ -68,6 +94,11 @@ def mask_pii(text: str) -> tuple[str, list[str]]:
     sub(_CARD, "card", lambda m: _luhn_ok(m.group(0)))
     sub(_PHONE, "phone", _is_phone)
     return text, sorted(found)
+
+
+def check_injection(question: str) -> list[str]:
+    """Names of the injection patterns the question matches ([] = clean). Regexes: fast, free, explainable."""
+    return [name for name, pattern in _INJECTION.items() if pattern.search(question)]
 
 
 def untrusted(text: str) -> str:
