@@ -62,6 +62,10 @@ class AskResponse(BaseModel):
                                      examples=["hard: compare, topics: flood numbers + ipcc science"])
     implicit_feedback: ImplicitFeedback | None = Field(
         None, description="FEEDBACK_CLASSIFIER=1 and previous_request_id given: how this message rates that answer")
+    pii_masked: list[str] = Field(default_factory=list,
+                                  description="kinds of personal data masked in the question before any use, e.g. email")
+    guardrail_flags: list[str] = Field(default_factory=list,
+                                       description="output checks that failed, e.g. no_citation (flagged, not blocked)")
 
 
 class FeedbackRequest(BaseModel):
