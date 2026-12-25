@@ -61,10 +61,11 @@ def trace_id_kwargs(request_id: str) -> dict:
     return {"langfuse_trace_id": request_id} if ENABLED else {}
 
 
-def score(request_id: str, name: str, value: float, comment: str | None = None) -> None:
-    """Attach a score (e.g. user feedback 1 / -1) to the trace of a request."""
+def score(request_id: str, name: str, value: float | str, comment: str | None = None,
+          data_type: str = "NUMERIC") -> None:
+    """Attach a score to the trace of a request: NUMERIC (e.g. user feedback 1 / -1) or CATEGORICAL (a label)."""
     if ENABLED:
-        get_client().create_score(trace_id=request_id, name=name, value=value, data_type="NUMERIC", comment=comment)
+        get_client().create_score(trace_id=request_id, name=name, value=value, data_type=data_type, comment=comment)
 
 
 class StepTimer:

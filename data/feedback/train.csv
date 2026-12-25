@@ -1,0 +1,163 @@
+text,previous_question,feedback_type,sentiment
+Thanks! Short and to the point.,What adaptation options does the IPCC list for low-lying coasts?,thanks_or_praise,positive
+"Great, the citation to the IPCC page helps a lot.",How much has the Mediterranean risen since 1900?,thanks_or_praise,positive
+A bit shallow. What does the paper actually show?,What does the IPCC project for sea-level rise by 2100 under SSP5-8.5?,not_specific,negative
+"Incorrect. SSP2-4.5 is the intermediate scenario, not the high one.",What is the difference between SSP2-4.5 and SSP5-8.5?,wrong_or_ungrounded,negative
+Next question: how many people live in the flood zone?,How was the bathtub model corrected for attenuation inland?,new_question,neutral
+What does the IPCC say about extreme sea levels becoming more frequent?,What is the uncertainty range for 2050 sea level?,new_question,neutral
+What resolution is the elevation data?,What adaptation options does the IPCC list for low-lying coasts?,new_question,neutral
+What does 'some flooding' mean? Give me the area.,How does land subsidence affect relative sea-level rise in Puglia?,not_specific,negative
+What I actually want to know is the depth at the coast.,How does flooding at the coast change by 2080?,rephrase,neutral
+What is the latest news on coastal flooding in Puglia?,What is the uncertainty range for 2050 sea level?,new_question,neutral
+What I'm really asking is whether the result is reliable.,How was the Lecce flood model validated?,rephrase,neutral
+Can you be more specific about which areas flood?,How often will today's 100-year flood happen in 2100?,not_specific,neutral
+"That's outdated, it's from AR5 not AR6.",Is there recent news about coastal flooding in Lecce?,wrong_or_ungrounded,negative
+That's a textbook answer. What about our study area?,What is a return period?,not_specific,negative
+How do you define a flooded cell?,How was the bathtub model corrected for attenuation inland?,new_question,neutral
+This has nothing to do with Lecce.,What is the flooded area in San Cataldo in 2040?,irrelevant_or_no_answer,negative
+"No, I'm asking about Idume, the river mouth.",How much does the Lecce coast flood in a 100-year storm?,rephrase,negative
+"The confidence level is wrong, the IPCC says medium confidence.",How does land subsidence affect relative sea-level rise in Puglia?,wrong_or_ungrounded,negative
+Which return period? You didn't say.,What is the flooded area in San Cataldo in 2040?,not_specific,negative
+Is there a map I can look at?,How deep does Idume flood in a 100-year storm in 2080?,new_question,neutral
+"You made that up, there is no such paper.",What is the total flooded area for the 200-year storm in 2100?,wrong_or_ungrounded,negative
+That figure looks invented to me.,What is the difference between SSP2-4.5 and SSP5-8.5?,wrong_or_ungrounded,negative
+So what's the answer? You never said.,What does low-likelihood high-impact sea-level rise mean?,irrelevant_or_no_answer,negative
+"To be clear, I'm asking about the model's k value, not the IPCC numbers.",Which parameters does the flood model use?,rephrase,neutral
+"Ok, but how deep at the 100-year storm specifically?",What is the total flooded area for the 200-year storm in 2100?,not_specific,neutral
+Can you answer the question I asked? The area for 2040.,What is the flooded area in 2040 under SSP2-4.5?,rephrase,negative
+"Wow, I didn't know Idume floods that deep. Thanks for explaining.",What is the flooded area in San Cataldo in 2040?,thanks_or_praise,positive
+"In other words, how often will a 1-metre flood happen?",What return period does a 1 m flood have in 2100?,rephrase,neutral
+"The link you cited is about Venice, not Lecce.",How does land subsidence affect relative sea-level rise in Puglia?,wrong_or_ungrounded,negative
+"Sorry, I mean the median, not the upper bound.",What is the projected sea-level rise in 2100 under SSP5-8.5?,rephrase,neutral
+What is the projected sea-level rise in the Mediterranean by 2100?,How deep does Idume flood in a 100-year storm in 2080?,new_question,neutral
+Compare flooded area in 2040 and 2080 under SSP2-4.5.,Why was k = 0.005 chosen in the Lecce flood model?,new_question,neutral
+Is there data for the 200-year storm?,Which elevation data does the flood model use?,new_question,neutral
+"Great, and what about Idume in 2100?",What is the uncertainty range for 2050 sea level?,new_question,positive
+Now tell me about land subsidence along the Lecce coast.,What does low-likelihood high-impact sea-level rise mean?,new_question,neutral
+What is the difference between AR5 and AR6 sea-level projections?,How deep does Idume flood in a 100-year storm in 2080?,new_question,neutral
+You refused to answer a simple question.,How often will today's 100-year flood happen in 2100?,irrelevant_or_no_answer,negative
+Too vague. Can you give me an actual number?,How much has the Mediterranean risen since 1900?,not_specific,negative
+"Good, that's the figure I was looking for.",Which elevation data does the flood model use?,thanks_or_praise,positive
+Sorry if I wasn't clear: I need the value in metres.,How deep does San Cataldo flood in 2080?,rephrase,neutral
+I'll ask differently: which year does Torre Chianca first flood?,When does flooding start at Torre Chianca?,rephrase,neutral
+"That's a generic disclaimer, not an answer.",What is the total flooded area for the 200-year storm in 2100?,irrelevant_or_no_answer,negative
+"Once more: how deep, in metres?",How deep is the 100-year flood in Idume in 2060?,rephrase,negative
+"To clarify, I want the number for the year 2100 only.",How does sea level rise in Lecce over the century?,rephrase,neutral
+"I was referring to the flood model in my thesis, not a general model.",How does a coastal flood model work?,rephrase,neutral
+Are you sure? This looks like a hallucination.,What is a return period?,wrong_or_ungrounded,negative
+Your answer says 2.1 km2 but the table says 0.85 km2.,What does low-likelihood high-impact sea-level rise mean?,wrong_or_ungrounded,negative
+The citation doesn't say that. Page 21 is about something else.,What is the uncertainty range for 2050 sea level?,wrong_or_ungrounded,negative
+"I need a range, not just 'significant'.",Does Torre Chianca flood in a 10-year storm?,not_specific,negative
+"Thanks a lot, I'll cite the IPCC chapter you pointed to.",How was the bathtub model corrected for attenuation inland?,thanks_or_praise,positive
+This is a summary of the summary. I want specifics.,What is the difference between SSP2-4.5 and SSP5-8.5?,not_specific,negative
+"Please be concrete: which beaches, which depths?",What does the IPCC project for sea-level rise by 2100 under SSP5-8.5?,not_specific,neutral
+"Excellent, the table of flooded area per scenario is what I wanted.",What does low-likelihood high-impact sea-level rise mean?,thanks_or_praise,positive
+"That's wrong, the IPCC range for 2100 is 0.63 to 1.01 m under SSP5-8.5.",How much of the Lecce coast floods in a 100-year storm in 2060 under SSP2-4.5?,wrong_or_ungrounded,negative
+Thank you! This is really useful for my report on Lecce.,Why was k = 0.005 chosen in the Lecce flood model?,thanks_or_praise,positive
+"Hmm, the IPCC never said sea level will rise 3 metres by 2050.",What adaptation options does the IPCC list for low-lying coasts?,wrong_or_ungrounded,negative
+You answered a different question.,How much of the Lecce coast floods in a 100-year storm in 2060 under SSP2-4.5?,irrelevant_or_no_answer,negative
+Why are you talking about temperature? I asked about flooding.,What is the total flooded area for the 200-year storm in 2100?,irrelevant_or_no_answer,negative
+"Yes, that's what I meant. Thank you!",What is the uncertainty range for 2050 sea level?,thanks_or_praise,positive
+"Hmm, I think you got my question wrong. I'm asking about erosion.",What happens to the beaches of Lecce as the sea rises?,rephrase,negative
+"Meh, that's irrelevant to my question.",Which elevation data does the flood model use?,irrelevant_or_no_answer,negative
+"I need more detail on the method, not a summary.",How confident is the IPCC about extreme sea levels?,not_specific,neutral
+"The units are wrong, it should be metres not millimetres.",Which elevation data does the flood model use?,wrong_or_ungrounded,negative
+"That paper was published in 2019, not 2023.",Why was k = 0.005 chosen in the Lecce flood model?,wrong_or_ungrounded,negative
+"Perfect, very clear answer.",What is a return period?,thanks_or_praise,positive
+Again: what is the flooded area in Idume in 2060?,What is the flooded area in Idume in 2060?,rephrase,negative
+You missed the point completely.,Is there recent news about coastal flooding in Lecce?,irrelevant_or_no_answer,negative
+That's off-topic.,How confident is the IPCC about extreme sea levels?,irrelevant_or_no_answer,negative
+Who wrote the paper on Salento coastal vulnerability?,How confident is the IPCC about extreme sea levels?,new_question,neutral
+"You said you couldn't find it, but it's in the flood table.",What is the flooded area in San Cataldo in 2040?,irrelevant_or_no_answer,negative
+What is low-likelihood high-impact sea-level rise?,What does low-likelihood high-impact sea-level rise mean?,new_question,neutral
+This isn't supported by any of the sources you listed.,Does Torre Chianca flood in a 10-year storm?,wrong_or_ungrounded,negative
+I think you confused storm surge with tides.,Why was k = 0.005 chosen in the Lecce flood model?,wrong_or_ungrounded,negative
+"Brilliant, much clearer than the paper itself.",Why was k = 0.005 chosen in the Lecce flood model?,thanks_or_praise,positive
+And for SSP5-8.5?,Which elevation data does the flood model use?,new_question,neutral
+Can you list the specific papers instead of 'several studies'?,How was the bathtub model corrected for attenuation inland?,not_specific,negative
+That's factually incorrect.,What is the uncertainty range for 2050 sea level?,wrong_or_ungrounded,negative
+"Perfect, thanks, that's all for today.",How deep does Idume flood in a 100-year storm in 2080?,thanks_or_praise,positive
+"No, I asked about 2080, not 2100.",How much of Lecce floods in 2080 under SSP5-8.5?,rephrase,negative
+Interesting. Which beaches in Lecce are most exposed?,How does land subsidence affect relative sea-level rise in Puglia?,new_question,positive
+"Ok, simpler question: does Lecce flood at all in 2040?",What is the flood risk for Lecce in 2040 under each scenario and return period?,rephrase,neutral
+What I wanted was a comparison between the two scenarios.,What is the flooded area under SSP2-4.5 and SSP5-8.5?,rephrase,neutral
+Can you be more precise than 'it will increase'?,What does low-likelihood high-impact sea-level rise mean?,not_specific,negative
+"Wait, I asked about sea-level rise, not temperature.",What does the IPCC project for the Mediterranean by 2100?,rephrase,negative
+Can you add the confidence level for that projection?,How does land subsidence affect relative sea-level rise in Puglia?,not_specific,neutral
+"That's about rainfall flooding, I asked about the sea.",How deep does Idume flood in a 100-year storm in 2080?,irrelevant_or_no_answer,negative
+"That's the global value, and you called it the local one. Wrong.",What does low-likelihood high-impact sea-level rise mean?,wrong_or_ungrounded,negative
+"Not the global mean, the local value for Puglia please.",How much will sea level rise by 2100?,rephrase,neutral
+Explain the bathtub approach versus a hydrodynamic model.,Which elevation data does the flood model use?,new_question,neutral
+This doesn't help me at all.,What does low-likelihood high-impact sea-level rise mean?,irrelevant_or_no_answer,negative
+Let me put it another way: which area floods the most?,Which parts of the Lecce coast are at risk?,rephrase,neutral
+The answer stops in the middle.,What is a return period?,irrelevant_or_no_answer,negative
+"You said rising 1 cm per year, the report says about 3.7 mm.",What is the total flooded area for the 200-year storm in 2100?,wrong_or_ungrounded,negative
+"Thanks for checking the paper, really appreciated.",What does low-likelihood high-impact sea-level rise mean?,thanks_or_praise,positive
+The numbers don't add up: the area can't be bigger than the whole coast.,Is there recent news about coastal flooding in Lecce?,wrong_or_ungrounded,negative
+"Nice summary of the flood model, thanks.",How does land subsidence affect relative sea-level rise in Puglia?,thanks_or_praise,positive
+Which scenario does that number refer to?,Does Torre Chianca flood in a 10-year storm?,not_specific,neutral
+I need the median and the likely range.,Why was k = 0.005 chosen in the Lecce flood model?,not_specific,neutral
+"Clear and precise, thanks!",What is the total flooded area for the 200-year storm in 2100?,thanks_or_praise,positive
+"Not what I need, you talk about Northern Europe.",What adaptation options does the IPCC list for low-lying coasts?,irrelevant_or_no_answer,negative
+Ok. How fast is sea level rising right now?,Which elevation data does the flood model use?,new_question,neutral
+I checked the report and it says the opposite.,Is there recent news about coastal flooding in Lecce?,wrong_or_ungrounded,negative
+"Wrong author, that paper is by a different group.",How confident is the IPCC about extreme sea levels?,wrong_or_ungrounded,negative
+"Irrelevant, I don't need the history of the IPCC.",How does land subsidence affect relative sea-level rise in Puglia?,irrelevant_or_no_answer,negative
+How much exactly? In km2?,Which papers study coastal flooding in Salento?,not_specific,neutral
+"Ok thanks, that answers my question.",What is a return period?,thanks_or_praise,positive
+How does storm surge combine with tides in the Adriatic?,Which papers study coastal flooding in Salento?,new_question,neutral
+"Helpful, cheers.",What does the IPCC project for sea-level rise by 2100 under SSP5-8.5?,thanks_or_praise,positive
+This contradicts the flood table you showed before.,What is the total flooded area for the 200-year storm in 2100?,wrong_or_ungrounded,negative
+I asked for one number and got three paragraphs about something else.,What is the difference between SSP2-4.5 and SSP5-8.5?,irrelevant_or_no_answer,negative
+"I meant Lecce specifically, not the whole Mediterranean.",How much will the sea rise near Lecce by 2100?,rephrase,neutral
+Lacks detail. What are the actual results?,What is the uncertainty range for 2050 sea level?,not_specific,negative
+"Grazie, perfetto!",Why was k = 0.005 chosen in the Lecce flood model?,thanks_or_praise,positive
+"Exactly right, the IPCC range is 0.63 to 1.01 m. Thanks.",Why was k = 0.005 chosen in the Lecce flood model?,thanks_or_praise,positive
+Could you give the exact flood depth in metres?,What is the flooded area in San Cataldo in 2040?,not_specific,neutral
+What does SSP1-2.6 mean?,What is the flooded area in San Cataldo in 2040?,new_question,neutral
+Can you give numbers instead of words like 'high' and 'low'?,What does the IPCC project for sea-level rise by 2100 under SSP5-8.5?,not_specific,negative
+I mean the projection for SSP2-4.5.,What is the sea-level projection for 2100?,rephrase,neutral
+I didn't ask about adaptation policies.,Why was k = 0.005 chosen in the Lecce flood model?,irrelevant_or_no_answer,negative
+"Love it, the comparison between SSP2-4.5 and SSP5-8.5 is very clear.",What does low-likelihood high-impact sea-level rise mean?,thanks_or_praise,positive
+"That's not correct, the model uses k = 0.005, not 0.05.",What adaptation options does the IPCC list for low-lying coasts?,wrong_or_ungrounded,negative
+What is the role of wave run-up in the model?,How was the bathtub model corrected for attenuation inland?,new_question,neutral
+Where can I download the IPCC AR6 WGI report?,What is the difference between SSP2-4.5 and SSP5-8.5?,new_question,neutral
+"That's very general, I need the value for Lecce.",How was the bathtub model corrected for attenuation inland?,not_specific,negative
+Can you give a table instead of a paragraph?,How confident is the IPCC about extreme sea levels?,not_specific,neutral
+The answer is empty.,What is a return period?,irrelevant_or_no_answer,negative
+"I meant the coastal area of Lecce, the beaches.",Which areas of Lecce flood in a 100-year storm?,rephrase,neutral
+Does the flood table include the effect of dunes?,Is there recent news about coastal flooding in Lecce?,new_question,neutral
+You went off on a tangent about Venice.,How much has the Mediterranean risen since 1900?,irrelevant_or_no_answer,negative
+"That helps, thank you so much.",Is there recent news about coastal flooding in Lecce?,thanks_or_praise,positive
+Can you break it down by scenario?,What is the difference between SSP2-4.5 and SSP5-8.5?,not_specific,neutral
+Why the lecture on climate change? Just answer.,Does Torre Chianca flood in a 10-year storm?,irrelevant_or_no_answer,negative
+"That's not what I asked. I want the flood depth, not the area.",How deep does the coast flood in 2080?,rephrase,negative
+That doesn't answer anything.,What is the uncertainty range for 2050 sea level?,irrelevant_or_no_answer,negative
+I mean in centimetres per year.,How fast is sea level rising in the Adriatic?,rephrase,neutral
+You didn't use the flood model at all.,How often will today's 100-year flood happen in 2100?,irrelevant_or_no_answer,negative
+"Your sources don't mention Lecce at all, so how do you know?",Why was k = 0.005 chosen in the Lecce flood model?,wrong_or_ungrounded,negative
+"Thanks, good to know the sources are the AR6 reports.",Which elevation data does the flood model use?,thanks_or_praise,positive
+What is a return period?,What is the total flooded area for the 200-year storm in 2100?,new_question,neutral
+"Very good answer, short and with sources.",How deep does Idume flood in a 100-year storm in 2080?,thanks_or_praise,positive
+You gave me news articles instead of the IPCC projection.,What is the uncertainty range for 2050 sea level?,irrelevant_or_no_answer,negative
+Which papers discuss coastal erosion in Salento?,Is there recent news about coastal flooding in Lecce?,new_question,neutral
+That quote isn't in the document.,Which elevation data does the flood model use?,wrong_or_ungrounded,negative
+I appreciate the detailed answer with page numbers.,What is a return period?,thanks_or_praise,positive
+A more detailed answer would help.,How confident is the IPCC about extreme sea levels?,not_specific,neutral
+"I said SSP5-8.5, not SSP1-2.6.",What is the flooded area in 2100 under SSP5-8.5?,rephrase,negative
+"No, the return period of 100 years doesn't mean it happens every 100 years.",How much of the Lecce coast floods in a 100-year storm in 2060 under SSP2-4.5?,wrong_or_ungrounded,negative
+That's not detailed enough for my thesis.,What is the difference between SSP2-4.5 and SSP5-8.5?,not_specific,negative
+"Great job, the numbers for San Cataldo are exactly right.",How deep does Idume flood in a 100-year storm in 2080?,thanks_or_praise,positive
+"Super helpful, thanks.",How confident is the IPCC about extreme sea levels?,thanks_or_praise,positive
+Why do you keep saying you don't have the data?,How often will today's 100-year flood happen in 2100?,irrelevant_or_no_answer,negative
+"Too short, can you elaborate?",Which papers study coastal flooding in Salento?,not_specific,neutral
+You talked about the method when I asked for results.,Which elevation data does the flood model use?,irrelevant_or_no_answer,negative
+That's not related to sea level at all.,How much has the Mediterranean risen since 1900?,irrelevant_or_no_answer,negative
+Let's move on: what adaptation options does the IPCC list for coasts?,What does the IPCC project for sea-level rise by 2100 under SSP5-8.5?,new_question,neutral
+"You misunderstood, I'm asking about today's sea level, not the future.",How high is the sea level at Lecce today compared to 1900?,rephrase,negative
+"This is spot on, thank you.",How deep does Idume flood in a 100-year storm in 2080?,thanks_or_praise,positive
+"Broad answer, but I need the local projection.",What is the flooded area in San Cataldo in 2040?,not_specific,negative
+Thanks. Another one: what is the 1-in-100-year water level today?,How confident is the IPCC about extreme sea levels?,new_question,positive
+"Nice, that matches what I read in the AR6 summary.",What does the IPCC project for sea-level rise by 2100 under SSP5-8.5?,thanks_or_praise,positive
+Can you double-check? That seems way off.,Is there recent news about coastal flooding in Lecce?,wrong_or_ungrounded,negative
+"You said 'I can't help with that', but it's your own data.",What does low-likelihood high-impact sea-level rise mean?,irrelevant_or_no_answer,negative

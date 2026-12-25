@@ -1,0 +1,23 @@
+{
+  "dataset": "stanfordnlp/sst2",
+  "train_size": 67349,
+  "test_size (validation split)": 872,
+  "majority_baseline": 0.5092,
+  "models": {
+    "tfidf_logreg": {
+      "C": 10.0,
+      "cv_accuracy": 0.9198,
+      "train_accuracy": 0.9831,
+      "test_accuracy": 0.828,
+      "test_macro_f1": 0.8271
+    },
+    "bge_small_logreg": {
+      "C": 10.0,
+      "cv_accuracy": 0.8971,
+      "train_accuracy": 0.8991,
+      "test_accuracy": 0.8716,
+      "test_macro_f1": 0.8713
+    }
+  },
+  "embedding_seconds": 423
+}
