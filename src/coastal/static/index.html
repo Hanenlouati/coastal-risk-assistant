@@ -25,6 +25,7 @@
   .fb { margin-top:12px; display:flex; gap:8px; align-items:center; }
   .fb button { cursor:pointer; }
   .error { color:#a12; }
+  .implicit { font-size:.85rem; margin-top:8px; padding:6px 10px; border-radius:8px; background:#eef6f8; color:var(--muted); }
   footer { color:var(--muted); font-size:.8rem; margin-top:28px; }
 </style>
 </head>
@@ -57,6 +58,8 @@
 <script>
 const form = document.getElementById('ask'), q = document.getElementById('q'), out = document.getElementById('out');
 const go = document.getElementById('go');
+let lastRequestId = null, lastQuestion = null;   // the previous answer and its question: a follow-up message is
+                                                  // read as feedback on it (FEEDBACK_CLASSIFIER=1)
 document.querySelectorAll('.examples button').forEach(b => b.onclick = () => { q.value = b.textContent; q.focus(); });
 
 // POST with an Idempotency-Key, retried once on a network error or 502/503/504: the same key means the server
@@ -79,11 +82,17 @@ form.onsubmit = async (ev) => {
   ev.preventDefault();
   go.disabled = true; go.textContent = 'Thinking…';
   const card = el('div', 'card'); out.prepend(card);
-  card.append(el('div', 'meta', q.value));
+  const question = q.value;
+  card.append(el('div', 'meta', question));
   try {
-    const r = await post('/ask', { question: q.value, mode: document.getElementById('mode').value }, newKey());
+    const r = await post('/ask', { question: question, mode: document.getElementById('mode').value,
+                                   previous_request_id: lastRequestId, previous_question: lastQuestion }, newKey());
     const data = await r.json();
     if (!r.ok) throw new Error(typeof data.detail === 'string' ? data.detail : 'Invalid question (3 to 1000 characters).');
+    lastRequestId = data.request_id; lastQuestion = question;
+    const fbk = data.implicit_feedback;
+    if (fbk) card.append(el('div', 'implicit', 'Read as feedback on the previous answer: ' + fbk.feedback_type.replaceAll('_', ' ')
+      + ' · ' + fbk.sentiment + ' (' + Math.round(fbk.feedback_type_confidence * 100) + '% sure)'));
     card.append(el('div', 'answer', data.answer));
     const steps = el('ul', 'steps');
     data.steps.forEach(s => steps.append(el('li', null, s.tool + ': ' + s.query)));
