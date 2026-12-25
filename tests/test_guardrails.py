@@ -155,3 +155,19 @@ def test_clean_question_has_no_injection_flag(client, fake_claude):
     fake_claude.replies = [reply([text("ok")])]
     body = client.post("/ask", json={"question": "What is proactive managed retreat?"}).json()
     assert "prompt_injection" not in body["guardrail_flags"]
+
+
+def test_implicit_feedback_logs_only_the_masked_message(client, fake_claude, monkeypatch, tmp_path):
+    """The feedback classifier (FEEDBACK_CLASSIFIER=1) logs the follow-up message: it must see it masked."""
+    from coastal import feedback_classifier
+    seen = []
+    monkeypatch.setattr(api, "FEEDBACK_CLASSIFIER", True)
+    monkeypatch.setattr(feedback_classifier, "classify", lambda text, prev=None: seen.append(text) or {
+        "feedback_type": "wrong_or_ungrounded", "feedback_type_confidence": 0.9,
+        "sentiment": "negative", "sentiment_confidence": 0.9})
+    fake_claude.replies = [reply([text("ok")])]
+    client.post("/ask", json={"question": "That's wrong, email me at anna@example.com",
+                              "previous_request_id": "0123456789abcdef0123456789abcdef"})
+    logged = (tmp_path / "feedback.jsonl").read_text()
+    assert "anna@example.com" not in logged and "[EMAIL]" in logged
+    assert seen == ["That's wrong, email me at [EMAIL]"]

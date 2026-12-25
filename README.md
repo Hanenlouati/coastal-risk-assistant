@@ -328,6 +328,192 @@ such as Microsoft Presidio), checking each number against the tool result, and p
 obfuscated injections (base64, split words), which regexes miss: the next step there is a classifier (a small
 fine-tuned model, or Llama Guard / Prompt Guard) scored on the same attack and benign test lists.
 
+## Model router (`coastal/router.py`, off by default)
+
+With `ROUTER=1`, `/ask` picks the model per question instead of using one fixed model per mode: easy questions go
+to Claude Haiku 5.5 (`ROUTER_EASY_MODEL`), hard ones to Claude Sonnet 5.5 (`ROUTER_HARD_MODEL`). The response
+says which model answered and why (`model`, `route_reason`, e.g. `"hard: compare"`), and so do the request log
+and the Langfuse trace.
+
+A question is **hard** if it is long (> 40 words), asks two or more questions, asks to compare / explain why /
+compute / weigh trade-offs, or mixes two or more topics (flood numbers, IPCC science, papers, model method,
+news); otherwise it is **easy**. These are plain rules: no extra LLM call, so routing costs nothing and adds no
+latency. On the 156 evaluation questions it sends 26 to Sonnet: all 10 mixed questions, none of the 40
+flood-table lookups.
+
+Trade-off: Sonnet passed 100% of the comparison subset against Haiku's 95%, but costs about 21× more per answer
+and is slower. The router pays that only where Haiku is most likely to fail; a wrong "easy" costs quality, a wrong
+"hard" costs money. Next steps: check the rules against the cached Haiku and Sonnet runs (how in the module
+docstring, free), then replace them with a learned classifier (e.g. logistic regression on the question
+embeddings, trained on which questions Haiku failed) or a small LLM classifier.
+
+```bash
+ROUTER=1 PYTHONPATH=src uv run uvicorn coastal.api:app
+PYTHONPATH=src uv run python -m coastal.router      # share routed to Sonnet per question group (no API call)
+```
+
+## Implicit feedback classifier (`coastal/feedback_classifier.py`, off by default)
+
+Few users click 👍/👎, but many react in their next message: they rephrase, say "that's wrong", ask for the
+number, or say thanks. With `FEEDBACK_CLASSIFIER=1`, when the chat page sends a follow-up (`/ask` with
+`previous_request_id`), a small ML model (not an LLM: no API call, a few ms on CPU) reads that message as
+feedback on the previous answer. It is recorded on that answer's Langfuse trace next to the 👍/👎
+(`implicit_feedback_type`, categorical; `implicit_sentiment`, 1 / 0 / -1), in `feedback.jsonl`
+(`"source": "implicit"`) and returned as `implicit_feedback`, which the chat page shows above the new answer.
+
+**At a glance** (same method throughout: bge-small sentence embedding → L2 logistic regression):
+
+| evaluated on | accuracy | constant guess | note |
+|---|---|---|---|
+| SST-2 public sentiment benchmark (872 sentences) | **0.87** | 0.51 | the method works on clean data |
+| real chatbot users, sentiment (625 messages) | **0.89** | 0.78 | served model |
+| real chatbot users, 6 feedback types (625 messages) | **0.61** | 0.38 | served model; was 0.30 when trained on hand-written data only |
+
+The gap between the benchmark and the feedback types is the point of this section: hand-written training data
+did not transfer to real users, and the fixes that worked were real training data and conversation context
+(rephrase detection on real messages: 2% → 42%), not a bigger model (an LSTM did worse).
+
+| feedback_type | meaning |
+|---|---|
+| `thanks_or_praise` | satisfied: thanks, "that's what I needed" |
+| `new_question` | a new or follow-up question, no judgement of the answer (no signal) |
+| `rephrase` | repeats or clarifies the same question: the answer misread it |
+| `wrong_or_ungrounded` | a fact, number or citation is wrong or made up |
+| `not_specific` | on topic but too vague: wants numbers, detail, the local value |
+| `irrelevant_or_no_answer` | off-topic, a refusal, empty, or no answer |
+
+`sentiment` (positive / neutral / negative) is a second, separately labelled head: "Great, and for 2100?" is a
+positive `new_question`; "I mean SSP2-4.5" is a neutral `rephrase`.
+
+**Data**: 216 hand-written messages in this project's domain (Lecce, IPCC AR6, the flood model, papers), 36
+per type, with some hard cases ("Thanks, but the depth you gave is wrong"). Split once, stratified: 162 train
+(`data/feedback/train.csv`), 54 test (`test.csv`). The test set is used once per model; the regularisation
+strength C and class weights are picked by cross-validation on train.
+
+**Models**, from simplest to the served one (idea from the Emojifier lab of the Sequence Models course:
+average word vectors first, then a sequence model that reads word order; written new for this project):
+
+| model | type: train acc | type: CV macro-F1 | type: test acc | sentiment: train acc | sentiment: CV macro-F1 | sentiment: test acc |
+|---|---|---|---|---|---|---|
+| L2 logistic regression on TF-IDF of words and word pairs | 1.00 | 0.52 ± 0.08 | 0.63 [0.50–0.76] | 0.98 | 0.64 ± 0.08 | 0.76 [0.65–0.87] |
+| L2 logistic regression on the average of the word embeddings | 0.96 | 0.63 ± 0.08 | 0.63 [0.50–0.76] | 0.86 | 0.78 ± 0.07 | 0.74 [0.61–0.85] |
+| **L2 logistic regression on the whole-message embedding** | 1.00 | **0.72 ± 0.05** | 0.67 [0.54–0.78] | 0.98 | **0.80 ± 0.06** | **0.89** [0.80–0.96] |
+| same + 2 context numbers (similarity to the previous question) | 0.95 | 0.73 ± 0.05 | 0.67 | 1.00 | 0.79 ± 0.04 | 0.87 |
+| LSTM on frozen word embeddings, best of the study below (comparison only) | 1.00 | 0.62 | 0.72 | 1.00 | 0.78 | 0.82 |
+
+CV = 5-fold cross-validation repeated 3 times on train (mean ± std); brackets = 95% bootstrap interval on the 54
+test messages. Chance on 6 balanced types is 0.17. The test set alone is too small to separate the models (one
+message = 1.9 points, intervals overlap); cross-validation on train ranks them clearly, and the sentence model is
+best on both labels. Almost every model reaches ~100% on train: with 162 messages the problem is variance (the gap
+between train and CV), not bias. The LSTM's 0.72 on test is one lucky draw of 54 messages (choosing it on that
+would be tuning on the test set); on CV it is clearly below the served model, which stays. Word order is where it wins, as in the lab: averaging word vectors reads "Not helpful,
+thanks." as praise and "No complaints, this is right." as a complaint; the sentence model gets both right
+(`word_order_probes` in `results/feedback_classifier.json`, with the confusion matrices and every test error).
+Most errors are between the negative types (a `rephrase` read as `new_question`, `not_specific` vs
+`irrelevant`): sentiment is the more reliable signal today.
+
+**Regularisation** (`regularisation_study` in the results, CV on train, sentence model, feedback type): L2 is
+best (macro-F1 0.68 / 0.72 / 0.70 at C = 1 / 10 / 100; smaller C = stronger penalty). L1 (0.30 / 0.65 / 0.68)
+and elastic-net (0.54 / 0.69 / 0.69) are worse: they zero out embedding dimensions, but in a dense embedding the
+signal is spread over all 384 numbers, so there is nothing sparse to find. Class weights (`balanced`) make no
+difference on balanced types and help a little on sentiment (fewer positive messages); the grid search picks them
+per label. Also tried, not kept (no gain in CV: 0.70 and 0.72 vs 0.72): a linear SVM, and the sentence
+embedding concatenated with TF-IDF. The spread across folds (±0.05) is larger than any of these gains: more
+and real data is the next lever, not a different model.
+
+**High-variance study on the LSTM** (`coastal/feedback_lstm.py`, `high_variance_study` in the results; feedback
+type, mean over 3 random seeds; each "+" row adds one fix to the plain LSTM). An LSTM with ~400k weights on 162
+messages is the textbook high-variance case: it memorises train. Each fix is judged by CV on train; test is
+shown, never used to choose.
+
+| LSTM variant | train acc | CV acc | gap (train − CV) | CV macro-F1 | test acc |
+|---|---|---|---|---|---|
+| plain LSTM (128 units, 2 layers) | 0.98 | 0.54 | +0.44 | 0.52 | 0.66 |
+| + L2 weight decay, lambda 1e-4 | 1.00 | 0.52 | +0.47 | 0.51 | 0.72 |
+| + L2 weight decay, lambda 1e-3 | 0.96 | 0.54 | +0.41 | 0.53 | 0.67 |
+| + dropout 0.3 | 0.97 | 0.59 | +0.38 | 0.57 | 0.66 |
+| + dropout 0.5 | 0.95 | 0.54 | +0.40 | 0.52 | 0.69 |
+| + early stopping | 0.66 | 0.49 | +0.17 | 0.47 | 0.50 |
+| + data augmentation (x3) | 1.00 | 0.62 | +0.38 | 0.62 | 0.72 |
+| smaller network (32 units, 1 layer) | 0.99 | 0.60 | +0.39 | 0.59 | 0.65 |
+| smaller network + dropout 0.5 + L2 1e-3 + early stopping + augmentation | 0.87 | 0.59 | +0.28 | 0.58 | 0.67 |
+| all fixes, 128 units, 2 layers | 0.67 | 0.55 | +0.12 | 0.52 | 0.57 |
+
+What it shows: **data augmentation** (3 noisy copies of each training message: drop words, swap a word for its
+nearest word vector) helps most, +0.10 CV F1, without lowering train accuracy: more data is the cure for
+variance. **Dropout 0.3** and a **smaller network** help a little; **L2 weight decay** (lambda) barely moves it at
+these values. **Early stopping** hurts here: it holds out 20% of an already tiny training fold and stops after a
+few epochs, so train accuracy falls to 0.66 (now bias, not variance), and the combinations that include it
+inherit that. The best LSTM (0.62) stays below logistic regression on sentence embeddings (0.72): a pretrained
+sentence encoder already knows word order, so a small linear model on top needs far less data than an LSTM
+learning it from 162 examples.
+
+Serving needs only numpy: the weights are saved in `models/feedback_classifier.npz` (16 KB) and prediction is
+`softmax(x @ W + b)` on the message embedding (plus the two context numbers) from the embedder the API already
+loads; the chat page sends the previous question with each follow-up. Training needs scikit-learn
+(experiments group); the LSTM needs PyTorch (`lstm` group: large, not installed by default or in CI or Docker).
+
+```bash
+FEEDBACK_CLASSIFIER=1 PYTHONPATH=src uv run uvicorn coastal.api:app          # chat page shows what it read
+PYTHONPATH=src uv run python -m coastal.feedback_classifier "that's not what I asked"
+PYTHONPATH=src uv run python -m coastal.feedback_classifier eval             # compare models on our data
+PYTHONPATH=src uv run --group lstm python -m coastal.feedback_lstm           # LSTM + high-variance study (~5 min)
+PYTHONPATH=src uv run python scripts/eval_natural_feedback.py                # real users; picks + saves the served model
+PYTHONPATH=src uv run python scripts/benchmark_sst2.py                       # public benchmark (~3 MB, ~7 min CPU)
+```
+
+**Public benchmark** (`scripts/benchmark_sst2.py`, `results/sst2_benchmark.json`): the same pipeline on SST-2
+(67k training phrases, scored on the 872-sentence validation split, whose labels are public; the test labels are
+not). bge-small + logistic regression: **0.872** accuracy (train 0.90: little overfitting with this much data);
+TF-IDF + logistic regression: 0.828 (train 0.98). Typical published numbers for frozen sentence embeddings +
+a linear model on SST-2 are in this range; fine-tuned transformers reach ~0.91-0.95. TF-IDF's cross-validation
+score on train (0.92) is inflated: SST-2's training set holds many phrases cut from the same sentences, so the
+folds overlap, while the validation set has whole sentences only.
+
+**Real user messages** (`scripts/eval_natural_feedback.py`): the "Naturally Occurring Feedback" dataset
+(Don-Yehiya et al. 2024) labels 170k real chatbot turns where a user reacted to the previous answer (repeat or
+rephrase, "you were wrong" with or without a correction, asks for what was missing, positive), taken from
+LMSYS-Chat-1M. The script maps its categories onto ours and scores the served model on a balanced sample of
+short English messages. LMSYS-Chat-1M is gated and may not be re-shared: the messages stay local
+(git-ignored), only aggregate scores go to `results/natural_feedback_eval.json`. It needs the dataset's terms
+accepted on Hugging Face (~1.4 GB download).
+
+**Choosing the served model** (`model_selection` in the results). The real messages are split 50% train / 25%
+validation / 25% test. Four candidates, each scored by the mean of its type macro-F1 in cross-validation on our
+messages and on the real validation set (both test sets untouched):
+
+| candidate (logistic regression on bge-small) | our CV macro-F1 | real validation macro-F1 | real validation: rephrases caught | selection score |
+|---|---|---|---|---|
+| our 162 messages | **0.74** | 0.33 | 2% | 0.54 |
+| ours + previous question (context) | 0.74 | 0.42 | 33% | 0.58 |
+| ours + 1,250 real messages | 0.59 | 0.58 | 37% | 0.58 |
+| **ours + real + context (served)** | 0.58 | **0.59** | **42%** | **0.58** |
+
+The served model, refit on our training messages plus the real train and validation messages, scored once:
+
+| test set | type accuracy | type macro-F1 | sentiment accuracy | rephrases caught |
+|---|---|---|---|---|
+| real users, 625 messages | **0.61** (constant guess 0.38) | 0.61 | **0.89** (constant guess 0.78) | 48% |
+| our coastal test set, 54 messages | 0.63 (was 0.67) | 0.61 | 0.76 (was 0.89) | 33% |
+
+What it shows: **the hand-written data alone does not transfer** to real users (below a constant guess), and
+**context matters**: knowing the previous question takes rephrase detection on real messages from 2% to 33%
+(a rephrase only looks like one next to the question it restates). Real training data is the biggest gain on
+real users; it costs a little on our own domain, because the real data has no `new_question`, no
+`irrelevant_or_no_answer` and no neutral sentiment. The last three candidates are within 0.01 of each other, so
+the choice between them is close; the served one is best on real users. Licence: the LMSYS-Chat-1M agreement allows using the
+data to develop machine-learning models but not passing the data on, so the repo holds the trained weights and
+aggregate scores, never the messages; if that agreement ended, `python -m coastal.feedback_classifier train`
+rebuilds the served file from our own data only. Data: Zheng et al. 2023, "LMSYS-Chat-1M" (arXiv:2309.11998);
+Don-Yehiya et al. 2024, "Learning from Naturally Occurring Feedback" (arXiv:2407.10944). Next: label real follow-ups from this
+app's own logs so all six types and neutral sentiment come from real users too.
+
+Limits and next steps: a small, hand-made dataset written by one person; the real-user test above shows it
+does not transfer (it also calls "that's not what I asked" `irrelevant_or_no_answer` rather than `rephrase`).
+Next: collect real follow-up messages from `requests.jsonl`, label them (an LLM could pre-label for a human to
+check), check the predictions against the 👍/👎 on the same answers, and use the scores to find the answers
+users push back on.
+
 ## API, MCP server and Docker
 The assistant runs as three containers (`docker-compose.yml`):
 

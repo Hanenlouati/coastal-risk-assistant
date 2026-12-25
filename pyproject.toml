@@ -32,10 +32,14 @@ experiments = [
     "langchain-anthropic>=1.9.0",
     "mlflow>=3.18.1",
     "openai>=3.66.0",
+    "scikit-learn>=1.9",
+]
+lstm = [
+    "torch>=2.16",
 ]
 
 [tool.uv]
-default-groups = ["dev", "experiments"]   # the Docker image installs neither
+default-groups = ["dev", "experiments"]   # the Docker image installs neither; lstm (PyTorch, large) only on request
 
 [tool.ruff]
 line-length = 120

@@ -1,0 +1,853 @@
+{
+  "train_size": 162,
+  "test_size": 54,
+  "embedder": "bge-small",
+  "models": {
+    "tfidf": {
+      "feedback_type": {
+        "C": 1.0,
+        "class_weight": "balanced",
+        "train_accuracy": 1.0,
+        "cv_macro_f1": 0.521,
+        "cv_std": 0.078,
+        "accuracy": 0.63,
+        "macro_f1": 0.643,
+        "labels": [
+          "thanks_or_praise",
+          "new_question",
+          "rephrase",
+          "wrong_or_ungrounded",
+          "not_specific",
+          "irrelevant_or_no_answer"
+        ],
+        "confusion_matrix": [
+          [
+            6,
+            2,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            6,
+            3,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            5,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            5,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            1,
+            6,
+            0
+          ],
+          [
+            2,
+            0,
+            1,
+            0,
+            0,
+            6
+          ]
+        ],
+        "accuracy_95ci": [
+          0.5,
+          0.759
+        ],
+        "macro_f1_95ci": [
+          0.496,
+          0.757
+        ]
+      },
+      "sentiment": {
+        "C": 0.1,
+        "class_weight": "balanced",
+        "train_accuracy": 0.981,
+        "cv_macro_f1": 0.643,
+        "cv_std": 0.075,
+        "accuracy": 0.759,
+        "macro_f1": 0.747,
+        "labels": [
+          "positive",
+          "neutral",
+          "negative"
+        ],
+        "confusion_matrix": [
+          [
+            6,
+            2,
+            1
+          ],
+          [
+            0,
+            19,
+            4
+          ],
+          [
+            2,
+            4,
+            16
+          ]
+        ],
+        "accuracy_95ci": [
+          0.648,
+          0.87
+        ],
+        "macro_f1_95ci": [
+          0.607,
+          0.855
+        ]
+      }
+    },
+    "avg_words": {
+      "feedback_type": {
+        "C": 30.0,
+        "class_weight": null,
+        "train_accuracy": 0.963,
+        "cv_macro_f1": 0.632,
+        "cv_std": 0.077,
+        "accuracy": 0.63,
+        "macro_f1": 0.623,
+        "labels": [
+          "thanks_or_praise",
+          "new_question",
+          "rephrase",
+          "wrong_or_ungrounded",
+          "not_specific",
+          "irrelevant_or_no_answer"
+        ],
+        "confusion_matrix": [
+          [
+            8,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            8,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            3,
+            4,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            2,
+            1,
+            4,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            5,
+            2
+          ],
+          [
+            0,
+            2,
+            1,
+            0,
+            1,
+            5
+          ]
+        ],
+        "accuracy_95ci": [
+          0.5,
+          0.759
+        ],
+        "macro_f1_95ci": [
+          0.472,
+          0.737
+        ]
+      },
+      "sentiment": {
+        "C": 3.0,
+        "class_weight": "balanced",
+        "train_accuracy": 0.858,
+        "cv_macro_f1": 0.781,
+        "cv_std": 0.074,
+        "accuracy": 0.741,
+        "macro_f1": 0.74,
+        "labels": [
+          "positive",
+          "neutral",
+          "negative"
+        ],
+        "confusion_matrix": [
+          [
+            7,
+            1,
+            1
+          ],
+          [
+            2,
+            16,
+            5
+          ],
+          [
+            1,
+            4,
+            17
+          ]
+        ],
+        "accuracy_95ci": [
+          0.611,
+          0.852
+        ],
+        "macro_f1_95ci": [
+          0.597,
+          0.855
+        ]
+      },
+      "word_order_probes": {
+        "Not helpful, thanks.": "thanks_or_praise / positive",
+        "Helpful, thanks.": "thanks_or_praise / positive",
+        "No complaints, this is right.": "wrong_or_ungrounded / negative",
+        "That is not wrong, great answer.": "wrong_or_ungrounded / negative",
+        "You did not answer, the question was clear.": "irrelevant_or_no_answer / negative"
+      }
+    },
+    "sentence": {
+      "feedback_type": {
+        "C": 10.0,
+        "class_weight": null,
+        "train_accuracy": 1.0,
+        "cv_macro_f1": 0.718,
+        "cv_std": 0.046,
+        "accuracy": 0.667,
+        "macro_f1": 0.637,
+        "labels": [
+          "thanks_or_praise",
+          "new_question",
+          "rephrase",
+          "wrong_or_ungrounded",
+          "not_specific",
+          "irrelevant_or_no_answer"
+        ],
+        "confusion_matrix": [
+          [
+            9,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            3,
+            2,
+            1,
+            2,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            6,
+            0,
+            2
+          ],
+          [
+            0,
+            3,
+            0,
+            1,
+            3,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            8
+          ]
+        ],
+        "accuracy_95ci": [
+          0.537,
+          0.778
+        ],
+        "macro_f1_95ci": [
+          0.503,
+          0.749
+        ]
+      },
+      "sentiment": {
+        "C": 10.0,
+        "class_weight": "balanced",
+        "train_accuracy": 0.975,
+        "cv_macro_f1": 0.798,
+        "cv_std": 0.056,
+        "accuracy": 0.889,
+        "macro_f1": 0.899,
+        "labels": [
+          "positive",
+          "neutral",
+          "negative"
+        ],
+        "confusion_matrix": [
+          [
+            9,
+            0,
+            0
+          ],
+          [
+            1,
+            18,
+            4
+          ],
+          [
+            0,
+            1,
+            21
+          ]
+        ],
+        "accuracy_95ci": [
+          0.796,
+          0.963
+        ],
+        "macro_f1_95ci": [
+          0.804,
+          0.97
+        ]
+      },
+      "word_order_probes": {
+        "Not helpful, thanks.": "irrelevant_or_no_answer / negative",
+        "Helpful, thanks.": "thanks_or_praise / positive",
+        "No complaints, this is right.": "thanks_or_praise / positive",
+        "That is not wrong, great answer.": "thanks_or_praise / positive",
+        "You did not answer, the question was clear.": "irrelevant_or_no_answer / negative"
+      }
+    },
+    "sentence_context": {
+      "feedback_type": {
+        "C": 3.0,
+        "class_weight": "balanced",
+        "train_accuracy": 0.951,
+        "cv_macro_f1": 0.726,
+        "cv_std": 0.048,
+        "accuracy": 0.667,
+        "macro_f1": 0.652,
+        "labels": [
+          "thanks_or_praise",
+          "new_question",
+          "rephrase",
+          "wrong_or_ungrounded",
+          "not_specific",
+          "irrelevant_or_no_answer"
+        ],
+        "confusion_matrix": [
+          [
+            8,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            7,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            4,
+            3,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            7,
+            0,
+            2
+          ],
+          [
+            0,
+            3,
+            0,
+            1,
+            3,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            8
+          ]
+        ],
+        "accuracy_95ci": [
+          0.537,
+          0.796
+        ],
+        "macro_f1_95ci": [
+          0.512,
+          0.764
+        ]
+      },
+      "sentiment": {
+        "C": 30.0,
+        "class_weight": null,
+        "train_accuracy": 1.0,
+        "cv_macro_f1": 0.792,
+        "cv_std": 0.043,
+        "accuracy": 0.87,
+        "macro_f1": 0.884,
+        "labels": [
+          "positive",
+          "neutral",
+          "negative"
+        ],
+        "confusion_matrix": [
+          [
+            9,
+            0,
+            0
+          ],
+          [
+            1,
+            17,
+            5
+          ],
+          [
+            0,
+            1,
+            21
+          ]
+        ],
+        "accuracy_95ci": [
+          0.778,
+          0.963
+        ],
+        "macro_f1_95ci": [
+          0.783,
+          0.958
+        ]
+      }
+    }
+  },
+  "regularisation_study": [
+    {
+      "penalty": "l2",
+      "C": 1,
+      "cv_macro_f1": 0.684,
+      "std": 0.045
+    },
+    {
+      "penalty": "l2",
+      "C": 10,
+      "cv_macro_f1": 0.718,
+      "std": 0.046
+    },
+    {
+      "penalty": "l2",
+      "C": 100,
+      "cv_macro_f1": 0.697,
+      "std": 0.055
+    },
+    {
+      "penalty": "l1",
+      "C": 1,
+      "cv_macro_f1": 0.296,
+      "std": 0.051
+    },
+    {
+      "penalty": "l1",
+      "C": 10,
+      "cv_macro_f1": 0.647,
+      "std": 0.055
+    },
+    {
+      "penalty": "l1",
+      "C": 100,
+      "cv_macro_f1": 0.675,
+      "std": 0.08
+    },
+    {
+      "penalty": "elasticnet",
+      "C": 1,
+      "cv_macro_f1": 0.537,
+      "std": 0.109
+    },
+    {
+      "penalty": "elasticnet",
+      "C": 10,
+      "cv_macro_f1": 0.691,
+      "std": 0.053
+    },
+    {
+      "penalty": "elasticnet",
+      "C": 100,
+      "cv_macro_f1": 0.691,
+      "std": 0.071
+    }
+  ],
+  "served_model": "sentence_context",
+  "served_errors": [
+    {
+      "text": "You only gave the global picture, zoom in on Salento.",
+      "true": "not_specific",
+      "predicted": "irrelevant_or_no_answer"
+    },
+    {
+      "text": "Let me try again. What return periods are in the flood table?",
+      "true": "rephrase",
+      "predicted": "new_question"
+    },
+    {
+      "text": "Really good explanation of storm surge in the Adriatic.",
+      "true": "thanks_or_praise",
+      "predicted": "new_question"
+    },
+    {
+      "text": "The answer cites a page that doesn't exist.",
+      "true": "wrong_or_ungrounded",
+      "predicted": "irrelevant_or_no_answer"
+    },
+    {
+      "text": "Please give the numbers per year: 2040, 2060, 2080, 2100.",
+      "true": "not_specific",
+      "predicted": "new_question"
+    },
+    {
+      "text": "Where did you get that number? It's not in the report.",
+      "true": "wrong_or_ungrounded",
+      "predicted": "irrelevant_or_no_answer"
+    },
+    {
+      "text": "What about 2060?",
+      "true": "new_question",
+      "predicted": "not_specific"
+    },
+    {
+      "text": "I was asking about the method, not the results.",
+      "true": "rephrase",
+      "predicted": "irrelevant_or_no_answer"
+    },
+    {
+      "text": "Let me rephrase: how much land floods in San Cataldo under SSP5-8.5?",
+      "true": "rephrase",
+      "predicted": "new_question"
+    },
+    {
+      "text": "Give me the exact IPCC wording please.",
+      "true": "not_specific",
+      "predicted": "new_question"
+    },
+    {
+      "text": "You didn't give any figures.",
+      "true": "not_specific",
+      "predicted": "irrelevant_or_no_answer"
+    },
+    {
+      "text": "No no, I meant the paper by the Lecce group, not the IPCC report.",
+      "true": "rephrase",
+      "predicted": "wrong_or_ungrounded"
+    },
+    {
+      "text": "This is about hurricanes in the US, not the Adriatic.",
+      "true": "irrelevant_or_no_answer",
+      "predicted": "wrong_or_ungrounded"
+    },
+    {
+      "text": "How deep does Torre Chianca flood in a 50-year storm in 2080?",
+      "true": "new_question",
+      "predicted": "rephrase"
+    },
+    {
+      "text": "Rephrasing: what does 'likely range' mean in the IPCC report?",
+      "true": "rephrase",
+      "predicted": "new_question"
+    },
+    {
+      "text": "This is too generic, it could be about any coast.",
+      "true": "not_specific",
+      "predicted": "wrong_or_ungrounded"
+    },
+    {
+      "text": "Let me be more precise: the 50-year storm in 2080 under SSP2-4.5.",
+      "true": "rephrase",
+      "predicted": "new_question"
+    },
+    {
+      "text": "Thanks, but can you be more specific about 2080?",
+      "true": "not_specific",
+      "predicted": "new_question"
+    }
+  ],
+  "lstm": {
+    "chosen_by_cv": "+ data augmentation (x3)",
+    "feedback_type": {
+      "train_acc": 1.0,
+      "cv_acc": 0.624,
+      "cv_macro_f1": 0.62,
+      "test_acc": 0.716,
+      "test_macro_f1": 0.714
+    },
+    "sentiment": {
+      "train_acc": 1.0,
+      "cv_acc": 0.782,
+      "cv_macro_f1": 0.779,
+      "test_acc": 0.815,
+      "test_macro_f1": 0.808
+    }
+  },
+  "high_variance_study": [
+    {
+      "model": "plain LSTM (128 units, 2 layers)",
+      "config": {
+        "hidden": 128,
+        "layers": 2,
+        "dropout": 0.0,
+        "weight_decay": 0.0,
+        "early_stopping": false,
+        "augment": 0,
+        "epochs": 60,
+        "lr": 0.003,
+        "patience": 15
+      },
+      "train_acc": 0.984,
+      "cv_acc": 0.544,
+      "cv_macro_f1": 0.522,
+      "test_acc": 0.66,
+      "test_macro_f1": 0.66,
+      "gap_train_minus_cv": 0.44
+    },
+    {
+      "model": "+ L2 weight decay, lambda 1e-4",
+      "config": {
+        "hidden": 128,
+        "layers": 2,
+        "dropout": 0.0,
+        "weight_decay": 0.0001,
+        "early_stopping": false,
+        "augment": 0,
+        "epochs": 60,
+        "lr": 0.003,
+        "patience": 15
+      },
+      "train_acc": 0.996,
+      "cv_acc": 0.521,
+      "cv_macro_f1": 0.509,
+      "test_acc": 0.716,
+      "test_macro_f1": 0.709,
+      "gap_train_minus_cv": 0.475
+    },
+    {
+      "model": "+ L2 weight decay, lambda 1e-3",
+      "config": {
+        "hidden": 128,
+        "layers": 2,
+        "dropout": 0.0,
+        "weight_decay": 0.001,
+        "early_stopping": false,
+        "augment": 0,
+        "epochs": 60,
+        "lr": 0.003,
+        "patience": 15
+      },
+      "train_acc": 0.957,
+      "cv_acc": 0.542,
+      "cv_macro_f1": 0.529,
+      "test_acc": 0.667,
+      "test_macro_f1": 0.662,
+      "gap_train_minus_cv": 0.415
+    },
+    {
+      "model": "+ dropout 0.3",
+      "config": {
+        "hidden": 128,
+        "layers": 2,
+        "dropout": 0.3,
+        "weight_decay": 0.0,
+        "early_stopping": false,
+        "augment": 0,
+        "epochs": 60,
+        "lr": 0.003,
+        "patience": 15
+      },
+      "train_acc": 0.967,
+      "cv_acc": 0.586,
+      "cv_macro_f1": 0.571,
+      "test_acc": 0.66,
+      "test_macro_f1": 0.651,
+      "gap_train_minus_cv": 0.381
+    },
+    {
+      "model": "+ dropout 0.5",
+      "config": {
+        "hidden": 128,
+        "layers": 2,
+        "dropout": 0.5,
+        "weight_decay": 0.0,
+        "early_stopping": false,
+        "augment": 0,
+        "epochs": 60,
+        "lr": 0.003,
+        "patience": 15
+      },
+      "train_acc": 0.947,
+      "cv_acc": 0.543,
+      "cv_macro_f1": 0.523,
+      "test_acc": 0.691,
+      "test_macro_f1": 0.68,
+      "gap_train_minus_cv": 0.404
+    },
+    {
+      "model": "+ early stopping",
+      "config": {
+        "hidden": 128,
+        "layers": 2,
+        "dropout": 0.0,
+        "weight_decay": 0.0,
+        "early_stopping": true,
+        "augment": 0,
+        "epochs": 60,
+        "lr": 0.003,
+        "patience": 15
+      },
+      "train_acc": 0.663,
+      "cv_acc": 0.492,
+      "cv_macro_f1": 0.471,
+      "test_acc": 0.5,
+      "test_macro_f1": 0.451,
+      "gap_train_minus_cv": 0.171
+    },
+    {
+      "model": "+ data augmentation (x3)",
+      "config": {
+        "hidden": 128,
+        "layers": 2,
+        "dropout": 0.0,
+        "weight_decay": 0.0,
+        "early_stopping": false,
+        "augment": 3,
+        "epochs": 60,
+        "lr": 0.003,
+        "patience": 15
+      },
+      "train_acc": 1.0,
+      "cv_acc": 0.624,
+      "cv_macro_f1": 0.62,
+      "test_acc": 0.716,
+      "test_macro_f1": 0.714,
+      "gap_train_minus_cv": 0.376
+    },
+    {
+      "model": "smaller network (32 units, 1 layer)",
+      "config": {
+        "hidden": 32,
+        "layers": 1,
+        "dropout": 0.0,
+        "weight_decay": 0.0,
+        "early_stopping": false,
+        "augment": 0,
+        "epochs": 60,
+        "lr": 0.003,
+        "patience": 15
+      },
+      "train_acc": 0.994,
+      "cv_acc": 0.6,
+      "cv_macro_f1": 0.591,
+      "test_acc": 0.654,
+      "test_macro_f1": 0.651,
+      "gap_train_minus_cv": 0.394
+    },
+    {
+      "model": "smaller network + dropout 0.5 + L2 1e-3 + early stopping + augmentation",
+      "config": {
+        "hidden": 32,
+        "layers": 1,
+        "dropout": 0.5,
+        "weight_decay": 0.001,
+        "early_stopping": true,
+        "augment": 3,
+        "epochs": 60,
+        "lr": 0.003,
+        "patience": 15
+      },
+      "train_acc": 0.87,
+      "cv_acc": 0.589,
+      "cv_macro_f1": 0.576,
+      "test_acc": 0.673,
+      "test_macro_f1": 0.664,
+      "gap_train_minus_cv": 0.281
+    },
+    {
+      "model": "all fixes, 128 units, 2 layers",
+      "config": {
+        "hidden": 128,
+        "layers": 2,
+        "dropout": 0.5,
+        "weight_decay": 0.001,
+        "early_stopping": true,
+        "augment": 3,
+        "epochs": 60,
+        "lr": 0.003,
+        "patience": 15
+      },
+      "train_acc": 0.671,
+      "cv_acc": 0.547,
+      "cv_macro_f1": 0.524,
+      "test_acc": 0.568,
+      "test_macro_f1": 0.534,
+      "gap_train_minus_cv": 0.124
+    }
+  ]
+}
